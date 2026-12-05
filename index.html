@@ -471,6 +471,35 @@
       .price-card ul{list-style:none;margin:20px 0 24px;padding:0;display:grid;gap:11px}
       .price-card li{display:flex;gap:11px;color:#cfe3ee;font-size:.96rem;align-items:flex-start}
       .price-card .btn{width:100%;margin-top:auto}
+      .wise-box{
+        margin-top:26px;max-width:860px;padding:24px 26px;border-radius:20px;
+        border:1px solid rgba(23,220,180,.42);
+        background:linear-gradient(140deg,rgba(15,52,50,.72),rgba(9,22,38,.92));
+      }
+      .wise-head{display:flex;gap:16px;align-items:flex-start}
+      .wise-ic{
+        width:46px;height:46px;border-radius:13px;flex:none;display:grid;place-items:center;
+        background:rgba(23,220,180,.1);border:1px solid rgba(23,220,180,.35);color:var(--teal);
+      }
+      .wise-head h3{margin:2px 0 6px;font-size:1.2rem;font-weight:800}
+      .wise-head p{margin:0;color:var(--muted);font-size:.97rem;max-width:640px}
+      .wise-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+      .wise-email{
+        flex:1 1 250px;min-width:0;display:flex;align-items:center;
+        padding:12px 16px;border-radius:12px;border:1px solid var(--line);
+        background:rgba(5,11,20,.65);color:var(--ink);
+        font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+        font-size:1rem;font-weight:700;word-break:break-all;text-align:left;
+      }
+      .wise-row .btn{min-height:48px}
+      .wise-row .btn:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+      .wise-status{margin:12px 2px 0;color:var(--teal);font-weight:700;font-size:.94rem}
+      .wise-status[hidden]{display:none}
+      @media (max-width:640px){
+        .wise-box{padding:20px}
+        .wise-email{flex-basis:100%}
+        .wise-row .btn{flex:1 1 100%}
+      }
       .buy-steps{margin-top:44px;max-width:860px}
       .buy-steps h3{margin:0 0 20px;font-size:1.25rem;font-weight:800}
       .buy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -1175,7 +1204,22 @@
             <b>Hitung sendiri:</b> 4 tahun tahunan = Rp200.000, sama dengan harga
             Lifetime — tahun ke-5 dan seterusnya gratis.
           </p>
-          <p class="price-help">Bingung soal pembayaran? Silakan kontak WhatsApp <a href="https://wa.me/6282131404044" target="_blank" rel="noopener">6282131404044</a></p>
+          <p class="price-help">Bingung soal pembayaran? Silakan kontak <a href="https://wa.me/6282131404044" target="_blank" rel="noopener">WhatsApp 6282131404044</a></p>
+          <div class="wise-box">
+            <div class="wise-head">
+              <span class="wise-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3-4 4 4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></span>
+              <div>
+                <h3>Bayar via Wise</h3>
+                <p>Kirim Rp50.000 untuk Tahunan atau Rp200.000 untuk Lifetime lewat Wise ke email berikut. Setelah itu, kirim bukti bayar dan ID Perangkat ke WhatsApp 6282131404044 untuk menerima kode buka kunci.</p>
+              </div>
+            </div>
+            <div class="wise-row">
+              <code class="wise-email" id="wiseEmail" dir="ltr">herusetya1@gmail.com</code>
+              <button type="button" class="btn btn-primary btn-sm" id="wiseCopyBtn">Salin email</button>
+              <a class="btn btn-ghost btn-sm" href="https://wa.me/6282131404044" target="_blank" rel="noopener">Kirim bukti via WhatsApp</a>
+            </div>
+            <p class="wise-status" id="wiseCopyStatus" role="status" aria-live="polite" hidden></p>
+          </div>
           <div class="buy-steps">
             <h3>Cara beli</h3>
             <div class="buy-grid">
@@ -1187,7 +1231,7 @@
               <div class="buy-step">
                 <div class="num">2</div>
                 <h4>Hubungi WhatsApp</h4>
-                <p>Kirim bukti bayar ke <a href="https://wa.me/6282131404044" target="_blank" rel="noopener">WhatsApp 082131404044</a> sambil mengirim ID Perangkat yang tampil di layar kunci aplikasi.</p>
+                <p>Kirim bukti bayar ke <a href="https://wa.me/6282131404044" target="_blank" rel="noopener">WhatsApp 6282131404044</a> sambil mengirim ID Perangkat yang tampil di layar kunci aplikasi.</p>
               </div>
               <div class="buy-step">
                 <div class="num">3</div>
@@ -1268,7 +1312,7 @@
             </div>
             <div class="faq-item">
               <button type="button" class="faq-q" aria-expanded="false">Apa yang terjadi setelah masa trial 3 hari habis?<span class="arr">⌄</span></button>
-              <div class="faq-a"><p>Aplikasi berjalan sebagai trial gratis selama 3 hari sejak pertama dibuka. Setelah masa trial habis, layar kunci akan menutupi aplikasi sampai kamu membeli lisensi — layar kunci itu menampilkan harga dan ID Perangkat HP-mu. Pilih Tahunan Rp50.000/tahun (berlaku 1 tahun, lalu terkunci lagi sampai diperpanjang) atau Lifetime Rp200.000 sekali bayar. Bayar via QRIS, lalu hubungi WhatsApp 082131404044 sambil mengirim ID Perangkat untuk menerima kode buka kunci per-device — kode hanya berlaku di perangkat itu. Masukkan kodenya di layar kunci, aplikasi terbuka lagi.</p></div>
+              <div class="faq-a"><p>Aplikasi berjalan sebagai trial gratis selama 3 hari sejak pertama dibuka. Setelah masa trial habis, layar kunci akan menutupi aplikasi sampai kamu membeli lisensi — layar kunci itu menampilkan harga dan ID Perangkat HP-mu. Pilih Tahunan Rp50.000/tahun (berlaku 1 tahun, lalu terkunci lagi sampai diperpanjang) atau Lifetime Rp200.000 sekali bayar. Bayar via QRIS, lalu hubungi WhatsApp 6282131404044 sambil mengirim ID Perangkat untuk menerima kode buka kunci per-device — kode hanya berlaku di perangkat itu. Masukkan kodenya di layar kunci, aplikasi terbuka lagi.</p></div>
             </div>
             <div class="faq-item">
               <button type="button" class="faq-q" aria-expanded="false">Apakah ada versi PC?<span class="arr">⌄</span></button>
@@ -1294,7 +1338,7 @@
             <p class="final-note">
               APK v3.3 · 1,8 MB · Unduh permanen di
               <a href="https://herusetya1.github.io/" target="_blank" rel="noopener">herusetya1.github.io</a>
-              · Beli lewat WhatsApp 082131404044
+              · Beli lewat WhatsApp 6282131404044
             </p>
           </div>
         </div>
@@ -1428,6 +1472,23 @@
             id: "Tutup artikel", en: "Close article", zh: "收起文章",
             hi: "लेख बंद करें", es: "Cerrar artículo", ar: "أغلق المقال",
             fr: "Fermer l'article", bn: "আর্টিকেল বন্ধ করুন", pt: "Fechar artigo", ur: "مضمون بند کریں"
+          },
+          wiseCopied: {
+            id: "Email tersalin.", en: "Email copied.", zh: "邮箱已复制。",
+            hi: "ईमेल कॉपी हो गया।", es: "Correo copiado.", ar: "تم نسخ البريد الإلكتروني.",
+            fr: "E-mail copié.", bn: "ইমেল কপি হয়েছে।", pt: "E-mail copiado.", ur: "ای میل کاپی ہو گئی۔"
+          },
+          wiseCopyFail: {
+            id: "Gagal menyalin — salin email di atas secara manual.",
+            en: "Copy failed — please copy the email above manually.",
+            zh: "复制失败——请手动复制上面的邮箱。",
+            hi: "कॉपी नहीं हो सका — ऊपर दिया ईमेल मैन्युअल रूप से कॉपी करें।",
+            es: "No se pudo copiar: copia el correo de arriba manualmente.",
+            ar: "تعذّر النسخ — انسخ البريد الإلكتروني أعلاه يدويًا.",
+            fr: "Échec de la copie — copiez l'e-mail ci-dessus manuellement.",
+            bn: "কপি করা যায়নি — উপরের ইমেলটি নিজে কপি করুন।",
+            pt: "Não foi possível copiar — copie o e-mail acima manualmente.",
+            ur: "کاپی نہیں ہو سکی — اوپر دی گئی ای میل خود کاپی کریں۔"
           }
         };
         function dyn(table) { return table[curLang] || table.id; }
@@ -1589,6 +1650,52 @@
           });
         });
 
+        /* Wise: salin email tujuan pembayaran */
+        var wiseCopyState = "";
+        var wiseCopyTimer = null;
+        function syncWiseStatus() {
+          var st = document.getElementById("wiseCopyStatus");
+          if (!st || !wiseCopyState) return;
+          st.textContent = dyn(wiseCopyState === "ok" ? DYN.wiseCopied : DYN.wiseCopyFail);
+        }
+        function showWiseStatus(state) {
+          wiseCopyState = state;
+          var st = document.getElementById("wiseCopyStatus");
+          if (st) { st.hidden = false; syncWiseStatus(); }
+          if (wiseCopyTimer) clearTimeout(wiseCopyTimer);
+          wiseCopyTimer = setTimeout(function () {
+            wiseCopyState = "";
+            if (st) { st.hidden = true; st.textContent = ""; }
+          }, 4000);
+        }
+        var wiseCopyBtn = document.getElementById("wiseCopyBtn");
+        if (wiseCopyBtn) {
+          wiseCopyBtn.addEventListener("click", function () {
+            var el = document.getElementById("wiseEmail");
+            var email = el ? el.textContent.trim() : "";
+            function fallbackCopy() {
+              var ta = document.createElement("textarea");
+              ta.value = email;
+              ta.setAttribute("readonly", "");
+              ta.style.position = "fixed";
+              ta.style.opacity = "0";
+              document.body.appendChild(ta);
+              ta.select();
+              var ok = false;
+              try { ok = document.execCommand("copy"); } catch (e) {}
+              document.body.removeChild(ta);
+              showWiseStatus(ok ? "ok" : "fail");
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(email).then(function () {
+                showWiseStatus("ok");
+              }, fallbackCopy);
+            } else {
+              fallbackCopy();
+            }
+          });
+        }
+
         /* ---------- Languages: ID + EN/ZH/HI/ES/AR/FR/BN/PT/UR (built-in, works offline) ----------
            Page text swaps via the dictionaries below. The phone/PC mockups
            (.phone / .pc) show the real app UI and are left untouched. */
@@ -1704,7 +1811,11 @@
           "Beli Lifetime via WhatsApp": "Buy Lifetime via WhatsApp",
           "Hitung sendiri:": "Do the math:",
           "4 tahun tahunan = Rp200.000, sama dengan harga Lifetime — tahun ke-5 dan seterusnya gratis.": "4 years of Yearly = Rp200.000, the same as the Lifetime price — year 5 and beyond are free.",
-          "Bingung soal pembayaran? Silakan kontak WhatsApp": "Confused about payment? Please contact us on WhatsApp",
+          "Bingung soal pembayaran? Silakan kontak": "Confused about payment? Please contact us on",
+          "Bayar via Wise": "Pay with Wise",
+          "Kirim Rp50.000 untuk Tahunan atau Rp200.000 untuk Lifetime lewat Wise ke email berikut. Setelah itu, kirim bukti bayar dan ID Perangkat ke WhatsApp 6282131404044 untuk menerima kode buka kunci.": "Send Rp50.000 for Yearly or Rp200.000 for Lifetime via Wise to the email below. Then send your payment proof and Device ID to WhatsApp 6282131404044 to receive your unlock code.",
+          "Salin email": "Copy email",
+          "Kirim bukti via WhatsApp": "Send proof via WhatsApp",
           "Cara beli": "How to buy",
           "Bayar via QRIS": "Pay via QRIS",
           "Bayar lisensi Tahunan Rp50.000/tahun atau Lifetime Rp200.000 lewat QRIS yang tampil di aplikasi.": "Pay for the Yearly license at Rp50.000/year or Lifetime at Rp200.000 using the QRIS code shown in the app.",
@@ -1735,13 +1846,13 @@
           "Bagaimana cara memperbarui aplikasi?": "How do I update the app?",
           "Periksa update lewat Cek Update di layar Pengaturan (tombol gerigi) di dalam aplikasi — Cek Update kini membaca https://herusetya1.github.io/version.json, hosting GitHub Pages yang sudah live. Versi terbaru saat ini adalah SIA Muse v3.3 untuk Android dan v2.11 untuk PC, dan keduanya bisa diunduh dari halaman ini.": "Check for updates via Cek Update on the Pengaturan (Settings) screen (the gear button) inside the app — Cek Update now reads https://herusetya1.github.io/version.json, and the GitHub Pages hosting is live. The latest versions are SIA Muse v3.3 for Android and v2.11 for PC, and both can be downloaded from this page.",
           "Apa yang terjadi setelah masa trial 3 hari habis?": "What happens after the 3-day trial ends?",
-          "Aplikasi berjalan sebagai trial gratis selama 3 hari sejak pertama dibuka. Setelah masa trial habis, layar kunci akan menutupi aplikasi sampai kamu membeli lisensi — layar kunci itu menampilkan harga dan ID Perangkat HP-mu. Pilih Tahunan Rp50.000/tahun (berlaku 1 tahun, lalu terkunci lagi sampai diperpanjang) atau Lifetime Rp200.000 sekali bayar. Bayar via QRIS, lalu hubungi WhatsApp 082131404044 sambil mengirim ID Perangkat untuk menerima kode buka kunci per-device — kode hanya berlaku di perangkat itu. Masukkan kodenya di layar kunci, aplikasi terbuka lagi.": "The app runs as a free trial for 3 days from first launch. Once the trial ends, a lock screen covers the app until you buy a license — that lock screen shows the prices and your phone's Device ID. Choose Yearly at Rp50.000/year (valid for 1 year, then it locks again until renewed) or Lifetime at Rp200.000 as a one-time payment. Pay via QRIS, then message WhatsApp 082131404044 with your Device ID to receive your per-device unlock code — the code only works on that device. Enter the code on the lock screen and the app opens again.",
+          "Aplikasi berjalan sebagai trial gratis selama 3 hari sejak pertama dibuka. Setelah masa trial habis, layar kunci akan menutupi aplikasi sampai kamu membeli lisensi — layar kunci itu menampilkan harga dan ID Perangkat HP-mu. Pilih Tahunan Rp50.000/tahun (berlaku 1 tahun, lalu terkunci lagi sampai diperpanjang) atau Lifetime Rp200.000 sekali bayar. Bayar via QRIS, lalu hubungi WhatsApp 6282131404044 sambil mengirim ID Perangkat untuk menerima kode buka kunci per-device — kode hanya berlaku di perangkat itu. Masukkan kodenya di layar kunci, aplikasi terbuka lagi.": "The app runs as a free trial for 3 days from first launch. Once the trial ends, a lock screen covers the app until you buy a license — that lock screen shows the prices and your phone's Device ID. Choose Yearly at Rp50.000/year (valid for 1 year, then it locks again until renewed) or Lifetime at Rp200.000 as a one-time payment. Pay via QRIS, then message WhatsApp 6282131404044 with your Device ID to receive your per-device unlock code — the code only works on that device. Enter the code on the lock screen and the app opens again.",
           "Apakah ada versi PC?": "Is there a PC version?",
           "Ada. SIA Muse PC v2.11 berjalan di Windows dengan tampilan dashboard: daftar layanan di sisi kiri, akun-akun tersusun dalam grid, dan panel browser di dalam aplikasi untuk membuka akun — login sekali, tanpa PIN berulang.": "Yes. SIA Muse PC v2.11 runs on Windows with a dashboard layout: the service list on the left, accounts arranged in a grid, and an in-app browser panel for opening accounts — log in once, no repeated PINs.",
           "Capek login ulang tiap ganti akun?": "Tired of logging in every time you switch accounts?",
           "Semua akunmu, satu aplikasi. Coba GRATIS 3 hari — tanpa kartu, tanpa daftar. Lanjut Rp50.000/tahun atau Rp200.000 sekali bayar, selamanya.": "All your accounts, one app. Try it FREE for 3 days — no card, no sign-up. Continue at Rp50.000/year or Rp200.000 one-time, forever.",
           "APK v3.3 · 1,8 MB · Unduh permanen di": "APK v3.3 · 1.8 MB · Permanent download at",
-          "· Beli lewat WhatsApp 082131404044": "· Buy via WhatsApp 082131404044",
+          "· Beli lewat WhatsApp 6282131404044": "· Buy via WhatsApp 6282131404044",
           "Kelola akun AI, media sosial, dan email dalam satu aplikasi.": "Manage your AI, social media, and email accounts in one app.",
           "Pengunjung": "Visitors",
           "Dilihat dari negara mana saja?": "Which countries are visiting?",
@@ -1891,7 +2002,11 @@
           "Beli Lifetime via WhatsApp": "通过 WhatsApp 购买终身版",
           "Hitung sendiri:": "自己算算：",
           "4 tahun tahunan = Rp200.000, sama dengan harga Lifetime — tahun ke-5 dan seterusnya gratis.": "年付版 4 年 = Rp200.000，与终身版价格相同——第 5 年起免费。",
-          "Bingung soal pembayaran? Silakan kontak WhatsApp": "对付款有疑问？请通过 WhatsApp 联系我们",
+          "Bingung soal pembayaran? Silakan kontak": "对付款有疑问？请联系",
+          "Bayar via Wise": "通过 Wise 付款",
+          "Kirim Rp50.000 untuk Tahunan atau Rp200.000 untuk Lifetime lewat Wise ke email berikut. Setelah itu, kirim bukti bayar dan ID Perangkat ke WhatsApp 6282131404044 untuk menerima kode buka kunci.": "通过 Wise 将年付版 Rp50.000 或终身版 Rp200.000 发送到下面的邮箱。然后将付款凭证和设备 ID 发送到 WhatsApp 6282131404044，即可收到解锁码。",
+          "Salin email": "复制邮箱",
+          "Kirim bukti via WhatsApp": "通过 WhatsApp 发送凭证",
           "Cara beli": "购买方式",
           "Bayar via QRIS": "通过 QRIS 付款",
           "Bayar lisensi Tahunan Rp50.000/tahun atau Lifetime Rp200.000 lewat QRIS yang tampil di aplikasi.": "用应用中显示的 QRIS 支付年付版许可证 Rp50.000/年，或终身版 Rp200.000。",
@@ -1923,13 +2038,13 @@
           "Bagaimana cara memperbarui aplikasi?": "如何更新应用？",
           "Periksa update lewat Cek Update di layar Pengaturan (tombol gerigi) di dalam aplikasi — Cek Update kini membaca https://herusetya1.github.io/version.json, hosting GitHub Pages yang sudah live. Versi terbaru saat ini adalah SIA Muse v3.3 untuk Android dan v2.11 untuk PC, dan keduanya bisa diunduh dari halaman ini.": "通过应用内 Pengaturan（设置）界面（齿轮按钮）中的 Cek Update 检查更新——Cek Update 现在读取 https://herusetya1.github.io/version.json，GitHub Pages 托管已上线。目前最新版本是 Android 版 SIA Muse v3.3 和 PC 版 v2.11，两者都可从本页下载。",
           "Apa yang terjadi setelah masa trial 3 hari habis?": "3 天试用期结束后会怎样？",
-          "Aplikasi berjalan sebagai trial gratis selama 3 hari sejak pertama dibuka. Setelah masa trial habis, layar kunci akan menutupi aplikasi sampai kamu membeli lisensi — layar kunci itu menampilkan harga dan ID Perangkat HP-mu. Pilih Tahunan Rp50.000/tahun (berlaku 1 tahun, lalu terkunci lagi sampai diperpanjang) atau Lifetime Rp200.000 sekali bayar. Bayar via QRIS, lalu hubungi WhatsApp 082131404044 sambil mengirim ID Perangkat untuk menerima kode buka kunci per-device — kode hanya berlaku di perangkat itu. Masukkan kodenya di layar kunci, aplikasi terbuka lagi.": "应用自首次打开起免费试用 3 天。试用结束后，锁屏会覆盖应用，直到你购买许可证——锁屏上显示价格和你手机的设备 ID。选择年付版 Rp50.000/年（有效期 1 年，之后再次锁定直至续费）或终身版 Rp200.000 一次性付清。通过 QRIS 付款，然后联系 WhatsApp 082131404044 并发送设备 ID，接收每台设备专属的解锁码——解锁码仅对该设备有效。在锁屏输入解锁码，应用即可重新打开。",
+          "Aplikasi berjalan sebagai trial gratis selama 3 hari sejak pertama dibuka. Setelah masa trial habis, layar kunci akan menutupi aplikasi sampai kamu membeli lisensi — layar kunci itu menampilkan harga dan ID Perangkat HP-mu. Pilih Tahunan Rp50.000/tahun (berlaku 1 tahun, lalu terkunci lagi sampai diperpanjang) atau Lifetime Rp200.000 sekali bayar. Bayar via QRIS, lalu hubungi WhatsApp 6282131404044 sambil mengirim ID Perangkat untuk menerima kode buka kunci per-device — kode hanya berlaku di perangkat itu. Masukkan kodenya di layar kunci, aplikasi terbuka lagi.": "应用自首次打开起免费试用 3 天。试用结束后，锁屏会覆盖应用，直到你购买许可证——锁屏上显示价格和你手机的设备 ID。选择年付版 Rp50.000/年（有效期 1 年，之后再次锁定直至续费）或终身版 Rp200.000 一次性付清。通过 QRIS 付款，然后联系 WhatsApp 6282131404044 并发送设备 ID，接收每台设备专属的解锁码——解锁码仅对该设备有效。在锁屏输入解锁码，应用即可重新打开。",
           "Apakah ada versi PC?": "有 PC 版吗？",
           "Ada. SIA Muse PC v2.11 berjalan di Windows dengan tampilan dashboard: daftar layanan di sisi kiri, akun-akun tersusun dalam grid, dan panel browser di dalam aplikasi untuk membuka akun — login sekali, tanpa PIN berulang.": "有。SIA Muse PC v2.11 在 Windows 上运行，采用仪表盘布局：左侧是服务列表，账号排列成网格，应用内有浏览器面板打开账号——登录一次，无需反复输入 PIN。",
           "Capek login ulang tiap ganti akun?": "厌倦了每次切换账号都重新登录吗？",
           "Semua akunmu, satu aplikasi. Coba GRATIS 3 hari — tanpa kartu, tanpa daftar. Lanjut Rp50.000/tahun atau Rp200.000 sekali bayar, selamanya.": "所有账号，一个应用。免费试用 3 天——无需银行卡，无需注册。之后 Rp50.000/年，或 Rp200.000 一次性付清，终身使用。",
           "APK v3.3 · 1,8 MB · Unduh permanen di": "APK v3.3 · 1.8 MB · 永久下载地址",
-          "· Beli lewat WhatsApp 082131404044": "· 通过 WhatsApp 082131404044 购买",
+          "· Beli lewat WhatsApp 6282131404044": "· 通过 WhatsApp 6282131404044 购买",
           "Kelola akun AI, media sosial, dan email dalam satu aplikasi.": "在一个应用中管理你的 AI、社交媒体和邮箱账号。",
           "Pengunjung": "访客",
           "Dilihat dari negara mana saja?": "访客来自哪些国家？",
@@ -1953,7 +2068,7 @@
           "Pakai semua fitur gratis selama 3 hari tanpa kartu dan tanpa daftar. Cocok? Lanjut Rp50.000/tahun atau Rp200.000 sekali bayar.": "3 天内免费使用全部功能，无需银行卡，无需注册。合适的话，之后只需 Rp50.000/年，或 Rp200.000 一次性付清。",
           "SIA Muse bisa dicoba gratis selama 3 hari sejak pertama dibuka — tanpa kartu, tanpa daftar. Selama masa trial, kamu bisa menambahkan akun dan merasakan sendiri bedanya berganti akun tanpa login ulang.": "SIA Muse 自首次打开起可免费试用 3 天——无需银行卡，无需注册。试用期间，你可以添加自己的账号，亲身感受切换账号无需重新登录的差别。",
           "Kalau cocok, ada dua pilihan lisensi dan keduanya berlaku per perangkat. Tahunan Rp50.000/tahun memberi akses penuh selama 1 tahun. Lifetime Rp200.000 sekali bayar memberi akses selamanya di perangkat itu — setara 4 tahun tahunan, tahun ke-5 dan seterusnya gratis.": "如果合适，有两种许可证可选，都是按每台设备计算。年付版 Rp50.000/年，提供 1 年完整访问。终身版 Rp200.000 一次性付清，在该设备上终身使用——相当于 4 年年付版，第 5 年起免费。",
-          "Setelah trial habis, layar kunci menampilkan harga dan ID Perangkat HP-mu. Bayar via QRIS, kirim bukti bayar dan ID Perangkat lewat WhatsApp, lalu masukkan kode buka kunci yang dikirim — kode itu hanya berlaku di perangkat tersebut. Bingung soal pembayaran? Kontak WhatsApp 6282131404044.": "试用结束后，锁屏会显示价格和你手机的设备 ID。通过 QRIS 付款，用 WhatsApp 发送付款凭证和设备 ID，然后输入收到的解锁码——该解锁码仅对该设备有效。对付款有疑问？请通过 WhatsApp 联系 6282131404044。",
+          "Setelah trial habis, layar kunci menampilkan harga dan ID Perangkat HP-mu. Bayar via QRIS, kirim bukti bayar dan ID Perangkat lewat WhatsApp, lalu masukkan kode buka kunci yang dikirim — kode itu hanya berlaku di perangkat tersebut. Bingung soal pembayaran? Kontak WhatsApp 6282131404044.": "试用结束后，锁屏会显示价格和你手机的设备 ID。通过 QRIS 付款，用 WhatsApp 发送付款凭证和设备 ID，然后输入收到的解锁码——该解锁码仅对该设备有效。对付款有疑问？请联系 WhatsApp 6282131404044。",
           "Satu Aplikasi untuk Semua Akun, Tanpa Login Ulang": "一个应用管理所有账号，无需重新登录",
           "Gmail, YouTube, Instagram, TikTok, dan lainnya dalam satu aplikasi — cookie tiap akun tersimpan aman di perangkatmu.": "Gmail、YouTube、Instagram、TikTok 等都在一个应用里——每个账号的 Cookie 都安全地保存在你的设备上。",
           "Punya banyak akun itu biasa: beberapa Gmail, beberapa channel YouTube, akun media sosial, marketplace, sampai layanan AI. Yang melelahkan adalah logout dan login manual setiap kali berpindah akun.": "账号多很正常：好几个 Gmail、好几个 YouTube 频道、社交媒体账号、电商平台，甚至 AI 服务。真正累人的是每次切换账号都要手动退出再登录。",
@@ -2078,7 +2193,11 @@
           "Beli Lifetime via WhatsApp": "WhatsApp से लाइफ़टाइम खरीदें",
           "Hitung sendiri:": "खुद हिसाब लगाएँ:",
           "4 tahun tahunan = Rp200.000, sama dengan harga Lifetime — tahun ke-5 dan seterusnya gratis.": "वार्षिक के 4 साल = Rp200.000, लाइफ़टाइम की कीमत के बराबर — पाँचवाँ साल और आगे मुफ़्त।",
-          "Bingung soal pembayaran? Silakan kontak WhatsApp": "भुगतान को लेकर उलझन है? कृपया WhatsApp पर संपर्क करें",
+          "Bingung soal pembayaran? Silakan kontak": "भुगतान को लेकर उलझन है? कृपया यहाँ संपर्क करें —",
+          "Bayar via Wise": "Wise से भुगतान करें",
+          "Kirim Rp50.000 untuk Tahunan atau Rp200.000 untuk Lifetime lewat Wise ke email berikut. Setelah itu, kirim bukti bayar dan ID Perangkat ke WhatsApp 6282131404044 untuk menerima kode buka kunci.": "वार्षिक के लिए Rp50.000 या लाइफ़टाइम के लिए Rp200.000 Wise से नीचे दिए गए ईमेल पर भेजें। फिर अनलॉक कोड पाने के लिए भुगतान का प्रमाण और डिवाइस ID WhatsApp 6282131404044 पर भेजें।",
+          "Salin email": "ईमेल कॉपी करें",
+          "Kirim bukti via WhatsApp": "WhatsApp पर प्रमाण भेजें",
           "Cara beli": "कैसे खरीदें",
           "Bayar via QRIS": "QRIS से भुगतान करें",
           "Bayar lisensi Tahunan Rp50.000/tahun atau Lifetime Rp200.000 lewat QRIS yang tampil di aplikasi.": "ऐप में दिखने वाले QRIS से वार्षिक लाइसेंस Rp50.000/वर्ष या लाइफ़टाइम Rp200.000 का भुगतान करें।",
@@ -2110,13 +2229,13 @@
           "Bagaimana cara memperbarui aplikasi?": "ऐप कैसे अपडेट करें?",
           "Periksa update lewat Cek Update di layar Pengaturan (tombol gerigi) di dalam aplikasi — Cek Update kini membaca https://herusetya1.github.io/version.json, hosting GitHub Pages yang sudah live. Versi terbaru saat ini adalah SIA Muse v3.3 untuk Android dan v2.11 untuk PC, dan keduanya bisa diunduh dari halaman ini.": "ऐप के अंदर Pengaturan (सेटिंग) स्क्रीन (गियर बटन) में Cek Update से अपडेट जाँचें — Cek Update अब https://herusetya1.github.io/version.json पढ़ता है, GitHub Pages होस्टिंग लाइव है। नवीनतम संस्करण Android के लिए SIA Muse v3.3 और PC के लिए v2.11 हैं, और दोनों इस पेज से डाउनलोड हो सकते हैं।",
           "Apa yang terjadi setelah masa trial 3 hari habis?": "3 दिन का ट्रायल खत्म होने के बाद क्या होता है?",
-          "Aplikasi berjalan sebagai trial gratis selama 3 hari sejak pertama dibuka. Setelah masa trial habis, layar kunci akan menutupi aplikasi sampai kamu membeli lisensi — layar kunci itu menampilkan harga dan ID Perangkat HP-mu. Pilih Tahunan Rp50.000/tahun (berlaku 1 tahun, lalu terkunci lagi sampai diperpanjang) atau Lifetime Rp200.000 sekali bayar. Bayar via QRIS, lalu hubungi WhatsApp 082131404044 sambil mengirim ID Perangkat untuk menerima kode buka kunci per-device — kode hanya berlaku di perangkat itu. Masukkan kodenya di layar kunci, aplikasi terbuka lagi.": "ऐप पहली बार खोलने से 3 दिन मुफ़्त ट्रायल के रूप में चलता है। ट्रायल खत्म होने पर लॉक स्क्रीन ऐप को ढक लेती है जब तक आप लाइसेंस न खरीदें — उस लॉक स्क्रीन पर कीमतें और आपके फोन की डिवाइस ID दिखती है। वार्षिक Rp50.000/वर्ष चुनें (1 साल मान्य, फिर नवीनीकरण तक फिर लॉक) या लाइफ़टाइम Rp200.000 एक बार भुगतान। QRIS से भुगतान करें, फिर अपनी डिवाइस ID के साथ WhatsApp 082131404044 पर संपर्क करके प्रति-डिवाइस अनलॉक कोड पाएँ — कोड सिर्फ़ उसी डिवाइस पर चलता है। लॉक स्क्रीन पर कोड डालें, ऐप फिर खुल जाता है।",
+          "Aplikasi berjalan sebagai trial gratis selama 3 hari sejak pertama dibuka. Setelah masa trial habis, layar kunci akan menutupi aplikasi sampai kamu membeli lisensi — layar kunci itu menampilkan harga dan ID Perangkat HP-mu. Pilih Tahunan Rp50.000/tahun (berlaku 1 tahun, lalu terkunci lagi sampai diperpanjang) atau Lifetime Rp200.000 sekali bayar. Bayar via QRIS, lalu hubungi WhatsApp 6282131404044 sambil mengirim ID Perangkat untuk menerima kode buka kunci per-device — kode hanya berlaku di perangkat itu. Masukkan kodenya di layar kunci, aplikasi terbuka lagi.": "ऐप पहली बार खोलने से 3 दिन मुफ़्त ट्रायल के रूप में चलता है। ट्रायल खत्म होने पर लॉक स्क्रीन ऐप को ढक लेती है जब तक आप लाइसेंस न खरीदें — उस लॉक स्क्रीन पर कीमतें और आपके फोन की डिवाइस ID दिखती है। वार्षिक Rp50.000/वर्ष चुनें (1 साल मान्य, फिर नवीनीकरण तक फिर लॉक) या लाइफ़टाइम Rp200.000 एक बार भुगतान। QRIS से भुगतान करें, फिर अपनी डिवाइस ID के साथ WhatsApp 6282131404044 पर संपर्क करके प्रति-डिवाइस अनलॉक कोड पाएँ — कोड सिर्फ़ उसी डिवाइस पर चलता है। लॉक स्क्रीन पर कोड डालें, ऐप फिर खुल जाता है।",
           "Apakah ada versi PC?": "क्या PC संस्करण है?",
           "Ada. SIA Muse PC v2.11 berjalan di Windows dengan tampilan dashboard: daftar layanan di sisi kiri, akun-akun tersusun dalam grid, dan panel browser di dalam aplikasi untuk membuka akun — login sekali, tanpa PIN berulang.": "हाँ। SIA Muse PC v2.11 Windows पर डैशबोर्ड लेआउट के साथ चलता है: बाईं ओर सेवा सूची, ग्रिड में सजे खाते, और खाते खोलने के लिए ऐप के अंदर ब्राउज़र पैनल — एक बार लॉगिन, बार-बार PIN नहीं।",
           "Capek login ulang tiap ganti akun?": "हर बार खाता बदलने पर फिर लॉगिन से थक गए?",
           "Semua akunmu, satu aplikasi. Coba GRATIS 3 hari — tanpa kartu, tanpa daftar. Lanjut Rp50.000/tahun atau Rp200.000 sekali bayar, selamanya.": "आपके सभी खाते, एक ही ऐप। 3 दिन मुफ़्त आज़माएँ — बिना कार्ड, बिना रजिस्ट्रेशन। फिर Rp50.000/वर्ष या Rp200.000 एक बार भुगतान, हमेशा के लिए।",
           "APK v3.3 · 1,8 MB · Unduh permanen di": "APK v3.3 · 1.8 MB · स्थायी डाउनलोड",
-          "· Beli lewat WhatsApp 082131404044": "· WhatsApp 082131404044 से खरीदें",
+          "· Beli lewat WhatsApp 6282131404044": "· WhatsApp 6282131404044 से खरीदें",
           "Kelola akun AI, media sosial, dan email dalam satu aplikasi.": "अपने AI, सोशल मीडिया और ईमेल खाते एक ही ऐप में संभालें।",
           "Pengunjung": "आगंतुक",
           "Dilihat dari negara mana saja?": "आगंतुक किन देशों से आ रहे हैं?",
@@ -2263,7 +2382,11 @@
           "Beli Lifetime via WhatsApp": "Comprar De por vida por WhatsApp",
           "Hitung sendiri:": "Haz las cuentas:",
           "4 tahun tahunan = Rp200.000, sama dengan harga Lifetime — tahun ke-5 dan seterusnya gratis.": "4 años del plan Anual = Rp200.000, lo mismo que el plan De por vida: el quinto año y los siguientes salen gratis.",
-          "Bingung soal pembayaran? Silakan kontak WhatsApp": "¿Dudas con el pago? Contáctanos por WhatsApp",
+          "Bingung soal pembayaran? Silakan kontak": "¿Dudas con el pago? Contáctanos por",
+          "Bayar via Wise": "Paga con Wise",
+          "Kirim Rp50.000 untuk Tahunan atau Rp200.000 untuk Lifetime lewat Wise ke email berikut. Setelah itu, kirim bukti bayar dan ID Perangkat ke WhatsApp 6282131404044 untuk menerima kode buka kunci.": "Envía Rp50.000 por el plan Anual o Rp200.000 por el De por vida con Wise al correo siguiente. Después envía el comprobante de pago y tu ID de dispositivo al WhatsApp 6282131404044 para recibir tu código de desbloqueo.",
+          "Salin email": "Copiar correo",
+          "Kirim bukti via WhatsApp": "Enviar comprobante por WhatsApp",
           "Cara beli": "Cómo comprar",
           "Bayar via QRIS": "Paga con QRIS",
           "Bayar lisensi Tahunan Rp50.000/tahun atau Lifetime Rp200.000 lewat QRIS yang tampil di aplikasi.": "Paga la licencia Anual de Rp50.000/año o la De por vida de Rp200.000 con el QRIS que muestra la app.",
@@ -2295,13 +2418,13 @@
           "Bagaimana cara memperbarui aplikasi?": "¿Cómo actualizo la app?",
           "Periksa update lewat Cek Update di layar Pengaturan (tombol gerigi) di dalam aplikasi — Cek Update kini membaca https://herusetya1.github.io/version.json, hosting GitHub Pages yang sudah live. Versi terbaru saat ini adalah SIA Muse v3.3 untuk Android dan v2.11 untuk PC, dan keduanya bisa diunduh dari halaman ini.": "Busca actualizaciones con Cek Update en la pantalla Pengaturan (Ajustes, el botón del engranaje) dentro de la app: Cek Update ahora lee https://herusetya1.github.io/version.json y el alojamiento en GitHub Pages ya está activo. Las versiones más recientes son SIA Muse v3.3 para Android y v2.11 para PC, y ambas se pueden descargar desde esta página.",
           "Apa yang terjadi setelah masa trial 3 hari habis?": "¿Qué pasa cuando termina la prueba de 3 días?",
-          "Aplikasi berjalan sebagai trial gratis selama 3 hari sejak pertama dibuka. Setelah masa trial habis, layar kunci akan menutupi aplikasi sampai kamu membeli lisensi — layar kunci itu menampilkan harga dan ID Perangkat HP-mu. Pilih Tahunan Rp50.000/tahun (berlaku 1 tahun, lalu terkunci lagi sampai diperpanjang) atau Lifetime Rp200.000 sekali bayar. Bayar via QRIS, lalu hubungi WhatsApp 082131404044 sambil mengirim ID Perangkat untuk menerima kode buka kunci per-device — kode hanya berlaku di perangkat itu. Masukkan kodenya di layar kunci, aplikasi terbuka lagi.": "La app funciona como prueba gratuita durante 3 días desde que la abres por primera vez. Al terminar, una pantalla de bloqueo cubre la app hasta que compres una licencia; esa pantalla muestra los precios y el ID de dispositivo de tu teléfono. Elige Anual por Rp50.000/año (válida 1 año; después se bloquea de nuevo hasta renovarla) o De por vida por Rp200.000 en un solo pago. Paga con QRIS y escribe al WhatsApp 082131404044 con tu ID de dispositivo para recibir tu código de desbloqueo por dispositivo: el código solo funciona en ese dispositivo. Introduce el código en la pantalla de bloqueo y la app se abre de nuevo.",
+          "Aplikasi berjalan sebagai trial gratis selama 3 hari sejak pertama dibuka. Setelah masa trial habis, layar kunci akan menutupi aplikasi sampai kamu membeli lisensi — layar kunci itu menampilkan harga dan ID Perangkat HP-mu. Pilih Tahunan Rp50.000/tahun (berlaku 1 tahun, lalu terkunci lagi sampai diperpanjang) atau Lifetime Rp200.000 sekali bayar. Bayar via QRIS, lalu hubungi WhatsApp 6282131404044 sambil mengirim ID Perangkat untuk menerima kode buka kunci per-device — kode hanya berlaku di perangkat itu. Masukkan kodenya di layar kunci, aplikasi terbuka lagi.": "La app funciona como prueba gratuita durante 3 días desde que la abres por primera vez. Al terminar, una pantalla de bloqueo cubre la app hasta que compres una licencia; esa pantalla muestra los precios y el ID de dispositivo de tu teléfono. Elige Anual por Rp50.000/año (válida 1 año; después se bloquea de nuevo hasta renovarla) o De por vida por Rp200.000 en un solo pago. Paga con QRIS y escribe al WhatsApp 6282131404044 con tu ID de dispositivo para recibir tu código de desbloqueo por dispositivo: el código solo funciona en ese dispositivo. Introduce el código en la pantalla de bloqueo y la app se abre de nuevo.",
           "Apakah ada versi PC?": "¿Hay versión para PC?",
           "Ada. SIA Muse PC v2.11 berjalan di Windows dengan tampilan dashboard: daftar layanan di sisi kiri, akun-akun tersusun dalam grid, dan panel browser di dalam aplikasi untuk membuka akun — login sekali, tanpa PIN berulang.": "Sí. SIA Muse PC v2.11 funciona en Windows con un panel de control: la lista de servicios a la izquierda, las cuentas en cuadrícula y un navegador dentro de la app para abrir cuentas. Inicias sesión una vez, sin PIN una y otra vez.",
           "Capek login ulang tiap ganti akun?": "¿Cansado de iniciar sesión cada vez que cambias de cuenta?",
           "Semua akunmu, satu aplikasi. Coba GRATIS 3 hari — tanpa kartu, tanpa daftar. Lanjut Rp50.000/tahun atau Rp200.000 sekali bayar, selamanya.": "Todas tus cuentas, una sola app. Pruébala GRATIS 3 días, sin tarjeta ni registro. Sigue por Rp50.000/año o Rp200.000 en un solo pago, para siempre.",
           "APK v3.3 · 1,8 MB · Unduh permanen di": "APK v3.3 · 1,8 MB · Descarga permanente en",
-          "· Beli lewat WhatsApp 082131404044": "· Compra por WhatsApp 082131404044",
+          "· Beli lewat WhatsApp 6282131404044": "· Compra por WhatsApp 6282131404044",
           "Kelola akun AI, media sosial, dan email dalam satu aplikasi.": "Gestiona tus cuentas de IA, redes sociales y correo en una sola app.",
           "Pengunjung": "Visitantes",
           "Dilihat dari negara mana saja?": "¿Desde qué países nos visitan?",
@@ -2325,7 +2448,7 @@
           "Pakai semua fitur gratis selama 3 hari tanpa kartu dan tanpa daftar. Cocok? Lanjut Rp50.000/tahun atau Rp200.000 sekali bayar.": "Usa todas las funciones gratis durante 3 días, sin tarjeta y sin registro. ¿Te gusta? Continúa por Rp50.000/año o Rp200.000 en un solo pago.",
           "SIA Muse bisa dicoba gratis selama 3 hari sejak pertama dibuka — tanpa kartu, tanpa daftar. Selama masa trial, kamu bisa menambahkan akun dan merasakan sendiri bedanya berganti akun tanpa login ulang.": "SIA Muse se puede probar gratis durante 3 días desde la primera apertura, sin tarjeta y sin registro. Durante la prueba puedes añadir tus cuentas y sentir tú mismo la diferencia de cambiar de cuenta sin volver a iniciar sesión.",
           "Kalau cocok, ada dua pilihan lisensi dan keduanya berlaku per perangkat. Tahunan Rp50.000/tahun memberi akses penuh selama 1 tahun. Lifetime Rp200.000 sekali bayar memberi akses selamanya di perangkat itu — setara 4 tahun tahunan, tahun ke-5 dan seterusnya gratis.": "Si te encaja, hay dos opciones de licencia y ambas son por dispositivo. La anual, Rp50.000/año, da acceso completo durante 1 año. La Lifetime, Rp200.000 en un solo pago, da acceso para siempre en ese dispositivo: equivale a 4 años de la anual, y el quinto año en adelante es gratis.",
-          "Setelah trial habis, layar kunci menampilkan harga dan ID Perangkat HP-mu. Bayar via QRIS, kirim bukti bayar dan ID Perangkat lewat WhatsApp, lalu masukkan kode buka kunci yang dikirim — kode itu hanya berlaku di perangkat tersebut. Bingung soal pembayaran? Kontak WhatsApp 6282131404044.": "Cuando termina la prueba, la pantalla de bloqueo muestra los precios y el ID de dispositivo de tu teléfono. Paga con QRIS, envía el comprobante y el ID de dispositivo por WhatsApp y luego introduce el código de desbloqueo que recibas: ese código solo funciona en ese dispositivo. ¿Dudas con el pago? Contacta por WhatsApp al 6282131404044.",
+          "Setelah trial habis, layar kunci menampilkan harga dan ID Perangkat HP-mu. Bayar via QRIS, kirim bukti bayar dan ID Perangkat lewat WhatsApp, lalu masukkan kode buka kunci yang dikirim — kode itu hanya berlaku di perangkat tersebut. Bingung soal pembayaran? Kontak WhatsApp 6282131404044.": "Cuando termina la prueba, la pantalla de bloqueo muestra los precios y el ID de dispositivo de tu teléfono. Paga con QRIS, envía el comprobante y el ID de dispositivo por WhatsApp y luego introduce el código de desbloqueo que recibas: ese código solo funciona en ese dispositivo. ¿Dudas con el pago? Escribe al WhatsApp 6282131404044.",
           "Satu Aplikasi untuk Semua Akun, Tanpa Login Ulang": "Una sola app para todas tus cuentas, sin volver a iniciar sesión",
           "Gmail, YouTube, Instagram, TikTok, dan lainnya dalam satu aplikasi — cookie tiap akun tersimpan aman di perangkatmu.": "Gmail, YouTube, Instagram, TikTok y más en una sola app: las cookies de cada cuenta se guardan de forma segura en tu dispositivo.",
           "Punya banyak akun itu biasa: beberapa Gmail, beberapa channel YouTube, akun media sosial, marketplace, sampai layanan AI. Yang melelahkan adalah logout dan login manual setiap kali berpindah akun.": "Tener muchas cuentas es normal: varios Gmail, varios canales de YouTube, cuentas de redes sociales, marketplaces e incluso servicios de IA. Lo agotador es cerrar sesión y volver a iniciarla manualmente cada vez que cambias de cuenta.",
@@ -2451,7 +2574,11 @@
           "Beli Lifetime via WhatsApp": "شراء مدى الحياة عبر WhatsApp",
           "Hitung sendiri:": "احسبها بنفسك:",
           "4 tahun tahunan = Rp200.000, sama dengan harga Lifetime — tahun ke-5 dan seterusnya gratis.": "4 سنوات من الخطة السنوية = Rp200.000، وهو سعر خطة مدى الحياة نفسه — السنة الخامسة وما بعدها مجانًا.",
-          "Bingung soal pembayaran? Silakan kontak WhatsApp": "هل لديك استفسار عن الدفع؟ تواصل معنا عبر WhatsApp",
+          "Bingung soal pembayaran? Silakan kontak": "هل لديك استفسار عن الدفع؟ تواصل معنا عبر",
+          "Bayar via Wise": "ادفع عبر Wise",
+          "Kirim Rp50.000 untuk Tahunan atau Rp200.000 untuk Lifetime lewat Wise ke email berikut. Setelah itu, kirim bukti bayar dan ID Perangkat ke WhatsApp 6282131404044 untuk menerima kode buka kunci.": "أرسل Rp50.000 للخطة السنوية أو Rp200.000 لخطة مدى الحياة عبر Wise إلى البريد الإلكتروني التالي. ثم أرسل إثبات الدفع ومعرّف جهازك إلى WhatsApp 6282131404044 لاستلام رمز فتح القفل.",
+          "Salin email": "نسخ البريد الإلكتروني",
+          "Kirim bukti via WhatsApp": "إرسال الإثبات عبر WhatsApp",
           "Cara beli": "طريقة الشراء",
           "Bayar via QRIS": "ادفع عبر QRIS",
           "Bayar lisensi Tahunan Rp50.000/tahun atau Lifetime Rp200.000 lewat QRIS yang tampil di aplikasi.": "ادفع ثمن الترخيص السنوي Rp50.000/سنة أو ترخيص مدى الحياة Rp200.000 عبر QRIS المعروض في التطبيق.",
@@ -2483,13 +2610,13 @@
           "Bagaimana cara memperbarui aplikasi?": "كيف أحدّث التطبيق؟",
           "Periksa update lewat Cek Update di layar Pengaturan (tombol gerigi) di dalam aplikasi — Cek Update kini membaca https://herusetya1.github.io/version.json, hosting GitHub Pages yang sudah live. Versi terbaru saat ini adalah SIA Muse v3.3 untuk Android dan v2.11 untuk PC, dan keduanya bisa diunduh dari halaman ini.": "تحقق من التحديثات عبر Cek Update في شاشة Pengaturan (الإعدادات، زر الترس) داخل التطبيق — يقرأ Cek Update الآن https://herusetya1.github.io/version.json، واستضافة GitHub Pages أصبحت مباشرة. أحدث إصدارين هما SIA Muse v3.3 لنظام Android وv2.11 للكمبيوتر، وكلاهما قابل للتنزيل من هذه الصفحة.",
           "Apa yang terjadi setelah masa trial 3 hari habis?": "ماذا يحدث بعد انتهاء التجربة المجانية لمدة 3 أيام؟",
-          "Aplikasi berjalan sebagai trial gratis selama 3 hari sejak pertama dibuka. Setelah masa trial habis, layar kunci akan menutupi aplikasi sampai kamu membeli lisensi — layar kunci itu menampilkan harga dan ID Perangkat HP-mu. Pilih Tahunan Rp50.000/tahun (berlaku 1 tahun, lalu terkunci lagi sampai diperpanjang) atau Lifetime Rp200.000 sekali bayar. Bayar via QRIS, lalu hubungi WhatsApp 082131404044 sambil mengirim ID Perangkat untuk menerima kode buka kunci per-device — kode hanya berlaku di perangkat itu. Masukkan kodenya di layar kunci, aplikasi terbuka lagi.": "يعمل التطبيق كتجربة مجانية لمدة 3 أيام من أول فتح. بعد انتهاء التجربة، تغطي شاشة قفل التطبيق حتى تشتري ترخيصًا — تعرض شاشة القفل الأسعار ومعرّف جهاز هاتفك. اختر السنوي Rp50.000/سنة (صالح لسنة واحدة، ثم يُقفل من جديد حتى التجديد) أو مدى الحياة Rp200.000 بدفعة واحدة. ادفع عبر QRIS، ثم راسل WhatsApp 082131404044 مع معرّف جهازك لاستلام رمز فتح القفل الخاص بجهازك — الرمز يعمل على ذلك الجهاز فقط. أدخل الرمز في شاشة القفل فيُفتح التطبيق من جديد.",
+          "Aplikasi berjalan sebagai trial gratis selama 3 hari sejak pertama dibuka. Setelah masa trial habis, layar kunci akan menutupi aplikasi sampai kamu membeli lisensi — layar kunci itu menampilkan harga dan ID Perangkat HP-mu. Pilih Tahunan Rp50.000/tahun (berlaku 1 tahun, lalu terkunci lagi sampai diperpanjang) atau Lifetime Rp200.000 sekali bayar. Bayar via QRIS, lalu hubungi WhatsApp 6282131404044 sambil mengirim ID Perangkat untuk menerima kode buka kunci per-device — kode hanya berlaku di perangkat itu. Masukkan kodenya di layar kunci, aplikasi terbuka lagi.": "يعمل التطبيق كتجربة مجانية لمدة 3 أيام من أول فتح. بعد انتهاء التجربة، تغطي شاشة قفل التطبيق حتى تشتري ترخيصًا — تعرض شاشة القفل الأسعار ومعرّف جهاز هاتفك. اختر السنوي Rp50.000/سنة (صالح لسنة واحدة، ثم يُقفل من جديد حتى التجديد) أو مدى الحياة Rp200.000 بدفعة واحدة. ادفع عبر QRIS، ثم راسل WhatsApp 6282131404044 مع معرّف جهازك لاستلام رمز فتح القفل الخاص بجهازك — الرمز يعمل على ذلك الجهاز فقط. أدخل الرمز في شاشة القفل فيُفتح التطبيق من جديد.",
           "Apakah ada versi PC?": "هل توجد نسخة للكمبيوتر؟",
           "Ada. SIA Muse PC v2.11 berjalan di Windows dengan tampilan dashboard: daftar layanan di sisi kiri, akun-akun tersusun dalam grid, dan panel browser di dalam aplikasi untuk membuka akun — login sekali, tanpa PIN berulang.": "نعم. يعمل SIA Muse PC v2.11 على Windows بلوحة تحكم: قائمة الخدمات على اليسار، والحسابات مرتبة في شبكة، ولوحة متصفح داخل التطبيق لفتح الحسابات — سجّل الدخول مرة واحدة، دون رمز PIN متكرر.",
           "Capek login ulang tiap ganti akun?": "تعبت من تسجيل الدخول كلما بدّلت حسابك؟",
           "Semua akunmu, satu aplikasi. Coba GRATIS 3 hari — tanpa kartu, tanpa daftar. Lanjut Rp50.000/tahun atau Rp200.000 sekali bayar, selamanya.": "جميع حساباتك، تطبيق واحد. جرّب مجانًا 3 أيام — دون بطاقة ودون تسجيل. ثم تابع بـRp50.000/سنة أو Rp200.000 بدفعة واحدة، مدى الحياة.",
           "APK v3.3 · 1,8 MB · Unduh permanen di": "APK v3.3 · 1.8 MB · التنزيل الدائم على",
-          "· Beli lewat WhatsApp 082131404044": "· الشراء عبر WhatsApp 082131404044",
+          "· Beli lewat WhatsApp 6282131404044": "· الشراء عبر WhatsApp 6282131404044",
           "Kelola akun AI, media sosial, dan email dalam satu aplikasi.": "أدر حسابات الذكاء الاصطناعي والتواصل الاجتماعي والبريد الإلكتروني في تطبيق واحد.",
           "Pengunjung": "الزوار",
           "Dilihat dari negara mana saja?": "من أي دول يأتي الزوار؟",
@@ -2513,7 +2640,7 @@
           "Pakai semua fitur gratis selama 3 hari tanpa kartu dan tanpa daftar. Cocok? Lanjut Rp50.000/tahun atau Rp200.000 sekali bayar.": "استخدم كل الميزات مجانًا لمدة 3 أيام، دون بطاقة ودون تسجيل. أعجبك؟ تابع مقابل Rp50.000/سنة أو Rp200.000 دفعة واحدة.",
           "SIA Muse bisa dicoba gratis selama 3 hari sejak pertama dibuka — tanpa kartu, tanpa daftar. Selama masa trial, kamu bisa menambahkan akun dan merasakan sendiri bedanya berganti akun tanpa login ulang.": "يمكن تجربة SIA Muse مجانًا لمدة 3 أيام من أول فتح — دون بطاقة ودون تسجيل. خلال التجربة يمكنك إضافة حساباتك وأن تشعر بنفسك بفرق تبديل الحسابات دون تسجيل دخول جديد.",
           "Kalau cocok, ada dua pilihan lisensi dan keduanya berlaku per perangkat. Tahunan Rp50.000/tahun memberi akses penuh selama 1 tahun. Lifetime Rp200.000 sekali bayar memberi akses selamanya di perangkat itu — setara 4 tahun tahunan, tahun ke-5 dan seterusnya gratis.": "إن ناسبك، فهناك خياران للترخيص وكلاهما لكل جهاز. السنوي Rp50.000/سنة يمنح وصولًا كاملًا لمدة سنة واحدة. وLifetime مقابل Rp200.000 دفعة واحدة يمنح وصولًا دائمًا على ذلك الجهاز — ما يعادل 4 سنوات من السنوي، والسنة الخامسة وما بعدها مجانًا.",
-          "Setelah trial habis, layar kunci menampilkan harga dan ID Perangkat HP-mu. Bayar via QRIS, kirim bukti bayar dan ID Perangkat lewat WhatsApp, lalu masukkan kode buka kunci yang dikirim — kode itu hanya berlaku di perangkat tersebut. Bingung soal pembayaran? Kontak WhatsApp 6282131404044.": "عند انتهاء التجربة تعرض شاشة القفل الأسعار ومعرّف جهاز هاتفك. ادفع عبر QRIS، وأرسل إثبات الدفع ومعرّف الجهاز عبر WhatsApp، ثم أدخل رمز فتح القفل الذي يصلك — فهذا الرمز يعمل على ذلك الجهاز فقط. محتار بشأن الدفع؟ تواصل عبر WhatsApp على 6282131404044.",
+          "Setelah trial habis, layar kunci menampilkan harga dan ID Perangkat HP-mu. Bayar via QRIS, kirim bukti bayar dan ID Perangkat lewat WhatsApp, lalu masukkan kode buka kunci yang dikirim — kode itu hanya berlaku di perangkat tersebut. Bingung soal pembayaran? Kontak WhatsApp 6282131404044.": "عند انتهاء التجربة تعرض شاشة القفل الأسعار ومعرّف جهاز هاتفك. ادفع عبر QRIS، وأرسل إثبات الدفع ومعرّف الجهاز عبر WhatsApp، ثم أدخل رمز فتح القفل الذي يصلك — فهذا الرمز يعمل على ذلك الجهاز فقط. محتار بشأن الدفع؟ تواصل عبر WhatsApp 6282131404044.",
           "Satu Aplikasi untuk Semua Akun, Tanpa Login Ulang": "تطبيق واحد لكل حساباتك، دون تسجيل دخول جديد",
           "Gmail, YouTube, Instagram, TikTok, dan lainnya dalam satu aplikasi — cookie tiap akun tersimpan aman di perangkatmu.": "Gmail وYouTube وInstagram وTikTok وغيرها في تطبيق واحد — ملفات تعريف ارتباط كل حساب محفوظة بأمان على جهازك.",
           "Punya banyak akun itu biasa: beberapa Gmail, beberapa channel YouTube, akun media sosial, marketplace, sampai layanan AI. Yang melelahkan adalah logout dan login manual setiap kali berpindah akun.": "امتلاك حسابات كثيرة أمر عادي: عدة حسابات Gmail، وعدة قنوات YouTube، وحسابات تواصل اجتماعي، وأسواق إلكترونية، وحتى خدمات ذكاء اصطناعي. المرهق هو تسجيل الخروج والدخول يدويًا كلما بدّلت حسابك.",
@@ -2636,7 +2763,11 @@
           "Beli Lifetime via WhatsApp": "Acheter l'À vie via WhatsApp",
           "Hitung sendiri:": "Faites le calcul :",
           "4 tahun tahunan = Rp200.000, sama dengan harga Lifetime — tahun ke-5 dan seterusnya gratis.": "4 ans d'Annuel = Rp200.000, le même prix que l'À vie : la 5e année et les suivantes sont gratuites.",
-          "Bingung soal pembayaran? Silakan kontak WhatsApp": "Une question sur le paiement ? Contactez-nous sur WhatsApp",
+          "Bingung soal pembayaran? Silakan kontak": "Une question sur le paiement ? Contactez-nous sur",
+          "Bayar via Wise": "Payez avec Wise",
+          "Kirim Rp50.000 untuk Tahunan atau Rp200.000 untuk Lifetime lewat Wise ke email berikut. Setelah itu, kirim bukti bayar dan ID Perangkat ke WhatsApp 6282131404044 untuk menerima kode buka kunci.": "Envoyez Rp50.000 pour l'Annuel ou Rp200.000 pour l'À vie via Wise à l'adresse e-mail ci-dessous. Envoyez ensuite votre preuve de paiement et votre ID d'appareil au WhatsApp 6282131404044 pour recevoir votre code de déverrouillage.",
+          "Salin email": "Copier l'e-mail",
+          "Kirim bukti via WhatsApp": "Envoyer la preuve par WhatsApp",
           "Cara beli": "Comment acheter",
           "Bayar via QRIS": "Payez via QRIS",
           "Bayar lisensi Tahunan Rp50.000/tahun atau Lifetime Rp200.000 lewat QRIS yang tampil di aplikasi.": "Payez la licence Annuelle à Rp50.000/an ou l'À vie à Rp200.000 avec le QRIS affiché dans l'app.",
@@ -2668,13 +2799,13 @@
           "Bagaimana cara memperbarui aplikasi?": "Comment mettre à jour l'app ?",
           "Periksa update lewat Cek Update di layar Pengaturan (tombol gerigi) di dalam aplikasi — Cek Update kini membaca https://herusetya1.github.io/version.json, hosting GitHub Pages yang sudah live. Versi terbaru saat ini adalah SIA Muse v3.3 untuk Android dan v2.11 untuk PC, dan keduanya bisa diunduh dari halaman ini.": "Vérifiez les mises à jour via Cek Update dans l'écran Pengaturan (Réglages, le bouton engrenage) de l'app : Cek Update lit désormais https://herusetya1.github.io/version.json, et l'hébergement GitHub Pages est en ligne. Les dernières versions sont SIA Muse v3.3 pour Android et v2.11 pour PC, toutes deux téléchargeables depuis cette page.",
           "Apa yang terjadi setelah masa trial 3 hari habis?": "Que se passe-t-il après l'essai de 3 jours ?",
-          "Aplikasi berjalan sebagai trial gratis selama 3 hari sejak pertama dibuka. Setelah masa trial habis, layar kunci akan menutupi aplikasi sampai kamu membeli lisensi — layar kunci itu menampilkan harga dan ID Perangkat HP-mu. Pilih Tahunan Rp50.000/tahun (berlaku 1 tahun, lalu terkunci lagi sampai diperpanjang) atau Lifetime Rp200.000 sekali bayar. Bayar via QRIS, lalu hubungi WhatsApp 082131404044 sambil mengirim ID Perangkat untuk menerima kode buka kunci per-device — kode hanya berlaku di perangkat itu. Masukkan kodenya di layar kunci, aplikasi terbuka lagi.": "L'app fonctionne en essai gratuit pendant 3 jours dès la première ouverture. Une fois l'essai terminé, un écran de verrouillage recouvre l'app jusqu'à l'achat d'une licence ; cet écran affiche les tarifs et l'ID d'appareil de votre téléphone. Choisissez l'Annuel à Rp50.000/an (valable 1 an, puis verrouillé à nouveau jusqu'au renouvellement) ou l'À vie à Rp200.000 en un seul paiement. Payez via QRIS, puis écrivez au WhatsApp 082131404044 avec votre ID d'appareil pour recevoir votre code de déverrouillage par appareil : le code ne fonctionne que sur cet appareil. Saisissez le code sur l'écran de verrouillage et l'app se rouvre.",
+          "Aplikasi berjalan sebagai trial gratis selama 3 hari sejak pertama dibuka. Setelah masa trial habis, layar kunci akan menutupi aplikasi sampai kamu membeli lisensi — layar kunci itu menampilkan harga dan ID Perangkat HP-mu. Pilih Tahunan Rp50.000/tahun (berlaku 1 tahun, lalu terkunci lagi sampai diperpanjang) atau Lifetime Rp200.000 sekali bayar. Bayar via QRIS, lalu hubungi WhatsApp 6282131404044 sambil mengirim ID Perangkat untuk menerima kode buka kunci per-device — kode hanya berlaku di perangkat itu. Masukkan kodenya di layar kunci, aplikasi terbuka lagi.": "L'app fonctionne en essai gratuit pendant 3 jours dès la première ouverture. Une fois l'essai terminé, un écran de verrouillage recouvre l'app jusqu'à l'achat d'une licence ; cet écran affiche les tarifs et l'ID d'appareil de votre téléphone. Choisissez l'Annuel à Rp50.000/an (valable 1 an, puis verrouillé à nouveau jusqu'au renouvellement) ou l'À vie à Rp200.000 en un seul paiement. Payez via QRIS, puis écrivez au WhatsApp 6282131404044 avec votre ID d'appareil pour recevoir votre code de déverrouillage par appareil : le code ne fonctionne que sur cet appareil. Saisissez le code sur l'écran de verrouillage et l'app se rouvre.",
           "Apakah ada versi PC?": "Existe-t-il une version PC ?",
           "Ada. SIA Muse PC v2.11 berjalan di Windows dengan tampilan dashboard: daftar layanan di sisi kiri, akun-akun tersusun dalam grid, dan panel browser di dalam aplikasi untuk membuka akun — login sekali, tanpa PIN berulang.": "Oui. SIA Muse PC v2.11 tourne sous Windows avec un tableau de bord : la liste des services à gauche, les comptes en grille, et un navigateur intégré pour ouvrir les comptes. Connectez-vous une fois, sans code PIN à répétition.",
           "Capek login ulang tiap ganti akun?": "Fatigué de vous reconnecter à chaque changement de compte ?",
           "Semua akunmu, satu aplikasi. Coba GRATIS 3 hari — tanpa kartu, tanpa daftar. Lanjut Rp50.000/tahun atau Rp200.000 sekali bayar, selamanya.": "Tous vos comptes, une seule app. Essayez GRATUITEMENT 3 jours, sans carte ni inscription. Continuez pour Rp50.000/an ou Rp200.000 en un seul paiement, à vie.",
           "APK v3.3 · 1,8 MB · Unduh permanen di": "APK v3.3 · 1,8 MB · Téléchargement permanent sur",
-          "· Beli lewat WhatsApp 082131404044": "· Achat via WhatsApp 082131404044",
+          "· Beli lewat WhatsApp 6282131404044": "· Achat via WhatsApp 6282131404044",
           "Kelola akun AI, media sosial, dan email dalam satu aplikasi.": "Gérez vos comptes d'IA, de réseaux sociaux et d'e-mail dans une seule app.",
           "Pengunjung": "Visiteurs",
           "Dilihat dari negara mana saja?": "De quels pays viennent les visiteurs ?",
@@ -2698,7 +2829,7 @@
           "Pakai semua fitur gratis selama 3 hari tanpa kartu dan tanpa daftar. Cocok? Lanjut Rp50.000/tahun atau Rp200.000 sekali bayar.": "Utilisez toutes les fonctions gratuitement pendant 3 jours, sans carte et sans inscription. Ça vous plaît ? Continuez pour Rp50.000/an ou Rp200.000 en paiement unique.",
           "SIA Muse bisa dicoba gratis selama 3 hari sejak pertama dibuka — tanpa kartu, tanpa daftar. Selama masa trial, kamu bisa menambahkan akun dan merasakan sendiri bedanya berganti akun tanpa login ulang.": "SIA Muse peut être essayé gratuitement pendant 3 jours dès la première ouverture, sans carte et sans inscription. Pendant l'essai, vous pouvez ajouter vos comptes et ressentir vous-même la différence : changer de compte sans vous reconnecter.",
           "Kalau cocok, ada dua pilihan lisensi dan keduanya berlaku per perangkat. Tahunan Rp50.000/tahun memberi akses penuh selama 1 tahun. Lifetime Rp200.000 sekali bayar memberi akses selamanya di perangkat itu — setara 4 tahun tahunan, tahun ke-5 dan seterusnya gratis.": "Si cela vous convient, deux licences sont proposées, toutes deux par appareil. L'annuelle à Rp50.000/an donne un accès complet pendant 1 an. La Lifetime à Rp200.000 en paiement unique donne un accès à vie sur cet appareil : l'équivalent de 4 ans d'annuelle, la 5e année et les suivantes étant gratuites.",
-          "Setelah trial habis, layar kunci menampilkan harga dan ID Perangkat HP-mu. Bayar via QRIS, kirim bukti bayar dan ID Perangkat lewat WhatsApp, lalu masukkan kode buka kunci yang dikirim — kode itu hanya berlaku di perangkat tersebut. Bingung soal pembayaran? Kontak WhatsApp 6282131404044.": "À la fin de l'essai, l'écran de verrouillage affiche les prix et l'ID d'appareil de votre téléphone. Payez par QRIS, envoyez la preuve de paiement et l'ID d'appareil par WhatsApp, puis saisissez le code de déverrouillage reçu : ce code ne fonctionne que sur cet appareil. Un doute sur le paiement ? Contactez WhatsApp au 6282131404044.",
+          "Setelah trial habis, layar kunci menampilkan harga dan ID Perangkat HP-mu. Bayar via QRIS, kirim bukti bayar dan ID Perangkat lewat WhatsApp, lalu masukkan kode buka kunci yang dikirim — kode itu hanya berlaku di perangkat tersebut. Bingung soal pembayaran? Kontak WhatsApp 6282131404044.": "À la fin de l'essai, l'écran de verrouillage affiche les prix et l'ID d'appareil de votre téléphone. Payez par QRIS, envoyez la preuve de paiement et l'ID d'appareil par WhatsApp, puis saisissez le code de déverrouillage reçu : ce code ne fonctionne que sur cet appareil. Un doute sur le paiement ? Écrivez au WhatsApp 6282131404044.",
           "Satu Aplikasi untuk Semua Akun, Tanpa Login Ulang": "Une seule app pour tous vos comptes, sans reconnexion",
           "Gmail, YouTube, Instagram, TikTok, dan lainnya dalam satu aplikasi — cookie tiap akun tersimpan aman di perangkatmu.": "Gmail, YouTube, Instagram, TikTok et bien d'autres dans une seule app : les cookies de chaque compte sont conservés en sécurité sur votre appareil.",
           "Punya banyak akun itu biasa: beberapa Gmail, beberapa channel YouTube, akun media sosial, marketplace, sampai layanan AI. Yang melelahkan adalah logout dan login manual setiap kali berpindah akun.": "Avoir beaucoup de comptes est normal : plusieurs Gmail, plusieurs chaînes YouTube, des comptes de réseaux sociaux, des marketplaces, même des services d'IA. Ce qui épuise, c'est de se déconnecter et de se reconnecter manuellement à chaque changement de compte.",
@@ -2821,7 +2952,11 @@
           "Beli Lifetime via WhatsApp": "Comprar Vitalício pelo WhatsApp",
           "Hitung sendiri:": "Faça as contas:",
           "4 tahun tahunan = Rp200.000, sama dengan harga Lifetime — tahun ke-5 dan seterusnya gratis.": "4 anos do Anual = Rp200.000, o mesmo preço do Vitalício: o 5º ano em diante sai grátis.",
-          "Bingung soal pembayaran? Silakan kontak WhatsApp": "Dúvidas sobre o pagamento? Fale conosco no WhatsApp",
+          "Bingung soal pembayaran? Silakan kontak": "Dúvidas sobre o pagamento? Fale conosco no",
+          "Bayar via Wise": "Pague com Wise",
+          "Kirim Rp50.000 untuk Tahunan atau Rp200.000 untuk Lifetime lewat Wise ke email berikut. Setelah itu, kirim bukti bayar dan ID Perangkat ke WhatsApp 6282131404044 untuk menerima kode buka kunci.": "Envie Rp50.000 pelo Anual ou Rp200.000 pelo Vitalício via Wise para o e-mail abaixo. Depois envie o comprovante de pagamento e o ID do aparelho para o WhatsApp 6282131404044 para receber seu código de desbloqueio.",
+          "Salin email": "Copiar e-mail",
+          "Kirim bukti via WhatsApp": "Enviar comprovante pelo WhatsApp",
           "Cara beli": "Como comprar",
           "Bayar via QRIS": "Pague via QRIS",
           "Bayar lisensi Tahunan Rp50.000/tahun atau Lifetime Rp200.000 lewat QRIS yang tampil di aplikasi.": "Pague a licença Anual de Rp50.000/ano ou a Vitalícia de Rp200.000 pelo QRIS exibido no app.",
@@ -2853,13 +2988,13 @@
           "Bagaimana cara memperbarui aplikasi?": "Como atualizo o app?",
           "Periksa update lewat Cek Update di layar Pengaturan (tombol gerigi) di dalam aplikasi — Cek Update kini membaca https://herusetya1.github.io/version.json, hosting GitHub Pages yang sudah live. Versi terbaru saat ini adalah SIA Muse v3.3 untuk Android dan v2.11 untuk PC, dan keduanya bisa diunduh dari halaman ini.": "Verifique atualizações pelo Cek Update na tela Pengaturan (Configurações, o botão de engrenagem) dentro do app: o Cek Update agora lê https://herusetya1.github.io/version.json, e a hospedagem no GitHub Pages já está no ar. As versões mais recentes são o SIA Muse v3.3 para Android e a v2.11 para PC, e ambas podem ser baixadas desta página.",
           "Apa yang terjadi setelah masa trial 3 hari habis?": "O que acontece depois do teste de 3 dias?",
-          "Aplikasi berjalan sebagai trial gratis selama 3 hari sejak pertama dibuka. Setelah masa trial habis, layar kunci akan menutupi aplikasi sampai kamu membeli lisensi — layar kunci itu menampilkan harga dan ID Perangkat HP-mu. Pilih Tahunan Rp50.000/tahun (berlaku 1 tahun, lalu terkunci lagi sampai diperpanjang) atau Lifetime Rp200.000 sekali bayar. Bayar via QRIS, lalu hubungi WhatsApp 082131404044 sambil mengirim ID Perangkat untuk menerima kode buka kunci per-device — kode hanya berlaku di perangkat itu. Masukkan kodenya di layar kunci, aplikasi terbuka lagi.": "O app funciona como teste grátis por 3 dias a partir da primeira abertura. Quando o teste termina, uma tela de bloqueio cobre o app até você comprar uma licença; essa tela mostra os preços e o ID do aparelho do seu celular. Escolha o Anual por Rp50.000/ano (válido por 1 ano; depois bloqueia de novo até renovar) ou o Vitalício por Rp200.000 em pagamento único. Pague via QRIS e fale no WhatsApp 082131404044 com o seu ID do aparelho para receber o código de desbloqueio por aparelho: o código só funciona naquele aparelho. Digite o código na tela de bloqueio e o app abre de novo.",
+          "Aplikasi berjalan sebagai trial gratis selama 3 hari sejak pertama dibuka. Setelah masa trial habis, layar kunci akan menutupi aplikasi sampai kamu membeli lisensi — layar kunci itu menampilkan harga dan ID Perangkat HP-mu. Pilih Tahunan Rp50.000/tahun (berlaku 1 tahun, lalu terkunci lagi sampai diperpanjang) atau Lifetime Rp200.000 sekali bayar. Bayar via QRIS, lalu hubungi WhatsApp 6282131404044 sambil mengirim ID Perangkat untuk menerima kode buka kunci per-device — kode hanya berlaku di perangkat itu. Masukkan kodenya di layar kunci, aplikasi terbuka lagi.": "O app funciona como teste grátis por 3 dias a partir da primeira abertura. Quando o teste termina, uma tela de bloqueio cobre o app até você comprar uma licença; essa tela mostra os preços e o ID do aparelho do seu celular. Escolha o Anual por Rp50.000/ano (válido por 1 ano; depois bloqueia de novo até renovar) ou o Vitalício por Rp200.000 em pagamento único. Pague via QRIS e fale no WhatsApp 6282131404044 com o seu ID do aparelho para receber o código de desbloqueio por aparelho: o código só funciona naquele aparelho. Digite o código na tela de bloqueio e o app abre de novo.",
           "Apakah ada versi PC?": "Existe versão para PC?",
           "Ada. SIA Muse PC v2.11 berjalan di Windows dengan tampilan dashboard: daftar layanan di sisi kiri, akun-akun tersusun dalam grid, dan panel browser di dalam aplikasi untuk membuka akun — login sekali, tanpa PIN berulang.": "Existe. O SIA Muse PC v2.11 roda no Windows com um painel: a lista de serviços à esquerda, as contas em grade e um navegador dentro do app para abrir as contas. Faça login uma vez, sem PIN repetido.",
           "Capek login ulang tiap ganti akun?": "Cansado de fazer login toda vez que troca de conta?",
           "Semua akunmu, satu aplikasi. Coba GRATIS 3 hari — tanpa kartu, tanpa daftar. Lanjut Rp50.000/tahun atau Rp200.000 sekali bayar, selamanya.": "Todas as suas contas, um só app. Teste GRÁTIS por 3 dias, sem cartão e sem cadastro. Continue por Rp50.000/ano ou Rp200.000 em pagamento único, para sempre.",
           "APK v3.3 · 1,8 MB · Unduh permanen di": "APK v3.3 · 1,8 MB · Download permanente em",
-          "· Beli lewat WhatsApp 082131404044": "· Compre pelo WhatsApp 082131404044",
+          "· Beli lewat WhatsApp 6282131404044": "· Compre pelo WhatsApp 6282131404044",
           "Kelola akun AI, media sosial, dan email dalam satu aplikasi.": "Gerencie suas contas de IA, redes sociais e e-mail em um só app.",
           "Pengunjung": "Visitantes",
           "Dilihat dari negara mana saja?": "De quais países vêm os visitantes?",
@@ -3009,7 +3144,11 @@
           "Beli Lifetime via WhatsApp": "WhatsApp-এ লাইফটাইম কিনুন",
           "Hitung sendiri:": "নিজেই হিসাব করুন:",
           "4 tahun tahunan = Rp200.000, sama dengan harga Lifetime — tahun ke-5 dan seterusnya gratis.": "4 বছরের বার্ষিক = Rp200.000, লাইফটাইমের দামের সমান — 5ম বছর থেকে বাকিটা ফ্রি।",
-          "Bingung soal pembayaran? Silakan kontak WhatsApp": "পেমেন্ট নিয়ে দ্বিধা আছে? WhatsApp-এ যোগাযোগ করুন",
+          "Bingung soal pembayaran? Silakan kontak": "পেমেন্ট নিয়ে দ্বিধা আছে? যোগাযোগ করুন —",
+          "Bayar via Wise": "Wise দিয়ে পেমেন্ট করুন",
+          "Kirim Rp50.000 untuk Tahunan atau Rp200.000 untuk Lifetime lewat Wise ke email berikut. Setelah itu, kirim bukti bayar dan ID Perangkat ke WhatsApp 6282131404044 untuk menerima kode buka kunci.": "বার্ষিকের জন্য Rp50.000 অথবা লাইফটাইমের জন্য Rp200.000 Wise দিয়ে নিচের ইমেল ঠিকানায় পাঠান। তারপর আনলক কোড পেতে পেমেন্টের প্রমাণ আর ডিভাইস ID WhatsApp 6282131404044-এ পাঠান।",
+          "Salin email": "ইমেল কপি করুন",
+          "Kirim bukti via WhatsApp": "WhatsApp-এ প্রমাণ পাঠান",
           "Cara beli": "কীভাবে কিনবেন",
           "Bayar via QRIS": "QRIS দিয়ে পেমেন্ট করুন",
           "Bayar lisensi Tahunan Rp50.000/tahun atau Lifetime Rp200.000 lewat QRIS yang tampil di aplikasi.": "অ্যাপে দেখানো QRIS দিয়ে বার্ষিক লাইসেন্স Rp50.000/বছর অথবা লাইফটাইম Rp200.000 পেমেন্ট করুন।",
@@ -3041,13 +3180,13 @@
           "Bagaimana cara memperbarui aplikasi?": "অ্যাপ কীভাবে আপডেট করব?",
           "Periksa update lewat Cek Update di layar Pengaturan (tombol gerigi) di dalam aplikasi — Cek Update kini membaca https://herusetya1.github.io/version.json, hosting GitHub Pages yang sudah live. Versi terbaru saat ini adalah SIA Muse v3.3 untuk Android dan v2.11 untuk PC, dan keduanya bisa diunduh dari halaman ini.": "অ্যাপের ভেতরে Pengaturan (সেটিংস) স্ক্রিনে (গিয়ার বোতাম) Cek Update দিয়ে আপডেট দেখুন — Cek Update এখন https://herusetya1.github.io/version.json পড়ে, GitHub Pages হোস্টিং চালু আছে। বর্তমান সর্বশেষ সংস্করণ Android-এর জন্য SIA Muse v3.3 আর PC-র জন্য v2.11, দুটোই এই পেজ থেকে ডাউনলোড করা যায়।",
           "Apa yang terjadi setelah masa trial 3 hari habis?": "3 দিনের ট্রায়াল শেষ হলে কী হয়?",
-          "Aplikasi berjalan sebagai trial gratis selama 3 hari sejak pertama dibuka. Setelah masa trial habis, layar kunci akan menutupi aplikasi sampai kamu membeli lisensi — layar kunci itu menampilkan harga dan ID Perangkat HP-mu. Pilih Tahunan Rp50.000/tahun (berlaku 1 tahun, lalu terkunci lagi sampai diperpanjang) atau Lifetime Rp200.000 sekali bayar. Bayar via QRIS, lalu hubungi WhatsApp 082131404044 sambil mengirim ID Perangkat untuk menerima kode buka kunci per-device — kode hanya berlaku di perangkat itu. Masukkan kodenya di layar kunci, aplikasi terbuka lagi.": "অ্যাপটি প্রথমবার খোলার পর থেকে 3 দিন ফ্রি ট্রায়াল হিসেবে চলে। ট্রায়াল শেষ হলে লাইসেন্স না কেনা পর্যন্ত লক স্ক্রিন অ্যাপটি ঢেকে রাখবে — সেই লক স্ক্রিনে দাম আর আপনার ফোনের ডিভাইস ID দেখায়। বার্ষিক Rp50.000/বছর বেছে নিন (1 বছর চলবে, তারপর নবায়ন না করা পর্যন্ত আবার লক হবে) অথবা লাইফটাইম Rp200.000 একবার পেমেন্টে। QRIS দিয়ে পেমেন্ট করে ডিভাইস ID পাঠিয়ে WhatsApp 082131404044-এ যোগাযোগ করুন প্রতি-ডিভাইস আনলক কোড পেতে — কোডটি শুধু সেই ডিভাইসেই কাজ করে। লক স্ক্রিনে কোডটি বসান, অ্যাপ আবার খুলবে।",
+          "Aplikasi berjalan sebagai trial gratis selama 3 hari sejak pertama dibuka. Setelah masa trial habis, layar kunci akan menutupi aplikasi sampai kamu membeli lisensi — layar kunci itu menampilkan harga dan ID Perangkat HP-mu. Pilih Tahunan Rp50.000/tahun (berlaku 1 tahun, lalu terkunci lagi sampai diperpanjang) atau Lifetime Rp200.000 sekali bayar. Bayar via QRIS, lalu hubungi WhatsApp 6282131404044 sambil mengirim ID Perangkat untuk menerima kode buka kunci per-device — kode hanya berlaku di perangkat itu. Masukkan kodenya di layar kunci, aplikasi terbuka lagi.": "অ্যাপটি প্রথমবার খোলার পর থেকে 3 দিন ফ্রি ট্রায়াল হিসেবে চলে। ট্রায়াল শেষ হলে লাইসেন্স না কেনা পর্যন্ত লক স্ক্রিন অ্যাপটি ঢেকে রাখবে — সেই লক স্ক্রিনে দাম আর আপনার ফোনের ডিভাইস ID দেখায়। বার্ষিক Rp50.000/বছর বেছে নিন (1 বছর চলবে, তারপর নবায়ন না করা পর্যন্ত আবার লক হবে) অথবা লাইফটাইম Rp200.000 একবার পেমেন্টে। QRIS দিয়ে পেমেন্ট করে ডিভাইস ID পাঠিয়ে WhatsApp 6282131404044-এ যোগাযোগ করুন প্রতি-ডিভাইস আনলক কোড পেতে — কোডটি শুধু সেই ডিভাইসেই কাজ করে। লক স্ক্রিনে কোডটি বসান, অ্যাপ আবার খুলবে।",
           "Apakah ada versi PC?": "PC সংস্করণ আছে কি?",
           "Ada. SIA Muse PC v2.11 berjalan di Windows dengan tampilan dashboard: daftar layanan di sisi kiri, akun-akun tersusun dalam grid, dan panel browser di dalam aplikasi untuk membuka akun — login sekali, tanpa PIN berulang.": "আছে। SIA Muse PC v2.11 Windows-এ ড্যাশবোর্ড লেআউটে চলে: বাঁয়ে সেবার তালিকা, গ্রিডে সাজানো অ্যাকাউন্ট, আর অ্যাকাউন্ট খোলার জন্য অ্যাপের ভেতরে ব্রাউজার প্যানেল — একবার লগইন, বারবার PIN নয়।",
           "Capek login ulang tiap ganti akun?": "প্রতিবার অ্যাকাউন্ট বদলে আবার লগইন করতে করতে ক্লান্ত?",
           "Semua akunmu, satu aplikasi. Coba GRATIS 3 hari — tanpa kartu, tanpa daftar. Lanjut Rp50.000/tahun atau Rp200.000 sekali bayar, selamanya.": "আপনার সব অ্যাকাউন্ট, এক অ্যাপ। 3 দিন ফ্রি ট্রাই করুন — কার্ড ছাড়া, সাইন-আপ ছাড়া। এরপর Rp50.000/বছর অথবা Rp200.000 একবার পেমেন্টে, সারাজীবন।",
           "APK v3.3 · 1,8 MB · Unduh permanen di": "APK v3.3 · 1.8 MB · স্থায়ী ডাউনলোড",
-          "· Beli lewat WhatsApp 082131404044": "· WhatsApp 082131404044-এ কিনুন",
+          "· Beli lewat WhatsApp 6282131404044": "· WhatsApp 6282131404044-এ কিনুন",
           "Kelola akun AI, media sosial, dan email dalam satu aplikasi.": "AI, সোশ্যাল মিডিয়া আর ইমেইল অ্যাকাউন্ট এক অ্যাপেই পরিচালনা করুন।",
           "Pengunjung": "দর্শনার্থী",
           "Dilihat dari negara mana saja?": "কোন কোন দেশ থেকে দর্শনার্থী আসছেন?",
@@ -3197,7 +3336,11 @@
           "Beli Lifetime via WhatsApp": "WhatsApp پر لائف ٹائم خریدیں",
           "Hitung sendiri:": "خود حساب لگائیں:",
           "4 tahun tahunan = Rp200.000, sama dengan harga Lifetime — tahun ke-5 dan seterusnya gratis.": "4 سال کا سالانہ = Rp200.000، لائف ٹائم کی قیمت کے برابر — پانچواں سال اور اس کے بعد مفت۔",
-          "Bingung soal pembayaran? Silakan kontak WhatsApp": "ادائیگی کے بارے میں الجھن ہے؟ براہ کرم WhatsApp پر رابطہ کریں",
+          "Bingung soal pembayaran? Silakan kontak": "ادائیگی کے بارے میں الجھن ہے؟ رابطہ کریں —",
+          "Bayar via Wise": "Wise سے ادائیگی کریں",
+          "Kirim Rp50.000 untuk Tahunan atau Rp200.000 untuk Lifetime lewat Wise ke email berikut. Setelah itu, kirim bukti bayar dan ID Perangkat ke WhatsApp 6282131404044 untuk menerima kode buka kunci.": "سالانہ کے لیے Rp50.000 یا لائف ٹائم کے لیے Rp200.000 Wise کے ذریعے درج ذیل ای میل پر بھیجیں۔ پھر ان لاک کوڈ حاصل کرنے کے لیے ادائیگی کا ثبوت اور ڈیوائس ID WhatsApp 6282131404044 پر بھیجیں۔",
+          "Salin email": "ای میل کاپی کریں",
+          "Kirim bukti via WhatsApp": "WhatsApp پر ثبوت بھیجیں",
           "Cara beli": "خریدنے کا طریقہ",
           "Bayar via QRIS": "QRIS سے ادائیگی کریں",
           "Bayar lisensi Tahunan Rp50.000/tahun atau Lifetime Rp200.000 lewat QRIS yang tampil di aplikasi.": "ایپ میں دکھائے گئے QRIS سے سالانہ لائسنس Rp50.000/سال یا لائف ٹائم Rp200.000 ادا کریں۔",
@@ -3229,13 +3372,13 @@
           "Bagaimana cara memperbarui aplikasi?": "ایپ کو اپڈیٹ کیسے کروں؟",
           "Periksa update lewat Cek Update di layar Pengaturan (tombol gerigi) di dalam aplikasi — Cek Update kini membaca https://herusetya1.github.io/version.json, hosting GitHub Pages yang sudah live. Versi terbaru saat ini adalah SIA Muse v3.3 untuk Android dan v2.11 untuk PC, dan keduanya bisa diunduh dari halaman ini.": "ایپ کے اندر Pengaturan (سیٹنگز) اسکرین (گیئر بٹن) پر Cek Update کے ذریعے اپڈیٹ جانچیں — Cek Update اب https://herusetya1.github.io/version.json پڑھتا ہے، اور GitHub Pages ہوسٹنگ لائیو ہے۔ تازہ ترین ورژن Android کے لیے SIA Muse v3.3 اور PC کے لیے v2.11 ہیں، اور دونوں اس صفحے سے ڈاؤن لوڈ کیے جا سکتے ہیں۔",
           "Apa yang terjadi setelah masa trial 3 hari habis?": "3 دن کا ٹرائل ختم ہونے کے بعد کیا ہوتا ہے؟",
-          "Aplikasi berjalan sebagai trial gratis selama 3 hari sejak pertama dibuka. Setelah masa trial habis, layar kunci akan menutupi aplikasi sampai kamu membeli lisensi — layar kunci itu menampilkan harga dan ID Perangkat HP-mu. Pilih Tahunan Rp50.000/tahun (berlaku 1 tahun, lalu terkunci lagi sampai diperpanjang) atau Lifetime Rp200.000 sekali bayar. Bayar via QRIS, lalu hubungi WhatsApp 082131404044 sambil mengirim ID Perangkat untuk menerima kode buka kunci per-device — kode hanya berlaku di perangkat itu. Masukkan kodenya di layar kunci, aplikasi terbuka lagi.": "ایپ پہلی بار کھولنے سے 3 دن مفت ٹرائل کے طور پر چلتی ہے۔ ٹرائل ختم ہوتے ہی لاک اسکرین ایپ کو ڈھانپ لیتی ہے جب تک آپ لائسنس نہ خریدیں — وہ لاک اسکرین قیمتیں اور آپ کے فون کی ڈیوائس ID دکھاتی ہے۔ سالانہ Rp50.000/سال چنیں (1 سال کے لیے درست، پھر تجدید تک دوبارہ لاک) یا لائف ٹائم Rp200.000 ایک بار ادائیگی میں۔ QRIS سے ادائیگی کریں، پھر اپنی ڈیوائس ID کے ساتھ WhatsApp 082131404044 پر پیغام بھیجیں تاکہ فی ڈیوائس ان لاک کوڈ ملے — کوڈ صرف اسی ڈیوائس پر چلتا ہے۔ لاک اسکرین پر کوڈ درج کریں اور ایپ دوبارہ کھل جاتی ہے۔",
+          "Aplikasi berjalan sebagai trial gratis selama 3 hari sejak pertama dibuka. Setelah masa trial habis, layar kunci akan menutupi aplikasi sampai kamu membeli lisensi — layar kunci itu menampilkan harga dan ID Perangkat HP-mu. Pilih Tahunan Rp50.000/tahun (berlaku 1 tahun, lalu terkunci lagi sampai diperpanjang) atau Lifetime Rp200.000 sekali bayar. Bayar via QRIS, lalu hubungi WhatsApp 6282131404044 sambil mengirim ID Perangkat untuk menerima kode buka kunci per-device — kode hanya berlaku di perangkat itu. Masukkan kodenya di layar kunci, aplikasi terbuka lagi.": "ایپ پہلی بار کھولنے سے 3 دن مفت ٹرائل کے طور پر چلتی ہے۔ ٹرائل ختم ہوتے ہی لاک اسکرین ایپ کو ڈھانپ لیتی ہے جب تک آپ لائسنس نہ خریدیں — وہ لاک اسکرین قیمتیں اور آپ کے فون کی ڈیوائس ID دکھاتی ہے۔ سالانہ Rp50.000/سال چنیں (1 سال کے لیے درست، پھر تجدید تک دوبارہ لاک) یا لائف ٹائم Rp200.000 ایک بار ادائیگی میں۔ QRIS سے ادائیگی کریں، پھر اپنی ڈیوائس ID کے ساتھ WhatsApp 6282131404044 پر پیغام بھیجیں تاکہ فی ڈیوائس ان لاک کوڈ ملے — کوڈ صرف اسی ڈیوائس پر چلتا ہے۔ لاک اسکرین پر کوڈ درج کریں اور ایپ دوبارہ کھل جاتی ہے۔",
           "Apakah ada versi PC?": "کیا PC ورژن ہے؟",
           "Ada. SIA Muse PC v2.11 berjalan di Windows dengan tampilan dashboard: daftar layanan di sisi kiri, akun-akun tersusun dalam grid, dan panel browser di dalam aplikasi untuk membuka akun — login sekali, tanpa PIN berulang.": "ہاں۔ SIA Muse PC v2.11 Windows پر ڈیش بورڈ لے آؤٹ کے ساتھ چلتا ہے: بائیں طرف سروس فہرست، گرڈ میں سجے اکاؤنٹس، اور اکاؤنٹس کھولنے کے لیے ایپ کے اندر براؤزر پینل — ایک بار لاگ ان، بار بار PIN نہیں۔",
           "Capek login ulang tiap ganti akun?": "ہر بار اکاؤنٹ بدلنے پر دوبارہ لاگ ان سے تھک گئے؟",
           "Semua akunmu, satu aplikasi. Coba GRATIS 3 hari — tanpa kartu, tanpa daftar. Lanjut Rp50.000/tahun atau Rp200.000 sekali bayar, selamanya.": "آپ کے تمام اکاؤنٹس، ایک ہی ایپ۔ 3 دن مفت آزمائیں — کارڈ کے بغیر، سائن اپ کے بغیر۔ آگے Rp50.000/سال یا Rp200.000 ایک بار، ہمیشہ کے لیے۔",
           "APK v3.3 · 1,8 MB · Unduh permanen di": "APK v3.3 · 1.8 MB · مستقل ڈاؤن لوڈ",
-          "· Beli lewat WhatsApp 082131404044": "· WhatsApp 082131404044 پر خریدیں",
+          "· Beli lewat WhatsApp 6282131404044": "· WhatsApp 6282131404044 پر خریدیں",
           "Kelola akun AI, media sosial, dan email dalam satu aplikasi.": "اپنی AI، سوشل میڈیا اور ای میل اکاؤنٹس ایک ہی ایپ میں منظم کریں۔",
           "Pengunjung": "زائرین",
           "Dilihat dari negara mana saja?": "زائرین کن ممالک سے آ رہے ہیں؟",
@@ -3380,7 +3523,7 @@
           var el = node.parentElement;
           while (el && el !== document.body) {
             if (el.classList && (el.classList.contains("phone") || el.classList.contains("pc"))) return true;
-            if (el.id === "langMenu" || el.id === "ipInfo" || el.id === "priceNote") return true;
+            if (el.id === "langMenu" || el.id === "ipInfo" || el.id === "priceNote" || el.id === "wiseCopyStatus") return true;
             el = el.parentElement;
           }
           return false;
@@ -3661,6 +3804,7 @@
             pcCaption.textContent = pcData[pcCurrent].caption[curLang] || pcData[pcCurrent].caption.id;
           }
           syncArticleToggles();
+          syncWiseStatus();
           if (langCurrent) langCurrent.textContent = LANG_SHORT[curLang];
           document.querySelectorAll("#langList button").forEach(function (b) {
             var on = b.getAttribute("data-lang") === curLang;
