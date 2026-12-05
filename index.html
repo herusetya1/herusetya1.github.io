@@ -28,7 +28,7 @@
         --red:#ff6b5e;
         --grad:linear-gradient(92deg,#1fe0ae 0%,#0fd0c5 55%,#14b8dc 100%);
         --radius:20px;
-        --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei","Noto Sans Devanagari","Noto Sans Arabic","Geeza Pro",sans-serif;
+        --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei","Noto Sans Devanagari","Noto Sans Bengali","Noto Sans Arabic","Noto Nastaliq Urdu","Geeza Pro",sans-serif;
       }
       *{box-sizing:border-box}
       html{scroll-behavior:smooth}
@@ -138,12 +138,15 @@
         .lang-btn{padding:8px 11px;gap:5px}
       }
 
-      /* ---------- RTL (Arabic) & script tweaks ----------
+      /* ---------- RTL (Arabic, Urdu) & script tweaks ----------
          Mockups show the real app UI and stay LTR. */
       .phone,.pc,.marquee{direction:ltr}
-      html[lang="ar"] body *{letter-spacing:normal !important}
+      html[lang="ar"] body *,html[lang="ur"] body *{letter-spacing:normal !important}
+      html[lang="bn"] .kicker,html[lang="bn"] .brand small{letter-spacing:normal}
       html[lang="ar"] h1,html[lang="ar"] h2{line-height:1.3}
       html[lang="hi"] h1,html[lang="hi"] h2{line-height:1.28}
+      html[lang="bn"] h1,html[lang="bn"] h2{line-height:1.32}
+      html[lang="ur"] h1,html[lang="ur"] h2{line-height:1.6}
       [dir="rtl"] .nav nav{margin-left:0;margin-inline-start:auto}
       [dir="rtl"] .svc-item .plus{margin-left:0;margin-inline-start:auto}
       [dir="rtl"] .cta-band .btn{margin-left:0;margin-inline-start:auto}
@@ -623,7 +626,9 @@
             <li><button type="button" role="option" data-lang="es" aria-selected="false"><span class="tick"></span>Español<span class="code">ES</span></button></li>
             <li><button type="button" role="option" data-lang="ar" aria-selected="false"><span class="tick"></span>العربية<span class="code">AR</span></button></li>
             <li><button type="button" role="option" data-lang="fr" aria-selected="false"><span class="tick"></span>Français<span class="code">FR</span></button></li>
+            <li><button type="button" role="option" data-lang="bn" aria-selected="false"><span class="tick"></span>বাংলা<span class="code">BN</span></button></li>
             <li><button type="button" role="option" data-lang="pt" aria-selected="false"><span class="tick"></span>Português<span class="code">PT</span></button></li>
+            <li><button type="button" role="option" data-lang="ur" aria-selected="false"><span class="tick"></span>اردو<span class="code">UR</span></button></li>
           </ul>
         </div>
       </div>
@@ -1225,15 +1230,15 @@
         var demoPicked = 1;
         var pcCurrent = "Flow";
 
-        /* Supported languages: Indonesian (default) + 7 international */
-        var LANGS = ["id", "en", "zh", "hi", "es", "ar", "fr", "pt"];
-        var LANG_SHORT = { id: "ID", en: "EN", zh: "中文", hi: "हिन्दी", es: "ES", ar: "العربية", fr: "FR", pt: "PT" };
+        /* Supported languages: Indonesian (default) + 9 international */
+        var LANGS = ["id", "en", "zh", "hi", "es", "ar", "fr", "bn", "pt", "ur"];
+        var LANG_SHORT = { id: "ID", en: "EN", zh: "中文", hi: "हिन्दी", es: "ES", ar: "العربية", fr: "FR", bn: "বাংলা", pt: "PT", ur: "اردو" };
         /* Strings built at runtime (demo status, aria labels) */
         var DYN = {
           opening: {
             id: "Membuka: YouTube #", en: "Opening: YouTube #", zh: "正在打开：YouTube #",
             hi: "खोल रहे हैं: YouTube #", es: "Abriendo: YouTube #", ar: "جارٍ فتح: YouTube #",
-            fr: "Ouverture : YouTube #", pt: "Abrindo: YouTube #"
+            fr: "Ouverture : YouTube #", bn: "খুলছে: YouTube #", pt: "Abrindo: YouTube #", ur: "کھل رہا ہے: YouTube #"
           },
           openAcct: {
             id: function (n) { return "Buka akun YouTube nomor " + n; },
@@ -1243,7 +1248,9 @@
             es: function (n) { return "Abrir la cuenta de YouTube número " + n; },
             ar: function (n) { return "فتح حساب YouTube رقم " + n; },
             fr: function (n) { return "Ouvrir le compte YouTube numéro " + n; },
-            pt: function (n) { return "Abrir a conta do YouTube número " + n; }
+            bn: function (n) { return "YouTube অ্যাকাউন্ট নম্বর " + n + " খুলুন"; },
+            pt: function (n) { return "Abrir a conta do YouTube número " + n; },
+            ur: function (n) { return "YouTube اکاؤنٹ نمبر " + n + " کھولیں"; }
           },
           addAcct: {
             id: function (s) { return "Tambah akun " + s; },
@@ -1253,7 +1260,9 @@
             es: function (s) { return "Añadir cuenta de " + s; },
             ar: function (s) { return "إضافة حساب " + s; },
             fr: function (s) { return "Ajouter un compte " + s; },
-            pt: function (s) { return "Adicionar conta do " + s; }
+            bn: function (s) { return s + " অ্যাকাউন্ট যোগ করুন"; },
+            pt: function (s) { return "Adicionar conta do " + s; },
+            ur: function (s) { return s + " اکاؤنٹ شامل کریں"; }
           }
         };
         function dyn(table) { return table[curLang] || table.id; }
@@ -1318,7 +1327,9 @@
                         es: "Flow: todas tus cuentas ordenadas en una sola pantalla",
                         ar: "Flow: جميع حساباتك مرتبة في شاشة واحدة",
                         fr: "Flow : tous vos comptes bien rangés sur un seul écran",
-                        pt: "Flow: todas as suas contas organizadas em uma só tela"
+                        bn: "Flow: সব অ্যাকাউন্ট এক স্ক্রিনে গোছানো",
+                        pt: "Flow: todas as suas contas organizadas em uma só tela",
+                        ur: "Flow: تمام اکاؤنٹس ایک اسکرین پر سلیقے سے"
                       } },
           Gemini:   { sub: "Google Gemini", icon: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgOTYgOTYiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIxIiB4Mj0iMSIgeTI9IjAiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzQyODVmNCIvPjxzdG9wIG9mZnNldD0iMC41NSIgc3RvcC1jb2xvcj0iIzliNzJjYiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Q5NjU3MCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgZmlsbD0iI2ZmZmZmZiIvPjxwYXRoIGQ9Ik0xMS4wNCAxOS4zMlExMiAyMS41MSAxMiAyNHEwLTIuNDkuOTMtNC42OC45Ni0yLjE5IDIuNTgtMy44MXQzLjgxLTIuNTVRMjEuNTEgMTIgMjQgMTJxLTIuNDkgMC00LjY4LS45M2ExMi4zIDEyLjMgMCAwIDEtMy44MS0yLjU4IDEyLjMgMTIuMyAwIDAgMS0yLjU4LTMuODFRMTIgMi40OSAxMiAwcTAgMi40OS0uOTYgNC42OC0uOTMgMi4xOS0yLjU1IDMuODFhMTIuMyAxMi4zIDAgMCAxLTMuODEgMi41OFEyLjQ5IDEyIDAgMTJxMi40OSAwIDQuNjguOTYgMi4xOS45MyAzLjgxIDIuNTV0Mi41NSAzLjgxIiBmaWxsPSJ1cmwoI2cpIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOC4wMCAxOC4wMCkgc2NhbGUoMi41KSIvPjwvc3ZnPgo=", count: 12,
                       caption: {
@@ -1329,7 +1340,9 @@
                         es: "Gemini: cambia de cuenta de IA sin volver a iniciar sesión",
                         ar: "Gemini: بدّل حسابات الذكاء الاصطناعي دون تسجيل دخول جديد",
                         fr: "Gemini : changez de compte IA sans vous reconnecter",
-                        pt: "Gemini: troque de conta de IA sem fazer login de novo"
+                        bn: "Gemini: আবার লগইন ছাড়া AI অ্যাকাউন্ট বদলান",
+                        pt: "Gemini: troque de conta de IA sem fazer login de novo",
+                        ur: "Gemini: دوبارہ لاگ ان کے بغیر AI اکاؤنٹس بدلیں"
                       } },
           Facebook: { sub: "Media Sosial", icon: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgOTYgOTYiPjxyZWN0IHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgZmlsbD0iI2ZmZmZmZiIvPjxwYXRoIGQ9Ik05LjEwMSAyMy42OTF2LTcuOThINi42Mjd2LTMuNjY3aDIuNDc0di0xLjU4YzAtNC4wODUgMS44NDgtNS45NzggNS44NTgtNS45NzguNDAxIDAgLjk1NS4wNDIgMS40NjguMTAzYTguNjggOC42OCAwIDAgMSAxLjE0MS4xOTV2My4zMjVhOC42MjMgOC42MjMgMCAwIDAtLjY1My0uMDM2IDI2LjgwNSAyNi44MDUgMCAwIDAtLjczMy0uMDA5Yy0uNzA3IDAtMS4yNTkuMDk2LTEuNjc1LjMwOWExLjY4NiAxLjY4NiAwIDAgMC0uNjc5LjYyMmMtLjI1OC40Mi0uMzc0Ljk5NS0uMzc0IDEuNzUydjEuMjk3aDMuOTE5bC0uMzg2IDIuMTAzLS4yODcgMS41NjRoLTMuMjQ2djguMjQ1QzE5LjM5NiAyMy4yMzggMjQgMTguMTc5IDI0IDEyLjA0NGMwLTYuNjI3LTUuMzczLTEyLTEyLTEycy0xMiA1LjM3My0xMiAxMmMwIDUuNjI4IDMuODc0IDEwLjM1IDkuMTAxIDExLjY0N1oiIGZpbGw9IiMxODc3ZjIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEzLjIwIDEzLjIwKSBzY2FsZSgyLjkpIi8+PC9zdmc+Cg==", count: 8,
                       caption: {
@@ -1340,7 +1353,9 @@
                         es: "Facebook: tus cuentas de redes sociales en un solo panel",
                         ar: "Facebook: حسابات التواصل الاجتماعي في لوحة واحدة",
                         fr: "Facebook : vos comptes de réseaux sociaux dans un seul panneau",
-                        pt: "Facebook: suas contas de redes sociais em um só painel"
+                        bn: "Facebook: আপনার সোশ্যাল মিডিয়া অ্যাকাউন্ট এক প্যানেলে",
+                        pt: "Facebook: suas contas de redes sociais em um só painel",
+                        ur: "Facebook: آپ کے سوشل میڈیا اکاؤنٹس ایک ہی پینل میں"
                       } }
         };
         var pcGrid = document.getElementById("pcGrid");
@@ -1390,7 +1405,7 @@
           });
         });
 
-        /* ---------- Languages: ID + EN/ZH/HI/ES/AR/FR/PT (built-in, works offline) ----------
+        /* ---------- Languages: ID + EN/ZH/HI/ES/AR/FR/BN/PT/UR (built-in, works offline) ----------
            Page text swaps via the dictionaries below. The phone/PC mockups
            (.phone / .pc) show the real app UI and are left untouched. */
         var I18N_EN = {
@@ -2488,7 +2503,325 @@
           "· Beli lewat WhatsApp 082131404044": "· Compre pelo WhatsApp 082131404044",
           "Kelola akun AI, media sosial, dan email dalam satu aplikasi.": "Gerencie suas contas de IA, redes sociais e e-mail em um só app."
         };
-        var I18N = { en: I18N_EN, zh: I18N_ZH, hi: I18N_HI, es: I18N_ES, ar: I18N_AR, fr: I18N_FR, pt: I18N_PT };
+        var I18N_BN = {
+          "Semua akunmu, satu tempat": "আপনার সব অ্যাকাউন্ট, এক জায়গায়",
+          "Untuk Apa": "কেন",
+          "Layanan": "সেবাসমূহ",
+          "Tampilan": "প্রিভিউ",
+          "Fitur": "ফিচার",
+          "Harga": "দাম",
+          "Download": "ডাউনলোড",
+          "FAQ": "সাধারণ জিজ্ঞাসা",
+          "Android v3.3 · PC v2.11 · Trial gratis 3 hari": "Android v3.3 · PC v2.11 · 3 দিনের ফ্রি ট্রায়াল",
+          "Capek login ulang": "অ্যাকাউন্ট বদলালেই আবার লগইন",
+          "tiap ganti akun?": "করতে করতে ক্লান্ত?",
+          "Semua akunmu, satu aplikasi — Gmail, YouTube, Instagram, TikTok, ChatGPT, Shopee, dan lainnya, tanpa login ulang.": "আপনার সব অ্যাকাউন্ট এক অ্যাপেই — Gmail, YouTube, Instagram, TikTok, ChatGPT, Shopee আর আরও অনেক কিছু, বারবার লগইন ছাড়াই।",
+          "Download Gratis — Coba 3 Hari": "ফ্রি ডাউনলোড — 3 দিন ট্রাই করুন",
+          "Lihat Harga": "দাম দেখুন",
+          "APK v3.3 · 1,8 MB · tanpa kartu, tanpa daftar.": "APK v3.3 · 1.8 MB · কার্ড ছাড়া, সাইন-আপ ছাড়া।",
+          "Versi PC v2.11 juga tersedia": "PC সংস্করণ v2.11-ও আছে",
+          "Media Sosial": "সোশ্যাল মিডিয়া",
+          "Isi layanan": "সেবাসমূহ",
+          "Akun": "অ্যাকাউন্ট",
+          "Coba": "ট্রাই করুন",
+          "GRATIS 3 hari": "3 দিন ফ্রি",
+          "— tanpa kartu, tanpa daftar. Lanjut": "— কার্ড ছাড়া, সাইন-আপ ছাড়া। এরপর",
+          "Rp50.000/tahun": "Rp50.000/বছর",
+          "atau": "অথবা",
+          "sekali bayar, selamanya.": "একবার পেমেন্ট, সারাজীবন।",
+          "Lihat cara kerjanya": "কীভাবে কাজ করে দেখুন",
+          "Ganti akun semudah mengetuk BUKA.": "অ্যাকাউন্ট বদলানো BUKA চাপার মতোই সহজ।",
+          "Satu layanan bisa menampung sampai 1000 akun. Ketuk BUKA pada akun yang kamu mau, tanpa logout manual dan tanpa login ulang. Coba sendiri — tombol BUKA di HP sebelah ini berfungsi.": "একটি সেবায় 1000টি পর্যন্ত অ্যাকাউন্ট রাখা যায়। যে অ্যাকাউন্টটি চান তার BUKA চাপুন — ম্যানুয়াল লগআউট ছাড়া, আবার লগইন ছাড়া। নিজেই ট্রাই করুন — এখানকার ফোনের BUKA বোতামগুলো সত্যিই কাজ করে।",
+          "Membuka: YouTube #1": "খুলছে: YouTube #1",
+          "Akun tampil dalam grid 2 kolom yang ringkas — lebih banyak akun terlihat dalam satu layar, lengkap dengan bintang favorit.": "অ্যাকাউন্টগুলো সংক্ষিপ্ত 2-কলামের গ্রিডে দেখায়, তাই এক স্ক্রিনে বেশি অ্যাকাউন্ট ধরে, প্রিয় তারকাসহ।",
+          "Untuk apa SIA Muse": "কেন SIA Muse",
+          "Berhenti logout-login berulang kali.": "বারবার লগআউট-লগইন বন্ধ করুন।",
+          "Punya banyak akun itu biasa. Repot berpindah-pindahnya yang tidak perlu.": "অনেক অ্যাকাউন্ট থাকা স্বাভাবিক। সেগুলোর মধ্যে বদলানোর ঝামেলাটা নয়।",
+          "Tanpa SIA Muse": "SIA Muse ছাড়া",
+          "Logout dan login manual setiap ganti akun": "প্রতিবার অ্যাকাউন্ট বদলে ম্যানুয়ালি লগআউট ও লগইন",
+          "Tab, browser, dan aplikasi berserakan": "ট্যাব, ব্রাউজার আর অ্যাপ ছড়িয়ে-ছিটিয়ে",
+          "Bingung akun mana yang sedang aktif": "কোন অ্যাকাউন্টটি চালু আছে তা নিয়ে বিভ্রান্তি",
+          "Pindah HP atau PC berarti login ulang satu per satu": "ফোন বা PC বদলানো মানেই একে একে আবার লগইন",
+          "Dengan SIA Muse": "SIA Muse সহ",
+          "Semua akun rapi dalam satu aplikasi": "সব অ্যাকাউন্ট গোছানোভাবে এক অ্যাপে",
+          "Sampai": "প্রতিটি সেবায়",
+          "1000 akun": "1000 অ্যাকাউন্ট পর্যন্ত",
+          "untuk tiap layanan": "",
+          "Login sekali, tetap login": "একবার লগইন, লগইনই থাকুন",
+          "Ganti akun tanpa logout manual": "ম্যানুয়াল লগআউট ছাড়া অ্যাকাউন্ট বদলান",
+          "Urutan akun bisa": "অ্যাকাউন্টের ক্রম",
+          "digeser (drag)": "ড্র্যাগ করে",
+          "sesuai kebiasaanmu": "আপনার অভ্যাস অনুযায়ী বদলানো যায়",
+          "Satu tempat untuk semua layananmu.": "আপনার সব সেবার জন্য এক জায়গা।",
+          "Layanan AI, media sosial, marketplace, dan email — masing-masing bisa menampung sampai 1000 akun. Layananmu belum ada di daftar? Tambahkan sendiri lewat layanan kustom: web apa pun bisa masuk.": "AI সেবা, সোশ্যাল মিডিয়া, মার্কেটপ্লেস আর ইমেইল — প্রতিটিতে 1000টি পর্যন্ত অ্যাকাউন্ট রাখা যায়। আপনার সেবা তালিকায় নেই? কাস্টম সেবা দিয়ে নিজেই যোগ করুন: যেকোনো ওয়েবসাইটই চলবে।",
+          "Semua": "সব",
+          "Marketplace": "মার্কেটপ্লেস",
+          "Email": "ইমেইল",
+          "· Media Sosial": "· সোশ্যাল মিডিয়া",
+          "· Marketplace": "· মার্কেটপ্লেস",
+          "· Email": "· ইমেইল",
+          "Intip aplikasinya": "অ্যাপটির ভেতরে দেখুন",
+          "Tampilan asli di HP-mu.": "আপনার ফোনে আসল রূপ।",
+          "Cari akun, tambah dengan tombol +, lalu tekan BUKA. Sesederhana itu.": "অ্যাকাউন্ট খুঁজুন, + বোতাম দিয়ে যোগ করুন, তারপর BUKA চাপুন। এতটাই সহজ।",
+          "Daftar layanan Media Sosial": "সোশ্যাল মিডিয়া সেবার তালিকা",
+          "Media sosial: YouTube, Instagram, Threads, Facebook, TikTok, X": "সোশ্যাল মিডিয়া: YouTube, Instagram, Threads, Facebook, TikTok, X",
+          "Sampai 1000 akun per layanan, tinggal ketuk BUKA": "প্রতি সেবায় 1000টি পর্যন্ত অ্যাকাউন্ট, শুধু BUKA চাপুন",
+          "Flow: semua akun tersusun rapi di satu layar": "Flow: সব অ্যাকাউন্ট এক স্ক্রিনে গোছানো",
+          "Fitur v3.3": "v3.3-এর ফিচার",
+          "Dibuat supaya kamu berhenti login ulang.": "বারবার লগইন বন্ধ করার জন্যই তৈরি।",
+          "Sembilan alasan SIA Muse terasa ringan dipakai tiap hari.": "প্রতিদিন ব্যবহারে SIA Muse হালকা লাগার নয়টি কারণ।",
+          "Buka banyak akun tanpa login ulang": "আবার লগইন ছাড়া অনেক অ্যাকাউন্ট খুলুন",
+          "Cookie tiap akun tersimpan di perangkatmu, jadi ganti akun cukup ketuk BUKA. Impor, ekspor, dan salin-tempel cookie juga bisa — termasuk perbaikan cookie Gmail/YouTube di v3.3.": "প্রতিটি অ্যাকাউন্টের কুকি আপনার ডিভাইসেই সংরক্ষিত থাকে, তাই অ্যাকাউন্ট বদলাতে শুধু BUKA চাপলেই হয়। কুকি ইমপোর্ট, এক্সপোর্ট আর কপি-পেস্টও করা যায় — v3.3-এ Gmail/YouTube কুকি ঠিক করাসহ।",
+          "Layar terbelah": "স্প্লিট স্ক্রিন",
+          "Dua akun berdampingan dalam satu layar. Bandingkan, salin, dan berpindah tanpa keluar-masuk aplikasi.": "এক স্ক্রিনে পাশাপাশি দুটি অ্যাকাউন্ট। অ্যাপ থেকে বের না হয়ে তুলনা করুন, কপি করুন, বদলান।",
+          "Backup bisa milih": "বেছে ব্যাকআপ",
+          "Pilih yang mau di-backup: akun, pengaturan, dan semua cookie. Pindah HP baru? Semuanya ter-clone sempurna.": "কী ব্যাকআপ করবেন বেছে নিন: অ্যাকাউন্ট, সেটিংস আর সব কুকি। নতুন ফোনে যাচ্ছেন? সবকিছু নিখুঁতভাবে ক্লোন হয়ে যাবে।",
+          "Notifikasi per akun": "প্রতি অ্যাকাউন্টে নোটিফিকেশন",
+          "Tiap akun punya notifikasinya sendiri, dengan nada berbeda untuk tiap layanan. Dengar nadanya, langsung tahu dari mana.": "প্রতিটি অ্যাকাউন্টের নিজস্ব নোটিফিকেশন আছে, প্রতি সেবার জন্য আলাদা সুরসহ। সুর শুনলেই বুঝবেন কোথা থেকে এসেছে।",
+          "Layanan kustom": "কাস্টম সেবা",
+          "Layananmu belum ada di daftar? Tambahkan web apa pun sebagai layanan kustom, lalu simpan akun-akunnya di sana.": "আপনার সেবা তালিকায় নেই? যেকোনো ওয়েবসাইট কাস্টম সেবা হিসেবে যোগ করুন, তারপর সেখানে অ্যাকাউন্টগুলো রাখুন।",
+          "Tombol refresh per akun": "প্রতি অ্যাকাউন্টে রিফ্রেশ বোতাম",
+          "Segarkan akun yang sedang dibuka langsung dari tombol refresh-nya, tanpa ribet.": "খোলা অ্যাকাউন্টটি সরাসরি তার রিফ্রেশ বোতাম থেকে রিফ্রেশ করুন, ঝামেলা ছাড়া।",
+          "Pengaman anti-jiplak": "অ্যান্টি-ট্যাম্পার সুরক্ষা",
+          "Aplikasi memeriksa tanda tangan APK-nya sendiri. APK yang dimodifikasi atau ditandatangani ulang ditolak dibuka.": "অ্যাপ নিজের APK-এর সিগনেচার যাচাই করে। পরিবর্তিত বা আবার সাইন করা APK খুলতে দেওয়া হয় না।",
+          "Cek update lewat GitHub Pages": "GitHub Pages দিয়ে আপডেট চেক",
+          "Cek Update di dalam aplikasi membaca herusetya1.github.io/version.json, jadi kamu tahu begitu versi baru tersedia.": "অ্যাপের ভেতরের Cek Update (আপডেট চেক) herusetya1.github.io/version.json পড়ে, তাই নতুন সংস্করণ এলেই আপনি জানতে পারবেন।",
+          "Sampai 1000 akun per layanan": "প্রতি সেবায় 1000টি পর্যন্ত অ্যাকাউন্ট",
+          "Penghitung seperti 12/1000 menunjukkan slot yang terpakai di tiap layanan. Ruangnya lega untuk akun-akunmu, tetap rapi di satu tempat.": "12/1000-এর মতো কাউন্টার দেখায় প্রতিটি সেবায় কতটি স্লট ব্যবহৃত হচ্ছে। আপনার অ্যাকাউন্টের জন্য প্রচুর জায়গা, সব গোছানো এক জায়গায়।",
+          "Penting setelah update ke v3.3:": "v3.3-এ আপডেটের পর গুরুত্বপূর্ণ:",
+          "impor ulang cookie dari sumber yang masih asli — file cookie lama di HP kemungkinan sudah keracunan.": "কুকি আবার আসল উৎস থেকে ইমপোর্ট করুন — ফোনের পুরোনো কুকি ফাইল সম্ভবত ইতিমধ্যে নষ্ট হয়ে গেছে।",
+          "Siap berhenti login ulang?": "বারবার লগইন বন্ধ করতে প্রস্তুত?",
+          "Download SIA Muse v3.3 (1,8 MB) dan coba gratis 3 hari — tanpa kartu, tanpa daftar.": "SIA Muse v3.3 (1.8 MB) ডাউনলোড করে 3 দিন ফ্রি ট্রাই করুন — কার্ড ছাড়া, সাইন-আপ ছাড়া।",
+          "Cara pakai": "কীভাবে ব্যবহার করবেন",
+          "Empat langkah, langsung jalan.": "চার ধাপেই চালু।",
+          "Dari unduh sampai berganti akun.": "ডাউনলোড থেকে অ্যাকাউন্ট বদলানো পর্যন্ত।",
+          "Unduh & instal APK": "APK ডাউনলোড ও ইনস্টল করুন",
+          "Download file APK v3.3 dari halaman ini, lalu instal di HP Android kamu. Izinkan instal dari sumber tidak dikenal bila diminta.": "এই পেজ থেকে v3.3 APK ফাইলটি ডাউনলোড করে আপনার Android ফোনে ইনস্টল করুন। চাইলে অজানা উৎস থেকে ইনস্টলের অনুমতি দিন।",
+          "Tambah akun": "অ্যাকাউন্ট যোগ করুন",
+          "Pilih layanan — AI, Media Sosial, atau Email — ketuk tombol +, lalu beri nama akunmu.": "সেবা বেছে নিন — AI, সোশ্যাল মিডিয়া বা ইমেইল — + বোতাম চাপুন, তারপর আপনার অ্যাকাউন্টের নাম দিন।",
+          "Login sekali": "একবার লগইন",
+          "Masuk ke akun seperti biasa, lalu tutup dengan": "স্বাভাবিকভাবে অ্যাকাউন্টে লগইন করে বন্ধ করুন",
+          "Tutup & Simpan Login": "“Tutup & Simpan Login” (বন্ধ করে লগইন সংরক্ষণ) বোতামে",
+          "supaya sesinya tersimpan.": "যাতে সেশনটি সংরক্ষিত থাকে।",
+          "Buka & ganti akun": "অ্যাকাউন্ট খুলুন ও বদলান",
+          "Ketuk BUKA pada akun yang kamu mau. Berpindah akun tidak perlu logout dan login ulang.": "যে অ্যাকাউন্টটি চান তার BUKA চাপুন। অ্যাকাউন্ট বদলাতে লগআউট ও আবার লগইন লাগে না।",
+          "Harga & lisensi": "দাম ও লাইসেন্স",
+          "Dua pilihan, satu yang paling hemat.": "দুটি বিকল্প — একটিই সবচেয়ে সাশ্রয়ী।",
+          "Coba gratis 3 hari dulu — tanpa kartu, tanpa daftar. Kalau cocok, pilih lisensimu. Harga berlaku per perangkat.": "আগে 3 দিন ফ্রি ট্রাই করুন — কার্ড ছাড়া, সাইন-আপ ছাড়া। পছন্দ হলে লাইসেন্স বেছে নিন। দাম প্রতি ডিভাইসের জন্য।",
+          "Tahunan": "বার্ষিক",
+          "Lifetime": "লাইফটাইম",
+          "per tahun · per perangkat": "প্রতি বছর · প্রতি ডিভাইস",
+          "Akses penuh selama 1 tahun, lalu perpanjang untuk membuka lagi": "1 বছর পূর্ণ অ্যাক্সেস, তারপর আবার খুলতে নবায়ন করুন",
+          "Semua layanan: AI, media sosial & email": "সব সেবা: AI, সোশ্যাল মিডিয়া ও ইমেইল",
+          "Versi Android dan PC termasuk": "Android ও PC সংস্করণ অন্তর্ভুক্ত",
+          "Update ke versi berikutnya": "পরবর্তী সংস্করণে আপডেট",
+          "Beli Tahunan via WhatsApp": "WhatsApp-এ বার্ষিক কিনুন",
+          "★ PALING HEMAT": "★ সবচেয়ে সাশ্রয়ী",
+          "sekali bayar · per perangkat · selamanya": "একবার পেমেন্ট · প্রতি ডিভাইস · সারাজীবন",
+          "Akses selamanya, tanpa bayar lagi": "সারাজীবন অ্যাক্সেস, আর কখনো পেমেন্ট নয়",
+          "Beli Lifetime via WhatsApp": "WhatsApp-এ লাইফটাইম কিনুন",
+          "Hitung sendiri:": "নিজেই হিসাব করুন:",
+          "2 tahun tahunan = Rp100.000, sama dengan harga Lifetime — tahun ke-3 dan seterusnya gratis.": "2 বছরের বার্ষিক = Rp100.000, লাইফটাইমের দামের সমান — 3য় বছর থেকে বাকিটা ফ্রি।",
+          "Cara beli": "কীভাবে কিনবেন",
+          "Bayar via QRIS": "QRIS দিয়ে পেমেন্ট করুন",
+          "Bayar lisensi Tahunan Rp50.000/tahun atau Lifetime Rp100.000 lewat QRIS yang tampil di aplikasi.": "অ্যাপে দেখানো QRIS দিয়ে বার্ষিক লাইসেন্স Rp50.000/বছর অথবা লাইফটাইম Rp100.000 পেমেন্ট করুন।",
+          "Hubungi WhatsApp": "WhatsApp-এ যোগাযোগ করুন",
+          "Kirim bukti bayar ke": "পেমেন্টের প্রমাণ পাঠান",
+          "sambil mengirim ID Perangkat yang tampil di layar kunci aplikasi.": "অ্যাপের লক স্ক্রিনে দেখানো ডিভাইস ID-সহ।",
+          "Terima kode buka kunci": "আনলক কোড পান",
+          "Kode buka kunci dikirim lewat WhatsApp — masukkan di aplikasi, lisensi langsung aktif. Kode hanya berlaku di perangkat itu.": "আনলক কোড WhatsApp-এ পাঠানো হয় — অ্যাপে বসান, লাইসেন্স সঙ্গে সঙ্গে চালু। কোডটি শুধু সেই ডিভাইসেই কাজ করে।",
+          "Masih mikir-mikir? Coba dulu, gratis.": "এখনও ভাবছেন? আগে ফ্রি ট্রাই করুন।",
+          "Download aplikasinya dan pakai gratis selama 3 hari. Bayar hanya kalau cocok.": "অ্যাপটি ডাউনলোড করে 3 দিন ফ্রি ব্যবহার করুন। পছন্দ হলেই পেমেন্ট করুন।",
+          "Download Sekarang — Gratis 3 Hari": "এখনই ডাউনলোড করুন — 3 দিন ফ্রি",
+          "Download SIA Muse": "SIA Muse ডাউনলোড করুন",
+          "Pilih versimu: Android atau PC (Windows). Keduanya file asli dari halaman ini — tanpa perantara. Coba gratis 3 hari sejak pertama dibuka.": "আপনার সংস্করণ বেছে নিন: Android বা PC (Windows)। দুটোই এই পেজের আসল ফাইল — কোনো মধ্যস্থতাকারী নেই। প্রথমবার খোলার পর থেকে 3 দিন ফ্রি ট্রাই করুন।",
+          "Versi terbaru · 1,8 MB · untuk HP Android": "সর্বশেষ সংস্করণ · 1.8 MB · Android ফোনের জন্য",
+          "Paket ZIP untuk Windows · 53 KB": "Windows-এর জন্য ZIP প্যাকেজ · 53 KB",
+          "Halaman unduh permanen:": "স্থায়ী ডাউনলোড পেজ:",
+          ". Setelah instal APK, buka aplikasinya lalu tambahkan akun pertamamu. Di PC, ekstrak ZIP lalu jalankan file JALANKAN-SIA-MUSE.bat di dalamnya. Cek Update di dalam aplikasi kini membaca https://herusetya1.github.io/version.json (hosting GitHub Pages sudah live).": "। APK ইনস্টলের পর অ্যাপটি খুলে আপনার প্রথম অ্যাকাউন্ট যোগ করুন। PC-তে ZIP এক্সট্র্যাক্ট করে ভেতরের JALANKAN-SIA-MUSE.bat ফাইলটি চালান। অ্যাপের ভেতরের Cek Update এখন https://herusetya1.github.io/version.json পড়ে (GitHub Pages হোস্টিং চালু আছে)।",
+          "Sering ditanyakan.": "সাধারণ জিজ্ঞাসা।",
+          "Apakah saya harus login ulang setiap kali ganti akun?": "প্রতিবার অ্যাকাউন্ট বদলালে কি আবার লগইন করতে হবে?",
+          "Tidak. Kamu login sekali di tiap akun, lalu menutupnya dengan “Tutup & Simpan Login”. Setelah itu, berpindah akun cukup ketuk tombol BUKA — tanpa logout manual dan tanpa memasukkan kata sandi lagi.": "না। প্রতিটি অ্যাকাউন্টে একবার লগইন করে “Tutup & Simpan Login” (বন্ধ করে লগইন সংরক্ষণ) দিয়ে বন্ধ করুন। এরপর অ্যাকাউন্ট বদলাতে শুধু BUKA বোতাম চাপুন — ম্যানুয়াল লগআউট ছাড়া, আবার পাসওয়ার্ড দেওয়া ছাড়া।",
+          "Berapa banyak akun yang bisa disimpan?": "কতগুলো অ্যাকাউন্ট রাখা যায়?",
+          "Sampai 1000 akun untuk setiap layanan. Di daftar layanan ada penghitung seperti 12/1000 yang menunjukkan berapa slot yang sudah terpakai.": "প্রতিটি সেবায় 1000টি পর্যন্ত অ্যাকাউন্ট। সেবার তালিকায় 12/1000-এর মতো কাউন্টার দেখায় কতটি স্লট ইতিমধ্যে ব্যবহৃত হচ্ছে।",
+          "Bisakah login dari HP dipakai di browser PC?": "ফোনের লগইন কি PC ব্রাউজারে ব্যবহার করা যায়?",
+          "Bisa, dua arah. Dari HP: tahan lama baris akun lalu pilih Ekspor Cookie — hasilnya file JSON. Di PC, buka situsnya, lalu impor file itu lewat ekstensi Cookie-Editor dan refresh halaman. Sebaliknya juga bisa: Export dari Cookie-Editor di PC, lalu Impor Cookie di SIA Muse. Ingat, file cookie itu setara kata sandi — jangan dibagikan ke siapa pun.": "যায়, দুই দিকেই। ফোন থেকে: অ্যাকাউন্টের সারি চেপে ধরে Ekspor Cookie (কুকি এক্সপোর্ট) বেছে নিন — JSON ফাইল পাবেন। PC-তে সাইটটি খুলে Cookie-Editor এক্সটেনশন দিয়ে সেই ফাইল ইমপোর্ট করে পেজ রিফ্রেশ করুন। উল্টোটাও যায়: PC-তে Cookie-Editor থেকে Export করে SIA Muse-এ Impor Cookie (কুকি ইমপোর্ট) করুন। মনে রাখবেন, কুকি ফাইল পাসওয়ার্ডের সমান — কারও সঙ্গে শেয়ার করবেন না।",
+          "Bagaimana kalau saya ganti HP?": "ফোন বদলালে কী হবে?",
+          "Di v3.3, backup bisa milih: pengaturan dan semua cookie. Buat file backup dari layar Pengaturan (tombol gerigi), pindahkan ke HP baru, lalu pilih Pulihkan — semuanya langsung ter-clone di HP baru.": "v3.3-এ বেছে ব্যাকআপ করা যায়: সেটিংস আর সব কুকি। Pengaturan (সেটিংস) স্ক্রিন (গিয়ার বোতাম) থেকে ব্যাকআপ ফাইল তৈরি করে নতুন ফোনে নিন, তারপর Pulihkan (পুনরুদ্ধার) বেছে নিন — সবকিছু সরাসরি নতুন ফোনে ক্লোন হয়ে যাবে।",
+          "Bisakah urutan akun diubah?": "অ্যাকাউন্টের ক্রম কি বদলানো যায়?",
+          "Bisa. Di v3.3, tahan gagang seret ⠿ pada kartu akun selama 350 milidetik sampai terasa getar, lalu geser ke atas atau ke bawah — atau gunakan tombol panah ↑ ↓. Urutannya tersimpan otomatis, dan akun favorit bisa diberi bintang emas.": "যায়। v3.3-এ অ্যাকাউন্ট কার্ডের ⠿ ড্র্যাগ হ্যান্ডল 350 মিলিসেকেন্ড চেপে ধরে রাখুন যতক্ষণ না কাঁপে, তারপর ওপরে বা নিচে টানুন — অথবা ↑ ↓ তীর বোতাম ব্যবহার করুন। ক্রম নিজে থেকেই সংরক্ষিত হয়, আর প্রিয় অ্যাকাউন্টে সোনালি তারা দেওয়া যায়।",
+          "Bagaimana cara memperbarui aplikasi?": "অ্যাপ কীভাবে আপডেট করব?",
+          "Periksa update lewat Cek Update di layar Pengaturan (tombol gerigi) di dalam aplikasi — Cek Update kini membaca https://herusetya1.github.io/version.json, hosting GitHub Pages yang sudah live. Versi terbaru saat ini adalah SIA Muse v3.3 untuk Android dan v2.11 untuk PC, dan keduanya bisa diunduh dari halaman ini.": "অ্যাপের ভেতরে Pengaturan (সেটিংস) স্ক্রিনে (গিয়ার বোতাম) Cek Update দিয়ে আপডেট দেখুন — Cek Update এখন https://herusetya1.github.io/version.json পড়ে, GitHub Pages হোস্টিং চালু আছে। বর্তমান সর্বশেষ সংস্করণ Android-এর জন্য SIA Muse v3.3 আর PC-র জন্য v2.11, দুটোই এই পেজ থেকে ডাউনলোড করা যায়।",
+          "Apa yang terjadi setelah masa trial 3 hari habis?": "3 দিনের ট্রায়াল শেষ হলে কী হয়?",
+          "Aplikasi berjalan sebagai trial gratis selama 3 hari sejak pertama dibuka. Setelah masa trial habis, layar kunci akan menutupi aplikasi sampai kamu membeli lisensi — layar kunci itu menampilkan harga dan ID Perangkat HP-mu. Pilih Tahunan Rp50.000/tahun (berlaku 1 tahun, lalu terkunci lagi sampai diperpanjang) atau Lifetime Rp100.000 sekali bayar. Bayar via QRIS, lalu hubungi WhatsApp 082131404044 sambil mengirim ID Perangkat untuk menerima kode buka kunci per-device — kode hanya berlaku di perangkat itu. Masukkan kodenya di layar kunci, aplikasi terbuka lagi.": "অ্যাপটি প্রথমবার খোলার পর থেকে 3 দিন ফ্রি ট্রায়াল হিসেবে চলে। ট্রায়াল শেষ হলে লাইসেন্স না কেনা পর্যন্ত লক স্ক্রিন অ্যাপটি ঢেকে রাখবে — সেই লক স্ক্রিনে দাম আর আপনার ফোনের ডিভাইস ID দেখায়। বার্ষিক Rp50.000/বছর বেছে নিন (1 বছর চলবে, তারপর নবায়ন না করা পর্যন্ত আবার লক হবে) অথবা লাইফটাইম Rp100.000 একবার পেমেন্টে। QRIS দিয়ে পেমেন্ট করে ডিভাইস ID পাঠিয়ে WhatsApp 082131404044-এ যোগাযোগ করুন প্রতি-ডিভাইস আনলক কোড পেতে — কোডটি শুধু সেই ডিভাইসেই কাজ করে। লক স্ক্রিনে কোডটি বসান, অ্যাপ আবার খুলবে।",
+          "Apakah ada versi PC?": "PC সংস্করণ আছে কি?",
+          "Ada. SIA Muse PC v2.11 berjalan di Windows dengan tampilan dashboard: daftar layanan di sisi kiri, akun-akun tersusun dalam grid, dan panel browser di dalam aplikasi untuk membuka akun — login sekali, tanpa PIN berulang.": "আছে। SIA Muse PC v2.11 Windows-এ ড্যাশবোর্ড লেআউটে চলে: বাঁয়ে সেবার তালিকা, গ্রিডে সাজানো অ্যাকাউন্ট, আর অ্যাকাউন্ট খোলার জন্য অ্যাপের ভেতরে ব্রাউজার প্যানেল — একবার লগইন, বারবার PIN নয়।",
+          "Capek login ulang tiap ganti akun?": "প্রতিবার অ্যাকাউন্ট বদলে আবার লগইন করতে করতে ক্লান্ত?",
+          "Semua akunmu, satu aplikasi. Coba GRATIS 3 hari — tanpa kartu, tanpa daftar. Lanjut Rp50.000/tahun atau Rp100.000 sekali bayar, selamanya.": "আপনার সব অ্যাকাউন্ট, এক অ্যাপ। 3 দিন ফ্রি ট্রাই করুন — কার্ড ছাড়া, সাইন-আপ ছাড়া। এরপর Rp50.000/বছর অথবা Rp100.000 একবার পেমেন্টে, সারাজীবন।",
+          "APK v3.3 · 1,8 MB · Unduh permanen di": "APK v3.3 · 1.8 MB · স্থায়ী ডাউনলোড",
+          "· Beli lewat WhatsApp 082131404044": "· WhatsApp 082131404044-এ কিনুন",
+          "Kelola akun AI, media sosial, dan email dalam satu aplikasi.": "AI, সোশ্যাল মিডিয়া আর ইমেইল অ্যাকাউন্ট এক অ্যাপেই পরিচালনা করুন।"
+        };
+        var I18N_UR = {
+          "Semua akunmu, satu tempat": "آپ کے تمام اکاؤنٹس، ایک ہی جگہ",
+          "Untuk Apa": "کیوں",
+          "Layanan": "سروسز",
+          "Tampilan": "جھلک",
+          "Fitur": "خصوصیات",
+          "Harga": "قیمتیں",
+          "Download": "ڈاؤن لوڈ",
+          "FAQ": "عام سوالات",
+          "Android v3.3 · PC v2.11 · Trial gratis 3 hari": "Android v3.3 · PC v2.11 · 3 دن کا مفت ٹرائل",
+          "Capek login ulang": "اکاؤنٹ بدلتے ہی دوبارہ لاگ ان",
+          "tiap ganti akun?": "کر کر کے تھک گئے؟",
+          "Semua akunmu, satu aplikasi — Gmail, YouTube, Instagram, TikTok, ChatGPT, Shopee, dan lainnya, tanpa login ulang.": "آپ کے تمام اکاؤنٹس ایک ہی ایپ میں — Gmail، YouTube، Instagram، TikTok، ChatGPT، Shopee اور بہت کچھ، بار بار لاگ ان کے بغیر۔",
+          "Download Gratis — Coba 3 Hari": "مفت ڈاؤن لوڈ — 3 دن آزمائیں",
+          "Lihat Harga": "قیمتیں دیکھیں",
+          "APK v3.3 · 1,8 MB · tanpa kartu, tanpa daftar.": "APK v3.3 · 1.8 MB · کارڈ کے بغیر، سائن اپ کے بغیر۔",
+          "Versi PC v2.11 juga tersedia": "PC ورژن v2.11 بھی دستیاب ہے",
+          "Media Sosial": "سوشل میڈیا",
+          "Isi layanan": "سروسز",
+          "Akun": "اکاؤنٹس",
+          "Coba": "آزمائیں",
+          "GRATIS 3 hari": "3 دن مفت",
+          "— tanpa kartu, tanpa daftar. Lanjut": "— کارڈ کے بغیر، سائن اپ کے بغیر۔ آگے",
+          "Rp50.000/tahun": "Rp50.000/سال",
+          "atau": "یا",
+          "sekali bayar, selamanya.": "ایک بار ادائیگی، ہمیشہ کے لیے۔",
+          "Lihat cara kerjanya": "دیکھیں یہ کیسے کام کرتا ہے",
+          "Ganti akun semudah mengetuk BUKA.": "اکاؤنٹ بدلنا BUKA دبانے جتنا آسان ہے۔",
+          "Satu layanan bisa menampung sampai 1000 akun. Ketuk BUKA pada akun yang kamu mau, tanpa logout manual dan tanpa login ulang. Coba sendiri — tombol BUKA di HP sebelah ini berfungsi.": "ایک سروس میں 1000 تک اکاؤنٹس رہ سکتے ہیں۔ جس اکاؤنٹ کو چاہیں اس پر BUKA دبائیں — دستی لاگ آؤٹ کے بغیر، دوبارہ لاگ ان کے بغیر۔ خود آزمائیں — یہاں فون کے BUKA بٹن واقعی کام کرتے ہیں۔",
+          "Membuka: YouTube #1": "کھل رہا ہے: YouTube #1",
+          "Akun tampil dalam grid 2 kolom yang ringkas — lebih banyak akun terlihat dalam satu layar, lengkap dengan bintang favorit.": "اکاؤنٹس مختصر 2 کالم والے گرڈ میں نظر آتے ہیں، اس لیے ایک اسکرین پر زیادہ اکاؤنٹس آ جاتے ہیں، پسندیدہ ستاروں سمیت۔",
+          "Untuk apa SIA Muse": "SIA Muse کیوں",
+          "Berhenti logout-login berulang kali.": "بار بار لاگ آؤٹ اور لاگ ان بند کریں۔",
+          "Punya banyak akun itu biasa. Repot berpindah-pindahnya yang tidak perlu.": "بہت سے اکاؤنٹس ہونا معمول کی بات ہے۔ ان کے درمیان بدلنے کی پریشانی نہیں ہونی چاہیے۔",
+          "Tanpa SIA Muse": "SIA Muse کے بغیر",
+          "Logout dan login manual setiap ganti akun": "ہر بار اکاؤنٹ بدلنے پر دستی لاگ آؤٹ اور لاگ ان",
+          "Tab, browser, dan aplikasi berserakan": "ٹیبز، براؤزر اور ایپس بکھری ہوئی",
+          "Bingung akun mana yang sedang aktif": "سمجھ نہیں آتا کون سا اکاؤنٹ فعال ہے",
+          "Pindah HP atau PC berarti login ulang satu per satu": "فون یا PC بدلنے کا مطلب ہے ایک ایک کر کے دوبارہ لاگ ان",
+          "Dengan SIA Muse": "SIA Muse کے ساتھ",
+          "Semua akun rapi dalam satu aplikasi": "تمام اکاؤنٹس ایک ہی ایپ میں سلیقے سے",
+          "Sampai": "ہر سروس میں",
+          "1000 akun": "1000 تک اکاؤنٹس",
+          "untuk tiap layanan": "",
+          "Login sekali, tetap login": "ایک بار لاگ ان، لاگ ان ہی رہیں",
+          "Ganti akun tanpa logout manual": "دستی لاگ آؤٹ کے بغیر اکاؤنٹ بدلیں",
+          "Urutan akun bisa": "اکاؤنٹس کی ترتیب",
+          "digeser (drag)": "ڈریگ کر کے",
+          "sesuai kebiasaanmu": "آپ کی عادت کے مطابق بدلی جا سکتی ہے",
+          "Satu tempat untuk semua layananmu.": "آپ کی تمام سروسز کے لیے ایک ہی جگہ۔",
+          "Layanan AI, media sosial, marketplace, dan email — masing-masing bisa menampung sampai 1000 akun. Layananmu belum ada di daftar? Tambahkan sendiri lewat layanan kustom: web apa pun bisa masuk.": "AI سروسز، سوشل میڈیا، مارکیٹ پلیس اور ای میل — ہر ایک میں 1000 تک اکاؤنٹس رہ سکتے ہیں۔ آپ کی سروس فہرست میں نہیں؟ کسٹم سروس سے خود شامل کریں: کوئی بھی ویب سائٹ چل جائے گی۔",
+          "Semua": "تمام",
+          "Marketplace": "مارکیٹ پلیس",
+          "Email": "ای میل",
+          "· Media Sosial": "· سوشل میڈیا",
+          "· Marketplace": "· مارکیٹ پلیس",
+          "· Email": "· ای میل",
+          "Intip aplikasinya": "ایپ کے اندر دیکھیں",
+          "Tampilan asli di HP-mu.": "آپ کے فون پر اصل شکل۔",
+          "Cari akun, tambah dengan tombol +, lalu tekan BUKA. Sesederhana itu.": "اکاؤنٹ تلاش کریں، + بٹن سے شامل کریں، پھر BUKA دبائیں۔ اتنا ہی آسان ہے۔",
+          "Daftar layanan Media Sosial": "سوشل میڈیا سروسز کی فہرست",
+          "Media sosial: YouTube, Instagram, Threads, Facebook, TikTok, X": "سوشل میڈیا: YouTube، Instagram، Threads، Facebook، TikTok، X",
+          "Sampai 1000 akun per layanan, tinggal ketuk BUKA": "فی سروس 1000 تک اکاؤنٹس، بس BUKA دبائیں",
+          "Flow: semua akun tersusun rapi di satu layar": "Flow: تمام اکاؤنٹس ایک اسکرین پر سلیقے سے",
+          "Fitur v3.3": "v3.3 کی خصوصیات",
+          "Dibuat supaya kamu berhenti login ulang.": "تاکہ آپ بار بار لاگ ان بند کر دیں۔",
+          "Sembilan alasan SIA Muse terasa ringan dipakai tiap hari.": "نو وجوہات کہ SIA Muse روزانہ استعمال میں ہلکا محسوس ہوتا ہے۔",
+          "Buka banyak akun tanpa login ulang": "دوبارہ لاگ ان کے بغیر بہت سے اکاؤنٹس کھولیں",
+          "Cookie tiap akun tersimpan di perangkatmu, jadi ganti akun cukup ketuk BUKA. Impor, ekspor, dan salin-tempel cookie juga bisa — termasuk perbaikan cookie Gmail/YouTube di v3.3.": "ہر اکاؤنٹ کی کوکیز آپ کے ڈیوائس پر محفوظ رہتی ہیں، اس لیے اکاؤنٹ بدلنے کے لیے بس BUKA دبائیں۔ کوکیز امپورٹ، ایکسپورٹ اور کاپی پیسٹ بھی کر سکتے ہیں — v3.3 میں Gmail/YouTube کوکی درستگی سمیت۔",
+          "Layar terbelah": "اسپلٹ اسکرین",
+          "Dua akun berdampingan dalam satu layar. Bandingkan, salin, dan berpindah tanpa keluar-masuk aplikasi.": "ایک اسکرین پر دو اکاؤنٹس ساتھ ساتھ۔ ایپ چھوڑے بغیر موازنہ کریں، کاپی کریں اور بدلیں۔",
+          "Backup bisa milih": "منتخب بیک اپ",
+          "Pilih yang mau di-backup: akun, pengaturan, dan semua cookie. Pindah HP baru? Semuanya ter-clone sempurna.": "چنیں کہ کیا بیک اپ کرنا ہے: اکاؤنٹس، سیٹنگز اور تمام کوکیز۔ نئے فون پر جا رہے ہیں؟ سب کچھ مکمل طور پر کلون ہو جائے گا۔",
+          "Notifikasi per akun": "فی اکاؤنٹ نوٹیفکیشن",
+          "Tiap akun punya notifikasinya sendiri, dengan nada berbeda untuk tiap layanan. Dengar nadanya, langsung tahu dari mana.": "ہر اکاؤنٹ کے اپنے نوٹیفکیشن ہیں، ہر سروس کی الگ دھن کے ساتھ۔ دھن سنتے ہی پتہ چل جاتا ہے کہاں سے آیا۔",
+          "Layanan kustom": "کسٹم سروسز",
+          "Layananmu belum ada di daftar? Tambahkan web apa pun sebagai layanan kustom, lalu simpan akun-akunnya di sana.": "آپ کی سروس فہرست میں نہیں؟ کوئی بھی ویب سائٹ کسٹم سروس کے طور پر شامل کریں اور اس کے اکاؤنٹس وہاں رکھیں۔",
+          "Tombol refresh per akun": "فی اکاؤنٹ ریفریش بٹن",
+          "Segarkan akun yang sedang dibuka langsung dari tombol refresh-nya, tanpa ribet.": "کھلے ہوئے اکاؤنٹ کو براہ راست اس کے ریفریش بٹن سے تازہ کریں، بغیر جھنجھٹ۔",
+          "Pengaman anti-jiplak": "اینٹی ٹیمپر تحفظ",
+          "Aplikasi memeriksa tanda tangan APK-nya sendiri. APK yang dimodifikasi atau ditandatangani ulang ditolak dibuka.": "ایپ اپنے APK کے دستخط کی جانچ کرتی ہے۔ بدلا ہوا یا دوبارہ دستخط شدہ APK کھلنے سے روک دیا جاتا ہے۔",
+          "Cek update lewat GitHub Pages": "GitHub Pages کے ذریعے اپڈیٹ جانچیں",
+          "Cek Update di dalam aplikasi membaca herusetya1.github.io/version.json, jadi kamu tahu begitu versi baru tersedia.": "ایپ کے اندر Cek Update (اپڈیٹ جانچیں) herusetya1.github.io/version.json پڑھتا ہے، اس لیے نیا ورژن آتے ہی آپ کو پتہ چل جاتا ہے۔",
+          "Sampai 1000 akun per layanan": "فی سروس 1000 تک اکاؤنٹس",
+          "Penghitung seperti 12/1000 menunjukkan slot yang terpakai di tiap layanan. Ruangnya lega untuk akun-akunmu, tetap rapi di satu tempat.": "12/1000 جیسا کاؤنٹر دکھاتا ہے کہ ہر سروس کتنے سلاٹ استعمال کر رہی ہے۔ آپ کے اکاؤنٹس کے لیے کافی جگہ، سب ایک جگہ سلیقے سے۔",
+          "Penting setelah update ke v3.3:": "v3.3 پر اپڈیٹ کے بعد اہم:",
+          "impor ulang cookie dari sumber yang masih asli — file cookie lama di HP kemungkinan sudah keracunan.": "کوکیز کسی اصل ماخذ سے دوبارہ امپورٹ کریں — فون پر پرانی کوکی فائلیں غالباً خراب ہو چکی ہیں۔",
+          "Siap berhenti login ulang?": "بار بار لاگ ان بند کرنے کے لیے تیار ہیں؟",
+          "Download SIA Muse v3.3 (1,8 MB) dan coba gratis 3 hari — tanpa kartu, tanpa daftar.": "SIA Muse v3.3 (1.8 MB) ڈاؤن لوڈ کریں اور 3 دن مفت آزمائیں — کارڈ کے بغیر، سائن اپ کے بغیر۔",
+          "Cara pakai": "استعمال کا طریقہ",
+          "Empat langkah, langsung jalan.": "چار قدم اور آپ تیار ہیں۔",
+          "Dari unduh sampai berganti akun.": "ڈاؤن لوڈ سے اکاؤنٹ بدلنے تک۔",
+          "Unduh & instal APK": "APK ڈاؤن لوڈ اور انسٹال کریں",
+          "Download file APK v3.3 dari halaman ini, lalu instal di HP Android kamu. Izinkan instal dari sumber tidak dikenal bila diminta.": "اس صفحے سے v3.3 APK فائل ڈاؤن لوڈ کریں، پھر اپنے Android فون پر انسٹال کریں۔ پوچھا جائے تو نامعلوم ذرائع سے انسٹال کی اجازت دیں۔",
+          "Tambah akun": "اکاؤنٹ شامل کریں",
+          "Pilih layanan — AI, Media Sosial, atau Email — ketuk tombol +, lalu beri nama akunmu.": "سروس چنیں — AI، سوشل میڈیا یا ای میل — + بٹن دبائیں، پھر اپنے اکاؤنٹ کا نام رکھیں۔",
+          "Login sekali": "ایک بار لاگ ان",
+          "Masuk ke akun seperti biasa, lalu tutup dengan": "معمول کے مطابق اکاؤنٹ میں لاگ ان کریں، پھر بند کریں",
+          "Tutup & Simpan Login": "“Tutup & Simpan Login” (بند کر کے لاگ ان محفوظ کریں) سے",
+          "supaya sesinya tersimpan.": "تاکہ سیشن محفوظ رہے۔",
+          "Buka & ganti akun": "اکاؤنٹ کھولیں اور بدلیں",
+          "Ketuk BUKA pada akun yang kamu mau. Berpindah akun tidak perlu logout dan login ulang.": "جس اکاؤنٹ کو چاہیں اس پر BUKA دبائیں۔ اکاؤنٹ بدلنے کے لیے لاگ آؤٹ اور دوبارہ لاگ ان کی ضرورت نہیں۔",
+          "Harga & lisensi": "قیمتیں اور لائسنس",
+          "Dua pilihan, satu yang paling hemat.": "دو انتخاب — ایک واضح طور پر سب سے سستا۔",
+          "Coba gratis 3 hari dulu — tanpa kartu, tanpa daftar. Kalau cocok, pilih lisensimu. Harga berlaku per perangkat.": "پہلے 3 دن مفت آزمائیں — کارڈ کے بغیر، سائن اپ کے بغیر۔ پسند آئے تو اپنا لائسنس چنیں۔ قیمتیں فی ڈیوائس ہیں۔",
+          "Tahunan": "سالانہ",
+          "Lifetime": "لائف ٹائم",
+          "per tahun · per perangkat": "فی سال · فی ڈیوائس",
+          "Akses penuh selama 1 tahun, lalu perpanjang untuk membuka lagi": "1 سال مکمل رسائی، پھر دوبارہ کھولنے کے لیے تجدید کریں",
+          "Semua layanan: AI, media sosial & email": "تمام سروسز: AI، سوشل میڈیا اور ای میل",
+          "Versi Android dan PC termasuk": "Android اور PC ورژن شامل",
+          "Update ke versi berikutnya": "اگلے ورژنز پر اپڈیٹ",
+          "Beli Tahunan via WhatsApp": "WhatsApp پر سالانہ خریدیں",
+          "★ PALING HEMAT": "★ سب سے سستا",
+          "sekali bayar · per perangkat · selamanya": "ایک بار ادائیگی · فی ڈیوائس · ہمیشہ کے لیے",
+          "Akses selamanya, tanpa bayar lagi": "ہمیشہ رسائی، دوبارہ کبھی ادائیگی نہیں",
+          "Beli Lifetime via WhatsApp": "WhatsApp پر لائف ٹائم خریدیں",
+          "Hitung sendiri:": "خود حساب لگائیں:",
+          "2 tahun tahunan = Rp100.000, sama dengan harga Lifetime — tahun ke-3 dan seterusnya gratis.": "2 سال کا سالانہ = Rp100.000، لائف ٹائم کی قیمت کے برابر — تیسرا سال اور اس کے بعد مفت۔",
+          "Cara beli": "خریدنے کا طریقہ",
+          "Bayar via QRIS": "QRIS سے ادائیگی کریں",
+          "Bayar lisensi Tahunan Rp50.000/tahun atau Lifetime Rp100.000 lewat QRIS yang tampil di aplikasi.": "ایپ میں دکھائے گئے QRIS سے سالانہ لائسنس Rp50.000/سال یا لائف ٹائم Rp100.000 ادا کریں۔",
+          "Hubungi WhatsApp": "WhatsApp پر رابطہ کریں",
+          "Kirim bukti bayar ke": "ادائیگی کا ثبوت بھیجیں",
+          "sambil mengirim ID Perangkat yang tampil di layar kunci aplikasi.": "ایپ کی لاک اسکرین پر دکھائی گئی ڈیوائس ID سمیت۔",
+          "Terima kode buka kunci": "اپنا ان لاک کوڈ حاصل کریں",
+          "Kode buka kunci dikirim lewat WhatsApp — masukkan di aplikasi, lisensi langsung aktif. Kode hanya berlaku di perangkat itu.": "ان لاک کوڈ WhatsApp سے بھیجا جاتا ہے — ایپ میں درج کریں اور لائسنس فوراً فعال ہو جاتا ہے۔ کوڈ صرف اسی ڈیوائس پر چلتا ہے۔",
+          "Masih mikir-mikir? Coba dulu, gratis.": "ابھی سوچ رہے ہیں؟ پہلے مفت آزمائیں۔",
+          "Download aplikasinya dan pakai gratis selama 3 hari. Bayar hanya kalau cocok.": "ایپ ڈاؤن لوڈ کریں اور 3 دن مفت استعمال کریں۔ پسند آئے تبھی ادائیگی کریں۔",
+          "Download Sekarang — Gratis 3 Hari": "ابھی ڈاؤن لوڈ کریں — 3 دن مفت",
+          "Download SIA Muse": "SIA Muse ڈاؤن لوڈ کریں",
+          "Pilih versimu: Android atau PC (Windows). Keduanya file asli dari halaman ini — tanpa perantara. Coba gratis 3 hari sejak pertama dibuka.": "اپنا ورژن چنیں: Android یا PC (Windows)۔ دونوں اس صفحے کی اصل فائلیں ہیں — کوئی درمیانی نہیں۔ پہلی بار کھولنے سے 3 دن مفت آزمائیں۔",
+          "Versi terbaru · 1,8 MB · untuk HP Android": "تازہ ترین ورژن · 1.8 MB · Android فونز کے لیے",
+          "Paket ZIP untuk Windows · 53 KB": "Windows کے لیے ZIP پیکیج · 53 KB",
+          "Halaman unduh permanen:": "مستقل ڈاؤن لوڈ صفحہ:",
+          ". Setelah instal APK, buka aplikasinya lalu tambahkan akun pertamamu. Di PC, ekstrak ZIP lalu jalankan file JALANKAN-SIA-MUSE.bat di dalamnya. Cek Update di dalam aplikasi kini membaca https://herusetya1.github.io/version.json (hosting GitHub Pages sudah live).": "۔ APK انسٹال کرنے کے بعد ایپ کھولیں اور اپنا پہلا اکاؤنٹ شامل کریں۔ PC پر ZIP نکالیں اور اندر موجود JALANKAN-SIA-MUSE.bat فائل چلائیں۔ ایپ کے اندر Cek Update اب https://herusetya1.github.io/version.json پڑھتا ہے (GitHub Pages ہوسٹنگ لائیو ہے)۔",
+          "Sering ditanyakan.": "عام سوالات۔",
+          "Apakah saya harus login ulang setiap kali ganti akun?": "کیا ہر بار اکاؤنٹ بدلنے پر دوبارہ لاگ ان کرنا ہوگا؟",
+          "Tidak. Kamu login sekali di tiap akun, lalu menutupnya dengan “Tutup & Simpan Login”. Setelah itu, berpindah akun cukup ketuk tombol BUKA — tanpa logout manual dan tanpa memasukkan kata sandi lagi.": "نہیں۔ آپ ہر اکاؤنٹ میں ایک بار لاگ ان کرتے ہیں، پھر اسے “Tutup & Simpan Login” (بند کر کے لاگ ان محفوظ کریں) سے بند کرتے ہیں۔ اس کے بعد اکاؤنٹ بدلنا بس BUKA بٹن دبانا ہے — دستی لاگ آؤٹ کے بغیر اور پاس ورڈ دوبارہ درج کیے بغیر۔",
+          "Berapa banyak akun yang bisa disimpan?": "کتنے اکاؤنٹس محفوظ کر سکتا ہوں؟",
+          "Sampai 1000 akun untuk setiap layanan. Di daftar layanan ada penghitung seperti 12/1000 yang menunjukkan berapa slot yang sudah terpakai.": "ہر سروس کے لیے 1000 تک اکاؤنٹس۔ سروس فہرست میں 12/1000 جیسا کاؤنٹر دکھاتا ہے کہ کتنے سلاٹ پہلے سے استعمال ہو رہے ہیں۔",
+          "Bisakah login dari HP dipakai di browser PC?": "کیا فون کا لاگ ان PC براؤزر میں استعمال ہو سکتا ہے؟",
+          "Bisa, dua arah. Dari HP: tahan lama baris akun lalu pilih Ekspor Cookie — hasilnya file JSON. Di PC, buka situsnya, lalu impor file itu lewat ekstensi Cookie-Editor dan refresh halaman. Sebaliknya juga bisa: Export dari Cookie-Editor di PC, lalu Impor Cookie di SIA Muse. Ingat, file cookie itu setara kata sandi — jangan dibagikan ke siapa pun.": "ہاں، دونوں طرف۔ فون سے: اکاؤنٹ کی قطار کو دیر تک دبائیں اور Ekspor Cookie (کوکی ایکسپورٹ) چنیں — آپ کو JSON فائل ملے گی۔ PC پر سائٹ کھولیں، Cookie-Editor ایکسٹینشن سے وہ فائل امپورٹ کریں اور صفحہ ریفریش کریں۔ الٹ بھی چلتا ہے: PC پر Cookie-Editor سے Export کریں، پھر SIA Muse میں Impor Cookie (کوکی امپورٹ) کریں۔ یاد رکھیں، کوکی فائل پاس ورڈ جتنی ہی اہم ہے — کسی کے ساتھ شیئر نہ کریں۔",
+          "Bagaimana kalau saya ganti HP?": "اگر میں فون بدل لوں تو؟",
+          "Di v3.3, backup bisa milih: pengaturan dan semua cookie. Buat file backup dari layar Pengaturan (tombol gerigi), pindahkan ke HP baru, lalu pilih Pulihkan — semuanya langsung ter-clone di HP baru.": "v3.3 میں بیک اپ منتخب ہے: سیٹنگز اور تمام کوکیز۔ Pengaturan (سیٹنگز) اسکرین (گیئر بٹن) سے بیک اپ فائل بنائیں، نئے فون پر لے جائیں، پھر Pulihkan (بحال کریں) چنیں — سب کچھ براہ راست نئے فون پر کلون ہو جائے گا۔",
+          "Bisakah urutan akun diubah?": "کیا اکاؤنٹس کی ترتیب بدلی جا سکتی ہے؟",
+          "Bisa. Di v3.3, tahan gagang seret ⠿ pada kartu akun selama 350 milidetik sampai terasa getar, lalu geser ke atas atau ke bawah — atau gunakan tombol panah ↑ ↓. Urutannya tersimpan otomatis, dan akun favorit bisa diberi bintang emas.": "ہاں۔ v3.3 میں اکاؤنٹ کارڈ پر ⠿ ڈریگ ہینڈل کو 350 ملی سیکنڈ تک دبائے رکھیں جب تک وہ وائبریٹ نہ کرے، پھر اسے اوپر یا نیچے کھینچیں — یا ↑ ↓ تیر والے بٹن استعمال کریں۔ ترتیب خود بخود محفوظ ہو جاتی ہے، اور پسندیدہ اکاؤنٹس کو سنہرا ستارہ مل سکتا ہے۔",
+          "Bagaimana cara memperbarui aplikasi?": "ایپ کو اپڈیٹ کیسے کروں؟",
+          "Periksa update lewat Cek Update di layar Pengaturan (tombol gerigi) di dalam aplikasi — Cek Update kini membaca https://herusetya1.github.io/version.json, hosting GitHub Pages yang sudah live. Versi terbaru saat ini adalah SIA Muse v3.3 untuk Android dan v2.11 untuk PC, dan keduanya bisa diunduh dari halaman ini.": "ایپ کے اندر Pengaturan (سیٹنگز) اسکرین (گیئر بٹن) پر Cek Update کے ذریعے اپڈیٹ جانچیں — Cek Update اب https://herusetya1.github.io/version.json پڑھتا ہے، اور GitHub Pages ہوسٹنگ لائیو ہے۔ تازہ ترین ورژن Android کے لیے SIA Muse v3.3 اور PC کے لیے v2.11 ہیں، اور دونوں اس صفحے سے ڈاؤن لوڈ کیے جا سکتے ہیں۔",
+          "Apa yang terjadi setelah masa trial 3 hari habis?": "3 دن کا ٹرائل ختم ہونے کے بعد کیا ہوتا ہے؟",
+          "Aplikasi berjalan sebagai trial gratis selama 3 hari sejak pertama dibuka. Setelah masa trial habis, layar kunci akan menutupi aplikasi sampai kamu membeli lisensi — layar kunci itu menampilkan harga dan ID Perangkat HP-mu. Pilih Tahunan Rp50.000/tahun (berlaku 1 tahun, lalu terkunci lagi sampai diperpanjang) atau Lifetime Rp100.000 sekali bayar. Bayar via QRIS, lalu hubungi WhatsApp 082131404044 sambil mengirim ID Perangkat untuk menerima kode buka kunci per-device — kode hanya berlaku di perangkat itu. Masukkan kodenya di layar kunci, aplikasi terbuka lagi.": "ایپ پہلی بار کھولنے سے 3 دن مفت ٹرائل کے طور پر چلتی ہے۔ ٹرائل ختم ہوتے ہی لاک اسکرین ایپ کو ڈھانپ لیتی ہے جب تک آپ لائسنس نہ خریدیں — وہ لاک اسکرین قیمتیں اور آپ کے فون کی ڈیوائس ID دکھاتی ہے۔ سالانہ Rp50.000/سال چنیں (1 سال کے لیے درست، پھر تجدید تک دوبارہ لاک) یا لائف ٹائم Rp100.000 ایک بار ادائیگی میں۔ QRIS سے ادائیگی کریں، پھر اپنی ڈیوائس ID کے ساتھ WhatsApp 082131404044 پر پیغام بھیجیں تاکہ فی ڈیوائس ان لاک کوڈ ملے — کوڈ صرف اسی ڈیوائس پر چلتا ہے۔ لاک اسکرین پر کوڈ درج کریں اور ایپ دوبارہ کھل جاتی ہے۔",
+          "Apakah ada versi PC?": "کیا PC ورژن ہے؟",
+          "Ada. SIA Muse PC v2.11 berjalan di Windows dengan tampilan dashboard: daftar layanan di sisi kiri, akun-akun tersusun dalam grid, dan panel browser di dalam aplikasi untuk membuka akun — login sekali, tanpa PIN berulang.": "ہاں۔ SIA Muse PC v2.11 Windows پر ڈیش بورڈ لے آؤٹ کے ساتھ چلتا ہے: بائیں طرف سروس فہرست، گرڈ میں سجے اکاؤنٹس، اور اکاؤنٹس کھولنے کے لیے ایپ کے اندر براؤزر پینل — ایک بار لاگ ان، بار بار PIN نہیں۔",
+          "Capek login ulang tiap ganti akun?": "ہر بار اکاؤنٹ بدلنے پر دوبارہ لاگ ان سے تھک گئے؟",
+          "Semua akunmu, satu aplikasi. Coba GRATIS 3 hari — tanpa kartu, tanpa daftar. Lanjut Rp50.000/tahun atau Rp100.000 sekali bayar, selamanya.": "آپ کے تمام اکاؤنٹس، ایک ہی ایپ۔ 3 دن مفت آزمائیں — کارڈ کے بغیر، سائن اپ کے بغیر۔ آگے Rp50.000/سال یا Rp100.000 ایک بار، ہمیشہ کے لیے۔",
+          "APK v3.3 · 1,8 MB · Unduh permanen di": "APK v3.3 · 1.8 MB · مستقل ڈاؤن لوڈ",
+          "· Beli lewat WhatsApp 082131404044": "· WhatsApp 082131404044 پر خریدیں",
+          "Kelola akun AI, media sosial, dan email dalam satu aplikasi.": "اپنی AI، سوشل میڈیا اور ای میل اکاؤنٹس ایک ہی ایپ میں منظم کریں۔"
+        };
+        var I18N = { en: I18N_EN, zh: I18N_ZH, hi: I18N_HI, es: I18N_ES, ar: I18N_AR, fr: I18N_FR, bn: I18N_BN, pt: I18N_PT, ur: I18N_UR };
         var I18N_ATTR = {
           en: {
             "Navigasi utama": "Main navigation",
@@ -2545,6 +2878,22 @@
             "Pilih layanan versi PC": "Escolha um serviço para a versão PC",
             "Logo SIA Muse — huruf S emas dengan bulan sabit dan bintang di atas latar navy":
               "Logotipo do SIA Muse: um S dourado com uma lua crescente e uma estrela sobre fundo azul-marinho"
+          },
+          bn: {
+            "Navigasi utama": "প্রধান নেভিগেশন",
+            "Navigasi bawah": "ফুটার নেভিগেশন",
+            "Filter layanan": "সেবা ফিল্টার করুন",
+            "Pilih layanan versi PC": "PC সংস্করণের জন্য সেবা বেছে নিন",
+            "Logo SIA Muse — huruf S emas dengan bulan sabit dan bintang di atas latar navy":
+              "SIA Muse লোগো — নেভি পটভূমিতে চাঁদ ও তারাসহ সোনালি S অক্ষর"
+          },
+          ur: {
+            "Navigasi utama": "مرکزی نیویگیشن",
+            "Navigasi bawah": "فوٹر نیویگیشن",
+            "Filter layanan": "سروسز فلٹر کریں",
+            "Pilih layanan versi PC": "PC ورژن کے لیے سروس چنیں",
+            "Logo SIA Muse — huruf S emas dengan bulan sabit dan bintang di atas latar navy":
+              "SIA Muse لوگو — نیوی پس منظر پر چاند اور ستارے کے ساتھ سنہرا حرف S"
           }
         };
         var metaDesc = document.querySelector('meta[name="description"]');
@@ -2556,7 +2905,9 @@
           es: "SIA Muse — Todas tus cuentas, un solo lugar",
           ar: "SIA Muse — جميع حساباتك في مكان واحد",
           fr: "SIA Muse — Tous vos comptes, un seul endroit",
-          pt: "SIA Muse — Todas as suas contas, um só lugar"
+          bn: "SIA Muse — আপনার সব অ্যাকাউন্ট, এক জায়গায়",
+          pt: "SIA Muse — Todas as suas contas, um só lugar",
+          ur: "SIA Muse — آپ کے تمام اکاؤنٹس، ایک ہی جگہ"
         };
         var DESCS = {
           id: metaDesc ? metaDesc.getAttribute("content") : "",
@@ -2566,7 +2917,9 @@
           es: "SIA Muse: ¿cansado de iniciar sesión cada vez que cambias de cuenta? Todas tus cuentas en una sola app: Gmail, YouTube, Instagram, TikTok, ChatGPT, Shopee y más, sin volver a iniciar sesión. Pruébala gratis 3 días. Descarga el APK v3.3 (1,8 MB) y la versión PC v2.11.",
           ar: "SIA Muse — تعبت من تسجيل الدخول كلما بدّلت حسابك؟ جميع حساباتك في تطبيق واحد: Gmail وYouTube وInstagram وTikTok وChatGPT وShopee وغيرها، دون تسجيل دخول متكرر. جرّب مجانًا 3 أيام. نزّل APK v3.3 ‏(1.8 MB) ونسخة الكمبيوتر v2.11.",
           fr: "SIA Muse — Fatigué de vous reconnecter à chaque changement de compte ? Tous vos comptes dans une seule app : Gmail, YouTube, Instagram, TikTok, ChatGPT, Shopee et bien d'autres, sans reconnexion répétée. Essayez gratuitement 3 jours. Téléchargez l'APK v3.3 (1,8 MB) et la version PC v2.11.",
-          pt: "SIA Muse — Cansado de fazer login toda vez que troca de conta? Todas as suas contas em um só app: Gmail, YouTube, Instagram, TikTok, ChatGPT, Shopee e muito mais, sem fazer login de novo. Teste grátis por 3 dias. Baixe o APK v3.3 (1,8 MB) e a versão PC v2.11."
+          bn: "SIA Muse — প্রতিবার অ্যাকাউন্ট বদলে আবার লগইন করতে করতে ক্লান্ত? আপনার সব অ্যাকাউন্ট এক অ্যাপেই: Gmail, YouTube, Instagram, TikTok, ChatGPT, Shopee আর আরও অনেক কিছু, বারবার লগইন ছাড়াই। 3 দিন ফ্রি ট্রাই করুন। v3.3 APK (1.8 MB) আর PC v2.11 ডাউনলোড করুন।",
+          pt: "SIA Muse — Cansado de fazer login toda vez que troca de conta? Todas as suas contas em um só app: Gmail, YouTube, Instagram, TikTok, ChatGPT, Shopee e muito mais, sem fazer login de novo. Teste grátis por 3 dias. Baixe o APK v3.3 (1,8 MB) e a versão PC v2.11.",
+          ur: "SIA Muse — ہر بار اکاؤنٹ بدلنے پر دوبارہ لاگ ان سے تھک گئے؟ آپ کے تمام اکاؤنٹس ایک ہی ایپ میں: Gmail، YouTube، Instagram، TikTok، ChatGPT، Shopee اور بہت کچھ، بار بار لاگ ان کے بغیر۔ 3 دن مفت آزمائیں۔ v3.3 APK (1.8 MB) اور PC v2.11 ڈاؤن لوڈ کریں۔"
         };
 
         function inMockup(node) {
@@ -2608,7 +2961,7 @@
         function applyLang(lang, save) {
           curLang = LANGS.indexOf(lang) >= 0 ? lang : "id";
           document.documentElement.lang = curLang;
-          document.documentElement.dir = curLang === "ar" ? "rtl" : "ltr";
+          document.documentElement.dir = (curLang === "ar" || curLang === "ur") ? "rtl" : "ltr";
           document.title = TITLES[curLang] || TITLES.id;
           if (metaDesc) metaDesc.setAttribute("content", DESCS[curLang] || DESCS.id);
           var dict = I18N[curLang];
@@ -2694,7 +3047,9 @@
             es: "ES MX AR CO PE VE CL EC GT CU BO DO HN PY SV NI CR PA UY PR GQ",
             ar: "SA AE EG QA KW OM BH JO LB IQ SY YE LY DZ MA TN SD PS MR",
             fr: "FR BE LU MC SN CI CM ML BF NE TD TG BJ GA CG CD MG HT",
-            pt: "BR PT AO MZ CV GW ST"
+            bn: "BD",
+            pt: "BR PT AO MZ CV GW ST",
+            ur: "PK"
           };
           Object.keys(groups).forEach(function (lang) {
             groups[lang].split(" ").forEach(function (code) { COUNTRY_LANG[code] = lang; });
