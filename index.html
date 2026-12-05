@@ -571,6 +571,23 @@
       .faq-item.open .faq-a{display:block}
       .faq-a p{margin:0}
 
+      /* ---------- pengunjung ---------- */
+      .visitor-card{
+        margin-top:36px;max-width:560px;padding:28px 20px;text-align:center;
+        background:linear-gradient(170deg,var(--panel-2),var(--panel));
+        border:1px solid rgba(233,196,106,.38);border-radius:22px;
+        box-shadow:0 20px 48px rgba(0,0,0,.35);
+      }
+      .visitor-card a{display:inline-block;max-width:100%}
+      .visitor-card img{
+        display:block;margin:0 auto;max-width:100%;height:auto;border-radius:6px;
+        color:var(--muted);font-size:.92rem;
+      }
+      .visitor-fallback{display:none;margin:0;color:var(--muted)}
+      .visitor-card.failed img{display:none}
+      .visitor-card.failed .visitor-fallback{display:block}
+      .visitor-note{margin:16px 2px 0;max-width:560px;color:var(--muted-2);font-size:.88rem}
+
       /* ---------- footer ---------- */
       footer.site{margin-top:96px;border-top:1px solid var(--line-soft);padding:38px 0 46px}
       .foot{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap}
@@ -1207,6 +1224,20 @@
           </div>
         </div>
       </section>
+
+      <!-- ================= PENGUNJUNG ================= -->
+      <section id="pengunjung" aria-labelledby="pengunjung-judul">
+        <div class="wrap">
+          <p class="kicker">Pengunjung</p>
+          <h2 id="pengunjung-judul">Dilihat dari negara mana saja?</h2>
+          <p class="lede">Bendera negara pengunjung website ini, diperbarui langsung (live) dan diurutkan dari negara yang paling banyak berkunjung. Ketuk gambarnya untuk rincian lengkap semua negara.</p>
+          <div class="visitor-card" id="visitorCard">
+            <a href="https://info.flagcounter.com/2pY3" target="_blank" rel="noopener"><img src="https://s05.flagcounter.com/count2/2pY3/bg_0A1728/txt_E9C46A/border_1E3A52/columns_3/maxflags_18/viewers_3/labels_1/pageviews_1/flags_0/percent_0/" alt="Bendera dan jumlah pengunjung website ini per negara" onerror="document.getElementById('visitorCard').classList.add('failed')" /></a>
+            <p class="visitor-fallback">Penghitung pengunjung sedang tidak bisa dimuat. Coba muat ulang halaman ini nanti.</p>
+          </div>
+          <p class="visitor-note">Hitungan dimulai sejak penghitung ini dipasang — kunjungan sebelum pemasangan tidak tercatat.</p>
+        </div>
+      </section>
     </main>
 
     <footer class="site">
@@ -1579,7 +1610,12 @@
           "Semua akunmu, satu aplikasi. Coba GRATIS 3 hari — tanpa kartu, tanpa daftar. Lanjut Rp50.000/tahun atau Rp200.000 sekali bayar, selamanya.": "All your accounts, one app. Try it FREE for 3 days — no card, no sign-up. Continue at Rp50.000/year or Rp200.000 one-time, forever.",
           "APK v3.3 · 1,8 MB · Unduh permanen di": "APK v3.3 · 1.8 MB · Permanent download at",
           "· Beli lewat WhatsApp 082131404044": "· Buy via WhatsApp 082131404044",
-          "Kelola akun AI, media sosial, dan email dalam satu aplikasi.": "Manage your AI, social media, and email accounts in one app."
+          "Kelola akun AI, media sosial, dan email dalam satu aplikasi.": "Manage your AI, social media, and email accounts in one app.",
+          "Pengunjung": "Visitors",
+          "Dilihat dari negara mana saja?": "Which countries are visiting?",
+          "Bendera negara pengunjung website ini, diperbarui langsung (live) dan diurutkan dari negara yang paling banyak berkunjung. Ketuk gambarnya untuk rincian lengkap semua negara.": "Flags of this website's visitor countries, updated live and sorted from the country with the most visits. Tap the image for full details of every country.",
+          "Penghitung pengunjung sedang tidak bisa dimuat. Coba muat ulang halaman ini nanti.": "The visitor counter could not be loaded right now. Try reloading this page later.",
+          "Hitungan dimulai sejak penghitung ini dipasang — kunjungan sebelum pemasangan tidak tercatat.": "Counting starts from when this counter was installed — visits before installation are not recorded."
 };
         var I18N_ZH = {
           "Semua akunmu, satu tempat": "所有账号，一处管理",
@@ -1739,7 +1775,12 @@
           "Semua akunmu, satu aplikasi. Coba GRATIS 3 hari — tanpa kartu, tanpa daftar. Lanjut Rp50.000/tahun atau Rp200.000 sekali bayar, selamanya.": "所有账号，一个应用。免费试用 3 天——无需银行卡，无需注册。之后 Rp50.000/年，或 Rp200.000 一次性付清，终身使用。",
           "APK v3.3 · 1,8 MB · Unduh permanen di": "APK v3.3 · 1.8 MB · 永久下载地址",
           "· Beli lewat WhatsApp 082131404044": "· 通过 WhatsApp 082131404044 购买",
-          "Kelola akun AI, media sosial, dan email dalam satu aplikasi.": "在一个应用中管理你的 AI、社交媒体和邮箱账号。"
+          "Kelola akun AI, media sosial, dan email dalam satu aplikasi.": "在一个应用中管理你的 AI、社交媒体和邮箱账号。",
+          "Pengunjung": "访客",
+          "Dilihat dari negara mana saja?": "访客来自哪些国家？",
+          "Bendera negara pengunjung website ini, diperbarui langsung (live) dan diurutkan dari negara yang paling banyak berkunjung. Ketuk gambarnya untuk rincian lengkap semua negara.": "本网站访客所在国家的旗帜，实时更新，并按访问量从高到低排序。点击图片查看所有国家的完整详情。",
+          "Penghitung pengunjung sedang tidak bisa dimuat. Coba muat ulang halaman ini nanti.": "访客计数器暂时无法加载。请稍后重新加载此页面。",
+          "Hitungan dimulai sejak penghitung ini dipasang — kunjungan sebelum pemasangan tidak tercatat.": "计数从安装此计数器时开始——安装之前的访问不计入。"
         };
         var I18N_HI = {
           "Semua akunmu, satu tempat": "आपके सभी खाते, एक ही जगह",
@@ -1898,7 +1939,12 @@
           "Semua akunmu, satu aplikasi. Coba GRATIS 3 hari — tanpa kartu, tanpa daftar. Lanjut Rp50.000/tahun atau Rp200.000 sekali bayar, selamanya.": "आपके सभी खाते, एक ही ऐप। 3 दिन मुफ़्त आज़माएँ — बिना कार्ड, बिना रजिस्ट्रेशन। फिर Rp50.000/वर्ष या Rp200.000 एक बार भुगतान, हमेशा के लिए।",
           "APK v3.3 · 1,8 MB · Unduh permanen di": "APK v3.3 · 1.8 MB · स्थायी डाउनलोड",
           "· Beli lewat WhatsApp 082131404044": "· WhatsApp 082131404044 से खरीदें",
-          "Kelola akun AI, media sosial, dan email dalam satu aplikasi.": "अपने AI, सोशल मीडिया और ईमेल खाते एक ही ऐप में संभालें।"
+          "Kelola akun AI, media sosial, dan email dalam satu aplikasi.": "अपने AI, सोशल मीडिया और ईमेल खाते एक ही ऐप में संभालें।",
+          "Pengunjung": "आगंतुक",
+          "Dilihat dari negara mana saja?": "आगंतुक किन देशों से आ रहे हैं?",
+          "Bendera negara pengunjung website ini, diperbarui langsung (live) dan diurutkan dari negara yang paling banyak berkunjung. Ketuk gambarnya untuk rincian lengkap semua negara.": "इस वेबसाइट के आगंतुकों के देशों के झंडे, लाइव अपडेट होते हैं और सबसे ज़्यादा आने वाले देश से क्रम में लगे हैं। सभी देशों का पूरा विवरण देखने के लिए छवि पर टैप करें।",
+          "Penghitung pengunjung sedang tidak bisa dimuat. Coba muat ulang halaman ini nanti.": "आगंतुक काउंटर अभी लोड नहीं हो सका। कृपया बाद में यह पेज फिर से लोड करें।",
+          "Hitungan dimulai sejak penghitung ini dipasang — kunjungan sebelum pemasangan tidak tercatat.": "गिनती इस काउंटर के लगाए जाने के समय से शुरू होती है — उससे पहले की विज़िट दर्ज नहीं हैं।"
         };
         var I18N_ES = {
           "Semua akunmu, satu tempat": "Todas tus cuentas, un solo lugar",
@@ -2055,7 +2101,12 @@
           "Semua akunmu, satu aplikasi. Coba GRATIS 3 hari — tanpa kartu, tanpa daftar. Lanjut Rp50.000/tahun atau Rp200.000 sekali bayar, selamanya.": "Todas tus cuentas, una sola app. Pruébala GRATIS 3 días, sin tarjeta ni registro. Sigue por Rp50.000/año o Rp200.000 en un solo pago, para siempre.",
           "APK v3.3 · 1,8 MB · Unduh permanen di": "APK v3.3 · 1,8 MB · Descarga permanente en",
           "· Beli lewat WhatsApp 082131404044": "· Compra por WhatsApp 082131404044",
-          "Kelola akun AI, media sosial, dan email dalam satu aplikasi.": "Gestiona tus cuentas de IA, redes sociales y correo en una sola app."
+          "Kelola akun AI, media sosial, dan email dalam satu aplikasi.": "Gestiona tus cuentas de IA, redes sociales y correo en una sola app.",
+          "Pengunjung": "Visitantes",
+          "Dilihat dari negara mana saja?": "¿Desde qué países nos visitan?",
+          "Bendera negara pengunjung website ini, diperbarui langsung (live) dan diurutkan dari negara yang paling banyak berkunjung. Ketuk gambarnya untuk rincian lengkap semua negara.": "Banderas de los países de los visitantes de este sitio web, actualizadas en vivo y ordenadas desde el país con más visitas. Toca la imagen para ver el detalle completo de todos los países.",
+          "Penghitung pengunjung sedang tidak bisa dimuat. Coba muat ulang halaman ini nanti.": "El contador de visitantes no se pudo cargar ahora. Intenta recargar esta página más tarde.",
+          "Hitungan dimulai sejak penghitung ini dipasang — kunjungan sebelum pemasangan tidak tercatat.": "El conteo empieza desde que se instaló este contador: las visitas anteriores no están registradas."
         };
         var I18N_AR = {
           "Semua akunmu, satu tempat": "جميع حساباتك في مكان واحد",
@@ -2215,7 +2266,12 @@
           "Semua akunmu, satu aplikasi. Coba GRATIS 3 hari — tanpa kartu, tanpa daftar. Lanjut Rp50.000/tahun atau Rp200.000 sekali bayar, selamanya.": "جميع حساباتك، تطبيق واحد. جرّب مجانًا 3 أيام — دون بطاقة ودون تسجيل. ثم تابع بـRp50.000/سنة أو Rp200.000 بدفعة واحدة، مدى الحياة.",
           "APK v3.3 · 1,8 MB · Unduh permanen di": "APK v3.3 · 1.8 MB · التنزيل الدائم على",
           "· Beli lewat WhatsApp 082131404044": "· الشراء عبر WhatsApp 082131404044",
-          "Kelola akun AI, media sosial, dan email dalam satu aplikasi.": "أدر حسابات الذكاء الاصطناعي والتواصل الاجتماعي والبريد الإلكتروني في تطبيق واحد."
+          "Kelola akun AI, media sosial, dan email dalam satu aplikasi.": "أدر حسابات الذكاء الاصطناعي والتواصل الاجتماعي والبريد الإلكتروني في تطبيق واحد.",
+          "Pengunjung": "الزوار",
+          "Dilihat dari negara mana saja?": "من أي دول يأتي الزوار؟",
+          "Bendera negara pengunjung website ini, diperbarui langsung (live) dan diurutkan dari negara yang paling banyak berkunjung. Ketuk gambarnya untuk rincian lengkap semua negara.": "أعلام دول زوار هذا الموقع، تُحدَّث مباشرة ومرتبة من الدولة الأكثر زيارة. اضغط على الصورة لعرض التفاصيل الكاملة لجميع الدول.",
+          "Penghitung pengunjung sedang tidak bisa dimuat. Coba muat ulang halaman ini nanti.": "تعذّر تحميل عداد الزوار الآن. حاول إعادة تحميل هذه الصفحة لاحقًا.",
+          "Hitungan dimulai sejak penghitung ini dipasang — kunjungan sebelum pemasangan tidak tercatat.": "يبدأ العد من وقت تركيب هذا العداد — الزيارات قبل التركيب غير مسجلة."
         };
         var I18N_FR = {
           "Semua akunmu, satu tempat": "Tous vos comptes, un seul endroit",
@@ -2372,7 +2428,12 @@
           "Semua akunmu, satu aplikasi. Coba GRATIS 3 hari — tanpa kartu, tanpa daftar. Lanjut Rp50.000/tahun atau Rp200.000 sekali bayar, selamanya.": "Tous vos comptes, une seule app. Essayez GRATUITEMENT 3 jours, sans carte ni inscription. Continuez pour Rp50.000/an ou Rp200.000 en un seul paiement, à vie.",
           "APK v3.3 · 1,8 MB · Unduh permanen di": "APK v3.3 · 1,8 MB · Téléchargement permanent sur",
           "· Beli lewat WhatsApp 082131404044": "· Achat via WhatsApp 082131404044",
-          "Kelola akun AI, media sosial, dan email dalam satu aplikasi.": "Gérez vos comptes d'IA, de réseaux sociaux et d'e-mail dans une seule app."
+          "Kelola akun AI, media sosial, dan email dalam satu aplikasi.": "Gérez vos comptes d'IA, de réseaux sociaux et d'e-mail dans une seule app.",
+          "Pengunjung": "Visiteurs",
+          "Dilihat dari negara mana saja?": "De quels pays viennent les visiteurs ?",
+          "Bendera negara pengunjung website ini, diperbarui langsung (live) dan diurutkan dari negara yang paling banyak berkunjung. Ketuk gambarnya untuk rincian lengkap semua negara.": "Les drapeaux des pays des visiteurs de ce site, mis à jour en direct et classés du pays le plus visité au moins visité. Touchez l'image pour le détail complet de tous les pays.",
+          "Penghitung pengunjung sedang tidak bisa dimuat. Coba muat ulang halaman ini nanti.": "Le compteur de visiteurs n'a pas pu se charger pour le moment. Essayez de recharger cette page plus tard.",
+          "Hitungan dimulai sejak penghitung ini dipasang — kunjungan sebelum pemasangan tidak tercatat.": "Le comptage commence à l'installation de ce compteur : les visites antérieures ne sont pas enregistrées."
         };
         var I18N_PT = {
           "Semua akunmu, satu tempat": "Todas as suas contas, um só lugar",
@@ -2529,7 +2590,12 @@
           "Semua akunmu, satu aplikasi. Coba GRATIS 3 hari — tanpa kartu, tanpa daftar. Lanjut Rp50.000/tahun atau Rp200.000 sekali bayar, selamanya.": "Todas as suas contas, um só app. Teste GRÁTIS por 3 dias, sem cartão e sem cadastro. Continue por Rp50.000/ano ou Rp200.000 em pagamento único, para sempre.",
           "APK v3.3 · 1,8 MB · Unduh permanen di": "APK v3.3 · 1,8 MB · Download permanente em",
           "· Beli lewat WhatsApp 082131404044": "· Compre pelo WhatsApp 082131404044",
-          "Kelola akun AI, media sosial, dan email dalam satu aplikasi.": "Gerencie suas contas de IA, redes sociais e e-mail em um só app."
+          "Kelola akun AI, media sosial, dan email dalam satu aplikasi.": "Gerencie suas contas de IA, redes sociais e e-mail em um só app.",
+          "Pengunjung": "Visitantes",
+          "Dilihat dari negara mana saja?": "De quais países vêm os visitantes?",
+          "Bendera negara pengunjung website ini, diperbarui langsung (live) dan diurutkan dari negara yang paling banyak berkunjung. Ketuk gambarnya untuk rincian lengkap semua negara.": "Bandeiras dos países dos visitantes deste site, atualizadas ao vivo e ordenadas do país com mais visitas. Toque na imagem para ver os detalhes completos de todos os países.",
+          "Penghitung pengunjung sedang tidak bisa dimuat. Coba muat ulang halaman ini nanti.": "O contador de visitantes não pôde ser carregado agora. Tente recarregar esta página mais tarde.",
+          "Hitungan dimulai sejak penghitung ini dipasang — kunjungan sebelum pemasangan tidak tercatat.": "A contagem começa desde a instalação deste contador — visitas anteriores não são registradas."
         };
         var I18N_BN = {
           "Semua akunmu, satu tempat": "আপনার সব অ্যাকাউন্ট, এক জায়গায়",
@@ -2689,7 +2755,12 @@
           "Semua akunmu, satu aplikasi. Coba GRATIS 3 hari — tanpa kartu, tanpa daftar. Lanjut Rp50.000/tahun atau Rp200.000 sekali bayar, selamanya.": "আপনার সব অ্যাকাউন্ট, এক অ্যাপ। 3 দিন ফ্রি ট্রাই করুন — কার্ড ছাড়া, সাইন-আপ ছাড়া। এরপর Rp50.000/বছর অথবা Rp200.000 একবার পেমেন্টে, সারাজীবন।",
           "APK v3.3 · 1,8 MB · Unduh permanen di": "APK v3.3 · 1.8 MB · স্থায়ী ডাউনলোড",
           "· Beli lewat WhatsApp 082131404044": "· WhatsApp 082131404044-এ কিনুন",
-          "Kelola akun AI, media sosial, dan email dalam satu aplikasi.": "AI, সোশ্যাল মিডিয়া আর ইমেইল অ্যাকাউন্ট এক অ্যাপেই পরিচালনা করুন।"
+          "Kelola akun AI, media sosial, dan email dalam satu aplikasi.": "AI, সোশ্যাল মিডিয়া আর ইমেইল অ্যাকাউন্ট এক অ্যাপেই পরিচালনা করুন।",
+          "Pengunjung": "দর্শনার্থী",
+          "Dilihat dari negara mana saja?": "কোন কোন দেশ থেকে দর্শনার্থী আসছেন?",
+          "Bendera negara pengunjung website ini, diperbarui langsung (live) dan diurutkan dari negara yang paling banyak berkunjung. Ketuk gambarnya untuk rincian lengkap semua negara.": "এই ওয়েবসাইটের দর্শনার্থীদের দেশের পতাকা, লাইভ আপডেট হয় এবং সবচেয়ে বেশি ভিজিট করা দেশ থেকে সাজানো। সব দেশের পূর্ণ বিবরণ দেখতে ছবিটিতে ট্যাপ করুন।",
+          "Penghitung pengunjung sedang tidak bisa dimuat. Coba muat ulang halaman ini nanti.": "দর্শনার্থী কাউন্টার এখন লোড করা যায়নি। পরে এই পেজটি আবার লোড করার চেষ্টা করুন।",
+          "Hitungan dimulai sejak penghitung ini dipasang — kunjungan sebelum pemasangan tidak tercatat.": "গণনা শুরু হয়েছে এই কাউন্টার বসানোর সময় থেকে — তার আগের ভিজিট রেকর্ড করা হয়নি।"
         };
         var I18N_UR = {
           "Semua akunmu, satu tempat": "آپ کے تمام اکاؤنٹس، ایک ہی جگہ",
@@ -2849,7 +2920,12 @@
           "Semua akunmu, satu aplikasi. Coba GRATIS 3 hari — tanpa kartu, tanpa daftar. Lanjut Rp50.000/tahun atau Rp200.000 sekali bayar, selamanya.": "آپ کے تمام اکاؤنٹس، ایک ہی ایپ۔ 3 دن مفت آزمائیں — کارڈ کے بغیر، سائن اپ کے بغیر۔ آگے Rp50.000/سال یا Rp200.000 ایک بار، ہمیشہ کے لیے۔",
           "APK v3.3 · 1,8 MB · Unduh permanen di": "APK v3.3 · 1.8 MB · مستقل ڈاؤن لوڈ",
           "· Beli lewat WhatsApp 082131404044": "· WhatsApp 082131404044 پر خریدیں",
-          "Kelola akun AI, media sosial, dan email dalam satu aplikasi.": "اپنی AI، سوشل میڈیا اور ای میل اکاؤنٹس ایک ہی ایپ میں منظم کریں۔"
+          "Kelola akun AI, media sosial, dan email dalam satu aplikasi.": "اپنی AI، سوشل میڈیا اور ای میل اکاؤنٹس ایک ہی ایپ میں منظم کریں۔",
+          "Pengunjung": "زائرین",
+          "Dilihat dari negara mana saja?": "زائرین کن ممالک سے آ رہے ہیں؟",
+          "Bendera negara pengunjung website ini, diperbarui langsung (live) dan diurutkan dari negara yang paling banyak berkunjung. Ketuk gambarnya untuk rincian lengkap semua negara.": "اس ویب سائٹ کے زائرین کے ممالک کے جھنڈے، لائیو اپڈیٹ ہوتے ہیں اور سب سے زیادہ آنے والے ملک سے ترتیب میں ہیں۔ تمام ممالک کی مکمل تفصیل کے لیے تصویر پر ٹیپ کریں۔",
+          "Penghitung pengunjung sedang tidak bisa dimuat. Coba muat ulang halaman ini nanti.": "زائرین کاؤنٹر ابھی لوڈ نہیں ہو سکا۔ براہ کرم بعد میں یہ صفحہ دوبارہ لوڈ کریں۔",
+          "Hitungan dimulai sejak penghitung ini dipasang — kunjungan sebelum pemasangan tidak tercatat.": "گنتی اس کاؤنٹر کے لگائے جانے کے وقت سے شروع ہوتی ہے — اس سے پہلے کی وزٹس درج نہیں ہیں۔"
         };
         var I18N = { en: I18N_EN, zh: I18N_ZH, hi: I18N_HI, es: I18N_ES, ar: I18N_AR, fr: I18N_FR, bn: I18N_BN, pt: I18N_PT, ur: I18N_UR };
         var I18N_ATTR = {
@@ -2859,7 +2935,8 @@
             "Filter layanan": "Filter services",
             "Pilih layanan versi PC": "Choose a service for the PC version",
             "Logo SIA Muse — huruf S emas dengan bulan sabit dan bintang di atas latar navy":
-              "SIA Muse logo — a gold letter S with a crescent and star on a navy background"
+              "SIA Muse logo — a gold letter S with a crescent and star on a navy background",
+            "Bendera dan jumlah pengunjung website ini per negara": "Flags and visitor counts for this website by country"
           },
           zh: {
             "Navigasi utama": "主导航",
@@ -2867,7 +2944,8 @@
             "Filter layanan": "筛选服务",
             "Pilih layanan versi PC": "选择 PC 版服务",
             "Logo SIA Muse — huruf S emas dengan bulan sabit dan bintang di atas latar navy":
-              "SIA Muse 标志——海军蓝背景上的金色字母 S，带新月和星星"
+              "SIA Muse 标志——海军蓝背景上的金色字母 S，带新月和星星",
+            "Bendera dan jumlah pengunjung website ini per negara": "本网站各国家的旗帜和访客数量"
           },
           hi: {
             "Navigasi utama": "मुख्य नेविगेशन",
@@ -2875,7 +2953,8 @@
             "Filter layanan": "सेवाएँ फ़िल्टर करें",
             "Pilih layanan versi PC": "PC संस्करण के लिए सेवा चुनें",
             "Logo SIA Muse — huruf S emas dengan bulan sabit dan bintang di atas latar navy":
-              "SIA Muse लोगो — नेवी पृष्ठभूमि पर सुनहरा अक्षर S, चाँद और तारे के साथ"
+              "SIA Muse लोगो — नेवी पृष्ठभूमि पर सुनहरा अक्षर S, चाँद और तारे के साथ",
+            "Bendera dan jumlah pengunjung website ini per negara": "देश के अनुसार इस वेबसाइट के झंडे और आगंतुकों की संख्या"
           },
           es: {
             "Navigasi utama": "Navegación principal",
@@ -2883,7 +2962,8 @@
             "Filter layanan": "Filtrar servicios",
             "Pilih layanan versi PC": "Elige un servicio para la versión PC",
             "Logo SIA Muse — huruf S emas dengan bulan sabit dan bintang di atas latar navy":
-              "Logotipo de SIA Muse: una S dorada con una media luna y una estrella sobre fondo azul marino"
+              "Logotipo de SIA Muse: una S dorada con una media luna y una estrella sobre fondo azul marino",
+            "Bendera dan jumlah pengunjung website ini per negara": "Banderas y número de visitantes de este sitio web por país"
           },
           ar: {
             "Navigasi utama": "التنقل الرئيسي",
@@ -2891,7 +2971,8 @@
             "Filter layanan": "تصفية الخدمات",
             "Pilih layanan versi PC": "اختر خدمة لنسخة الكمبيوتر",
             "Logo SIA Muse — huruf S emas dengan bulan sabit dan bintang di atas latar navy":
-              "شعار SIA Muse — حرف S ذهبي مع هلال ونجمة على خلفية كحلية"
+              "شعار SIA Muse — حرف S ذهبي مع هلال ونجمة على خلفية كحلية",
+            "Bendera dan jumlah pengunjung website ini per negara": "أعلام وعدد زوار هذا الموقع حسب الدولة"
           },
           fr: {
             "Navigasi utama": "Navigation principale",
@@ -2899,7 +2980,8 @@
             "Filter layanan": "Filtrer les services",
             "Pilih layanan versi PC": "Choisissez un service pour la version PC",
             "Logo SIA Muse — huruf S emas dengan bulan sabit dan bintang di atas latar navy":
-              "Logo SIA Muse : un S doré avec un croissant de lune et une étoile sur fond bleu marine"
+              "Logo SIA Muse : un S doré avec un croissant de lune et une étoile sur fond bleu marine",
+            "Bendera dan jumlah pengunjung website ini per negara": "Drapeaux et nombre de visiteurs de ce site par pays"
           },
           pt: {
             "Navigasi utama": "Navegação principal",
@@ -2907,7 +2989,8 @@
             "Filter layanan": "Filtrar serviços",
             "Pilih layanan versi PC": "Escolha um serviço para a versão PC",
             "Logo SIA Muse — huruf S emas dengan bulan sabit dan bintang di atas latar navy":
-              "Logotipo do SIA Muse: um S dourado com uma lua crescente e uma estrela sobre fundo azul-marinho"
+              "Logotipo do SIA Muse: um S dourado com uma lua crescente e uma estrela sobre fundo azul-marinho",
+            "Bendera dan jumlah pengunjung website ini per negara": "Bandeiras e número de visitantes deste site por país"
           },
           bn: {
             "Navigasi utama": "প্রধান নেভিগেশন",
@@ -2915,7 +2998,8 @@
             "Filter layanan": "সেবা ফিল্টার করুন",
             "Pilih layanan versi PC": "PC সংস্করণের জন্য সেবা বেছে নিন",
             "Logo SIA Muse — huruf S emas dengan bulan sabit dan bintang di atas latar navy":
-              "SIA Muse লোগো — নেভি পটভূমিতে চাঁদ ও তারাসহ সোনালি S অক্ষর"
+              "SIA Muse লোগো — নেভি পটভূমিতে চাঁদ ও তারাসহ সোনালি S অক্ষর",
+            "Bendera dan jumlah pengunjung website ini per negara": "দেশ অনুযায়ী এই ওয়েবসাইটের পতাকা ও দর্শনার্থীর সংখ্যা"
           },
           ur: {
             "Navigasi utama": "مرکزی نیویگیشن",
@@ -2923,7 +3007,8 @@
             "Filter layanan": "سروسز فلٹر کریں",
             "Pilih layanan versi PC": "PC ورژن کے لیے سروس چنیں",
             "Logo SIA Muse — huruf S emas dengan bulan sabit dan bintang di atas latar navy":
-              "SIA Muse لوگو — نیوی پس منظر پر چاند اور ستارے کے ساتھ سنہرا حرف S"
+              "SIA Muse لوگو — نیوی پس منظر پر چاند اور ستارے کے ساتھ سنہرا حرف S",
+            "Bendera dan jumlah pengunjung website ini per negara": "ملک کے مطابق اس ویب سائٹ کے جھنڈے اور زائرین کی تعداد"
           }
         };
         var metaDesc = document.querySelector('meta[name="description"]');
