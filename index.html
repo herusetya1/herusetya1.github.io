@@ -395,6 +395,30 @@
       .feat h3{margin:0 0 8px;font-size:1.05rem}
       .feat p{margin:0;color:var(--muted);font-size:.94rem}
 
+      /* ---------- artikel ---------- */
+      .art-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:38px;align-items:start}
+      .art-card{
+        background:linear-gradient(170deg,var(--panel-2),var(--panel));
+        border:1px solid var(--line-soft);border-radius:var(--radius);padding:26px;
+      }
+      .art-card.open{border-color:rgba(23,220,180,.4)}
+      .art-card h3{margin:0 0 10px;font-size:1.18rem;line-height:1.3}
+      .art-sum{margin:0;color:var(--muted);font-size:.97rem}
+      .art-toggle{
+        display:inline-flex;align-items:center;gap:9px;margin-top:18px;cursor:pointer;
+        font-family:var(--font);font-weight:800;font-size:.92rem;color:var(--teal);
+        background:rgba(23,220,180,.07);border:1px solid rgba(23,220,180,.45);
+        border-radius:999px;padding:10px 20px;min-height:44px;
+      }
+      .art-toggle:hover{background:rgba(23,220,180,.14)}
+      .art-toggle .arr{transition:transform .2s ease}
+      .art-card.open .art-toggle .arr{transform:rotate(180deg)}
+      .art-body{display:none;margin-top:18px;padding-top:18px;border-top:1px solid var(--line-soft)}
+      .art-card.open .art-body{display:block}
+      .art-body p{margin:0 0 14px;color:var(--muted);font-size:.97rem}
+      .art-body p:last-child{margin-bottom:0}
+      @media (max-width:760px){.art-grid{grid-template-columns:1fr}}
+
       /* ---------- cara pakai ---------- */
       .steps{margin-top:40px;max-width:640px}
       .step{display:grid;grid-template-columns:46px 1fr;gap:20px;position:relative;padding-bottom:34px}
@@ -1021,6 +1045,57 @@
         </div>
       </section>
 
+      <!-- ================= ARTIKEL ================= -->
+      <section id="artikel" aria-labelledby="artikel-judul">
+        <div class="wrap">
+          <p class="kicker">Artikel</p>
+          <h2 id="artikel-judul">Baca dulu, baru putuskan.</h2>
+          <p class="lede">Empat artikel pendek tentang cara SIA Muse bekerja — layanan kustom, pindah HP, masa coba gratis, dan inti aplikasinya.</p>
+          <div class="art-grid">
+            <article class="art-card">
+              <h3>Aplikasi Bisa Di-Custom: Tambah Layanan Apa Pun Sendiri</h3>
+              <p class="art-sum">Layananmu belum ada di daftar bawaan? Tambahkan sendiri web apa pun sebagai layanan kustom, tanpa menunggu update aplikasi.</p>
+              <button type="button" class="art-toggle" aria-expanded="false" aria-controls="artikel-1"><span class="art-toggle-label">Baca artikel</span><span class="arr" aria-hidden="true">⌄</span></button>
+              <div class="art-body" id="artikel-1">
+                <p>Daftar bawaan SIA Muse sudah berisi layanan AI, media sosial, marketplace, dan email. Tapi kebutuhan tiap orang berbeda — ada yang memakai web kantor, toko online lain, atau layanan baru yang belum dikenal banyak orang.</p>
+                <p>Lewat Layanan Kustom, kamu bisa menambahkan website apa pun sendiri sebagai layanan di SIA Muse. Setelah ditambahkan, akun-akun untuk layanan itu disimpan di sana sama seperti layanan bawaan: login sekali, lalu buka lagi dengan ketuk BUKA tanpa login ulang.</p>
+                <p>Artinya aplikasi ini bisa kamu custom mengikuti kebutuhanmu sendiri. Tidak perlu menunggu versi baru hanya karena layanan yang kamu pakai belum ada di daftar.</p>
+              </div>
+            </article>
+            <article class="art-card">
+              <h3>Pindah HP Baru, Semua Akun Ikut Pindah</h3>
+              <p class="art-sum">Backup lengkap berisi akun, pengaturan, dan semua cookie — pindah ke HP baru tanpa login ulang satu per satu.</p>
+              <button type="button" class="art-toggle" aria-expanded="false" aria-controls="artikel-2"><span class="art-toggle-label">Baca artikel</span><span class="arr" aria-hidden="true">⌄</span></button>
+              <div class="art-body" id="artikel-2">
+                <p>Ganti HP biasanya berarti pekerjaan membosankan: instal ulang, lalu login lagi ke semua akun satu per satu. Di SIA Muse, proses itu dipangkas lewat fitur backup.</p>
+                <p>Backup di SIA Muse bisa milih: akun, pengaturan, dan semua cookie. Buat file backup dari layar Pengaturan (tombol gerigi) di HP lama, pindahkan filenya ke HP baru, lalu pilih Pulihkan.</p>
+                <p>Setelah dipulihkan, akun-akunmu langsung ter-clone di HP baru lengkap dengan sesinya — tinggal ketuk BUKA. Ingat, file backup berisi cookie yang setara kata sandi, jadi simpan di tempat aman dan jangan dibagikan ke siapa pun.</p>
+              </div>
+            </article>
+            <article class="art-card">
+              <h3>Coba Gratis 3 Hari, Baru Putuskan</h3>
+              <p class="art-sum">Pakai semua fitur gratis selama 3 hari tanpa kartu dan tanpa daftar. Cocok? Lanjut Rp50.000/tahun atau Rp200.000 sekali bayar.</p>
+              <button type="button" class="art-toggle" aria-expanded="false" aria-controls="artikel-3"><span class="art-toggle-label">Baca artikel</span><span class="arr" aria-hidden="true">⌄</span></button>
+              <div class="art-body" id="artikel-3">
+                <p>SIA Muse bisa dicoba gratis selama 3 hari sejak pertama dibuka — tanpa kartu, tanpa daftar. Selama masa trial, kamu bisa menambahkan akun dan merasakan sendiri bedanya berganti akun tanpa login ulang.</p>
+                <p>Kalau cocok, ada dua pilihan lisensi dan keduanya berlaku per perangkat. Tahunan Rp50.000/tahun memberi akses penuh selama 1 tahun. Lifetime Rp200.000 sekali bayar memberi akses selamanya di perangkat itu — setara 4 tahun tahunan, tahun ke-5 dan seterusnya gratis.</p>
+                <p>Setelah trial habis, layar kunci menampilkan harga dan ID Perangkat HP-mu. Bayar via QRIS, kirim bukti bayar dan ID Perangkat lewat WhatsApp, lalu masukkan kode buka kunci yang dikirim — kode itu hanya berlaku di perangkat tersebut. Bingung soal pembayaran? Kontak WhatsApp 6282131404044.</p>
+              </div>
+            </article>
+            <article class="art-card">
+              <h3>Satu Aplikasi untuk Semua Akun, Tanpa Login Ulang</h3>
+              <p class="art-sum">Gmail, YouTube, Instagram, TikTok, dan lainnya dalam satu aplikasi — cookie tiap akun tersimpan aman di perangkatmu.</p>
+              <button type="button" class="art-toggle" aria-expanded="false" aria-controls="artikel-4"><span class="art-toggle-label">Baca artikel</span><span class="arr" aria-hidden="true">⌄</span></button>
+              <div class="art-body" id="artikel-4">
+                <p>Punya banyak akun itu biasa: beberapa Gmail, beberapa channel YouTube, akun media sosial, marketplace, sampai layanan AI. Yang melelahkan adalah logout dan login manual setiap kali berpindah akun.</p>
+                <p>SIA Muse menyimpan semua akun itu dalam satu aplikasi, sampai 1000 akun untuk tiap layanan. Kamu login sekali di tiap akun, lalu menutupnya dengan Tutup &amp; Simpan Login. Cookie tiap akun tersimpan di perangkatmu, jadi membuka akun lagi cukup ketuk BUKA.</p>
+                <p>Tiap akun juga punya notifikasinya sendiri, dengan nada berbeda untuk tiap layanan — dengar nadanya, langsung tahu dari mana. Urutan akun bisa digeser sesuai kebiasaanmu, dan akun favorit bisa diberi bintang.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <!-- ================= CARA PAKAI ================= -->
       <section aria-labelledby="cara-judul">
         <div class="wrap">
@@ -1078,7 +1153,7 @@
                 <li><span class="mark yes">✓</span><span>Versi Android dan PC termasuk</span></li>
                 <li><span class="mark yes">✓</span><span>Update ke versi berikutnya</span></li>
               </ul>
-              <a class="btn btn-ghost" href="https://wa.me/6282131404044?text=Halo%2C%20saya%20mau%20beli%20lisensi%20Tahunan%20SIA%20Muse%20Rp50.000%2Ftahun.%20ID%20Perangkat%20saya%3A%20" target="_blank" rel="noopener">Beli Tahunan via WhatsApp</a>
+              <a class="btn btn-ghost" data-wa-plan="annual" href="https://wa.me/6282131404044?text=Halo%2C%20saya%20mau%20beli%20lisensi%20Tahunan%20SIA%20Muse%20Rp50.000%2Ftahun.%20ID%20Perangkat%20saya%3A%20" target="_blank" rel="noopener">Beli Tahunan via WhatsApp</a>
             </div>
             <div class="price-card highlight">
               <span class="price-badge hemat">★ PALING HEMAT</span>
@@ -1092,7 +1167,7 @@
                 <li><span class="mark yes">✓</span><span>Versi Android dan PC termasuk</span></li>
                 <li><span class="mark yes">✓</span><span>Update ke versi berikutnya</span></li>
               </ul>
-              <a class="btn btn-primary" href="https://wa.me/6282131404044?text=Halo%2C%20saya%20mau%20beli%20lisensi%20Lifetime%20SIA%20Muse%20Rp200.000.%20ID%20Perangkat%20saya%3A%20" target="_blank" rel="noopener">Beli Lifetime via WhatsApp</a>
+              <a class="btn btn-primary" data-wa-plan="lifetime" href="https://wa.me/6282131404044?text=Halo%2C%20saya%20mau%20beli%20lisensi%20Lifetime%20SIA%20Muse%20Rp200.000.%20ID%20Perangkat%20saya%3A%20" target="_blank" rel="noopener">Beli Lifetime via WhatsApp</a>
             </div>
           </div>
           <p class="price-note" id="priceNote" hidden></p>
@@ -1315,6 +1390,44 @@
             bn: function (c) { return c + "-তে দাম USD ($3 / $12) থেকে বর্তমান বিনিময় হার অনুযায়ী রূপান্তরিত।"; },
             pt: function (c) { return "Os preços em " + c + " são convertidos de USD ($3 / $12) pela taxa de câmbio vigente."; },
             ur: function (c) { return c + " میں قیمتیں USD ($3 / $12) سے موجودہ شرح مبادلہ کے مطابق تبدیل کی گئی ہیں۔"; }
+          },
+          /* Pesan WhatsApp pembelian (tombol Beli Tahunan/Lifetime):
+             mengikuti bahasa terpilih, harga = harga yang tampil di
+             halaman (priceState), diakhiri "ID Perangkat saya:" dalam
+             bahasa itu supaya pembeli mengisinya. */
+          waAnnual: {
+            id: function (p) { return "Halo, saya mau beli lisensi Tahunan SIA Muse " + p + "/tahun. ID Perangkat saya: "; },
+            en: function (p) { return "Hello, I want to buy the SIA Muse Yearly license for " + p + "/year. My Device ID: "; },
+            zh: function (p) { return "你好，我想购买 SIA Muse 年付版许可证，" + p + "/年。我的设备 ID："; },
+            hi: function (p) { return "नमस्ते, मुझे SIA Muse वार्षिक लाइसेंस " + p + "/वर्ष में खरीदना है। मेरी डिवाइस ID: "; },
+            es: function (p) { return "Hola, quiero comprar la licencia Anual de SIA Muse por " + p + "/año. Mi ID de dispositivo: "; },
+            ar: function (p) { return "مرحبًا، أريد شراء ترخيص SIA Muse السنوي بسعر " + p + " في السنة. معرّف جهازي: "; },
+            fr: function (p) { return "Bonjour, je veux acheter la licence Annuelle SIA Muse pour " + p + "/an. Mon ID d'appareil : "; },
+            bn: function (p) { return "হ্যালো, আমি SIA Muse বার্ষিক লাইসেন্স " + p + "/বছর দামে কিনতে চাই। আমার ডিভাইস ID: "; },
+            pt: function (p) { return "Olá, quero comprar a licença Anual do SIA Muse por " + p + "/ano. Meu ID do aparelho: "; },
+            ur: function (p) { return "السلام علیکم، مجھے SIA Muse سالانہ لائسنس " + p + "/سال میں خریدنا ہے۔ میری ڈیوائس ID: "; }
+          },
+          waLifetime: {
+            id: function (p) { return "Halo, saya mau beli lisensi Lifetime SIA Muse " + p + ". ID Perangkat saya: "; },
+            en: function (p) { return "Hello, I want to buy the SIA Muse Lifetime license for " + p + ". My Device ID: "; },
+            zh: function (p) { return "你好，我想购买 SIA Muse 终身版许可证，" + p + "。我的设备 ID："; },
+            hi: function (p) { return "नमस्ते, मुझे SIA Muse लाइफ़टाइम लाइसेंस " + p + " में खरीदना है। मेरी डिवाइस ID: "; },
+            es: function (p) { return "Hola, quiero comprar la licencia De por vida de SIA Muse por " + p + ". Mi ID de dispositivo: "; },
+            ar: function (p) { return "مرحبًا، أريد شراء ترخيص SIA Muse مدى الحياة بسعر " + p + " — معرّف جهازي: "; },
+            fr: function (p) { return "Bonjour, je veux acheter la licence À vie SIA Muse pour " + p + ". Mon ID d'appareil : "; },
+            bn: function (p) { return "হ্যালো, আমি SIA Muse লাইফটাইম লাইসেন্স " + p + " দামে কিনতে চাই। আমার ডিভাইস ID: "; },
+            pt: function (p) { return "Olá, quero comprar a licença Vitalícia do SIA Muse por " + p + ". Meu ID do aparelho: "; },
+            ur: function (p) { return "السلام علیکم، مجھے SIA Muse لائف ٹائم لائسنس " + p + " میں خریدنا ہے۔ میری ڈیوائس ID: "; }
+          },
+          readArticle: {
+            id: "Baca artikel", en: "Read article", zh: "阅读文章",
+            hi: "लेख पढ़ें", es: "Leer artículo", ar: "اقرأ المقال",
+            fr: "Lire l'article", bn: "আর্টিকেল পড়ুন", pt: "Ler artigo", ur: "مضمون پڑھیں"
+          },
+          closeArticle: {
+            id: "Tutup artikel", en: "Close article", zh: "收起文章",
+            hi: "लेख बंद करें", es: "Cerrar artículo", ar: "أغلق المقال",
+            fr: "Fermer l'article", bn: "আর্টিকেল বন্ধ করুন", pt: "Fechar artigo", ur: "مضمون بند کریں"
           }
         };
         function dyn(table) { return table[curLang] || table.id; }
@@ -1454,6 +1567,25 @@
           q.addEventListener("click", function () {
             var open = item.classList.toggle("open");
             q.setAttribute("aria-expanded", open ? "true" : "false");
+          });
+        });
+
+        /* Artikel: kartu bisa dibuka untuk membaca isi lengkapnya */
+        function syncArticleToggles() {
+          document.querySelectorAll(".art-card").forEach(function (card) {
+            var label = card.querySelector(".art-toggle-label");
+            if (label) {
+              label.textContent = card.classList.contains("open")
+                ? dyn(DYN.closeArticle) : dyn(DYN.readArticle);
+            }
+          });
+        }
+        document.querySelectorAll(".art-card").forEach(function (card) {
+          var btn = card.querySelector(".art-toggle");
+          btn.addEventListener("click", function () {
+            var open = card.classList.toggle("open");
+            btn.setAttribute("aria-expanded", open ? "true" : "false");
+            syncArticleToggles();
           });
         });
 
@@ -1615,7 +1747,30 @@
           "Dilihat dari negara mana saja?": "Which countries are visiting?",
           "Bendera negara pengunjung website ini, diperbarui langsung (live) dan diurutkan dari negara yang paling banyak berkunjung. Ketuk gambarnya untuk rincian lengkap semua negara.": "Flags of this website's visitor countries, updated live and sorted from the country with the most visits. Tap the image for full details of every country.",
           "Penghitung pengunjung sedang tidak bisa dimuat. Coba muat ulang halaman ini nanti.": "The visitor counter could not be loaded right now. Try reloading this page later.",
-          "Hitungan dimulai sejak penghitung ini dipasang — kunjungan sebelum pemasangan tidak tercatat.": "Counting starts from when this counter was installed — visits before installation are not recorded."
+          "Hitungan dimulai sejak penghitung ini dipasang — kunjungan sebelum pemasangan tidak tercatat.": "Counting starts from when this counter was installed — visits before installation are not recorded.",
+          "Artikel": "Articles",
+          "Baca dulu, baru putuskan.": "Read first, then decide.",
+          "Empat artikel pendek tentang cara SIA Muse bekerja — layanan kustom, pindah HP, masa coba gratis, dan inti aplikasinya.": "Four short articles on how SIA Muse works — custom services, moving to a new phone, the free trial, and the heart of the app.",
+          "Aplikasi Bisa Di-Custom: Tambah Layanan Apa Pun Sendiri": "A Customizable App: Add Any Service Yourself",
+          "Layananmu belum ada di daftar bawaan? Tambahkan sendiri web apa pun sebagai layanan kustom, tanpa menunggu update aplikasi.": "Your service is not in the built-in list? Add any website yourself as a custom service, without waiting for an app update.",
+          "Daftar bawaan SIA Muse sudah berisi layanan AI, media sosial, marketplace, dan email. Tapi kebutuhan tiap orang berbeda — ada yang memakai web kantor, toko online lain, atau layanan baru yang belum dikenal banyak orang.": "The built-in SIA Muse list already covers AI services, social media, marketplaces, and email. But everyone's needs differ — some people use a work website, another online store, or a new service few people know yet.",
+          "Lewat Layanan Kustom, kamu bisa menambahkan website apa pun sendiri sebagai layanan di SIA Muse. Setelah ditambahkan, akun-akun untuk layanan itu disimpan di sana sama seperti layanan bawaan: login sekali, lalu buka lagi dengan ketuk BUKA tanpa login ulang.": "With Custom Services, you can add any website yourself as a service in SIA Muse. Once added, accounts for that service are kept there just like the built-in ones: log in once, then open them again with a tap on BUKA, no logging in again.",
+          "Artinya aplikasi ini bisa kamu custom mengikuti kebutuhanmu sendiri. Tidak perlu menunggu versi baru hanya karena layanan yang kamu pakai belum ada di daftar.": "That means you can customize this app around your own needs. No waiting for a new version just because the service you use is not on the list yet.",
+          "Pindah HP Baru, Semua Akun Ikut Pindah": "Moving to a New Phone, All Your Accounts Move Too",
+          "Backup lengkap berisi akun, pengaturan, dan semua cookie — pindah ke HP baru tanpa login ulang satu per satu.": "A complete backup holds your accounts, settings, and all cookies — move to a new phone without logging in again one by one.",
+          "Ganti HP biasanya berarti pekerjaan membosankan: instal ulang, lalu login lagi ke semua akun satu per satu. Di SIA Muse, proses itu dipangkas lewat fitur backup.": "Switching phones usually means tedious work: reinstalling, then logging back into every account one by one. In SIA Muse, that process is cut short by the backup feature.",
+          "Backup di SIA Muse bisa milih: akun, pengaturan, dan semua cookie. Buat file backup dari layar Pengaturan (tombol gerigi) di HP lama, pindahkan filenya ke HP baru, lalu pilih Pulihkan.": "Backup in SIA Muse is selective: accounts, settings, and all cookies. Create a backup file from the Pengaturan (Settings) screen (the gear button) on your old phone, move the file to the new phone, then choose Pulihkan (Restore).",
+          "Setelah dipulihkan, akun-akunmu langsung ter-clone di HP baru lengkap dengan sesinya — tinggal ketuk BUKA. Ingat, file backup berisi cookie yang setara kata sandi, jadi simpan di tempat aman dan jangan dibagikan ke siapa pun.": "Once restored, your accounts are cloned straight onto the new phone, sessions included — just tap BUKA. Remember, a backup file contains cookies that are as good as a password, so keep it somewhere safe and never share it with anyone.",
+          "Coba Gratis 3 Hari, Baru Putuskan": "Try Free for 3 Days, Then Decide",
+          "Pakai semua fitur gratis selama 3 hari tanpa kartu dan tanpa daftar. Cocok? Lanjut Rp50.000/tahun atau Rp200.000 sekali bayar.": "Use every feature free for 3 days, with no card and no sign-up. Like it? Continue at Rp50.000/year or Rp200.000 as a one-time payment.",
+          "SIA Muse bisa dicoba gratis selama 3 hari sejak pertama dibuka — tanpa kartu, tanpa daftar. Selama masa trial, kamu bisa menambahkan akun dan merasakan sendiri bedanya berganti akun tanpa login ulang.": "SIA Muse can be tried free for 3 days from first launch — no card, no sign-up. During the trial, you can add your accounts and feel for yourself the difference of switching accounts without logging in again.",
+          "Kalau cocok, ada dua pilihan lisensi dan keduanya berlaku per perangkat. Tahunan Rp50.000/tahun memberi akses penuh selama 1 tahun. Lifetime Rp200.000 sekali bayar memberi akses selamanya di perangkat itu — setara 4 tahun tahunan, tahun ke-5 dan seterusnya gratis.": "If it fits, there are two license options and both are per device. Yearly at Rp50.000/year gives full access for 1 year. Lifetime at Rp200.000 as a one-time payment gives access forever on that device — equal to 4 years of Yearly, with year 5 and beyond free.",
+          "Setelah trial habis, layar kunci menampilkan harga dan ID Perangkat HP-mu. Bayar via QRIS, kirim bukti bayar dan ID Perangkat lewat WhatsApp, lalu masukkan kode buka kunci yang dikirim — kode itu hanya berlaku di perangkat tersebut. Bingung soal pembayaran? Kontak WhatsApp 6282131404044.": "Once the trial ends, the lock screen shows the prices and your phone's Device ID. Pay via QRIS, send your payment proof and Device ID via WhatsApp, then enter the unlock code you receive — that code only works on that device. Confused about payment? Contact WhatsApp 6282131404044.",
+          "Satu Aplikasi untuk Semua Akun, Tanpa Login Ulang": "One App for All Your Accounts, No Logging In Again",
+          "Gmail, YouTube, Instagram, TikTok, dan lainnya dalam satu aplikasi — cookie tiap akun tersimpan aman di perangkatmu.": "Gmail, YouTube, Instagram, TikTok, and more in one app — each account's cookies are stored safely on your device.",
+          "Punya banyak akun itu biasa: beberapa Gmail, beberapa channel YouTube, akun media sosial, marketplace, sampai layanan AI. Yang melelahkan adalah logout dan login manual setiap kali berpindah akun.": "Having lots of accounts is normal: several Gmail accounts, several YouTube channels, social media accounts, marketplaces, even AI services. What wears you out is logging out and back in manually every time you switch accounts.",
+          "SIA Muse menyimpan semua akun itu dalam satu aplikasi, sampai 1000 akun untuk tiap layanan. Kamu login sekali di tiap akun, lalu menutupnya dengan Tutup & Simpan Login. Cookie tiap akun tersimpan di perangkatmu, jadi membuka akun lagi cukup ketuk BUKA.": "SIA Muse keeps all those accounts in one app, up to 1,000 accounts for each service. You log in once to each account, then close it with Tutup & Simpan Login (Close & Save Login). Each account's cookies are stored on your device, so opening an account again is just a tap on BUKA.",
+          "Tiap akun juga punya notifikasinya sendiri, dengan nada berbeda untuk tiap layanan — dengar nadanya, langsung tahu dari mana. Urutan akun bisa digeser sesuai kebiasaanmu, dan akun favorit bisa diberi bintang.": "Every account also has its own notifications, with a different tone for each service — hear the tone and you know instantly where it came from. Account order can be dragged to match your habits, and favorite accounts can get a star."
 };
         var I18N_ZH = {
           "Semua akunmu, satu tempat": "所有账号，一处管理",
@@ -1780,7 +1935,30 @@
           "Dilihat dari negara mana saja?": "访客来自哪些国家？",
           "Bendera negara pengunjung website ini, diperbarui langsung (live) dan diurutkan dari negara yang paling banyak berkunjung. Ketuk gambarnya untuk rincian lengkap semua negara.": "本网站访客所在国家的旗帜，实时更新，并按访问量从高到低排序。点击图片查看所有国家的完整详情。",
           "Penghitung pengunjung sedang tidak bisa dimuat. Coba muat ulang halaman ini nanti.": "访客计数器暂时无法加载。请稍后重新加载此页面。",
-          "Hitungan dimulai sejak penghitung ini dipasang — kunjungan sebelum pemasangan tidak tercatat.": "计数从安装此计数器时开始——安装之前的访问不计入。"
+          "Hitungan dimulai sejak penghitung ini dipasang — kunjungan sebelum pemasangan tidak tercatat.": "计数从安装此计数器时开始——安装之前的访问不计入。",
+          "Artikel": "文章",
+          "Baca dulu, baru putuskan.": "先读一读，再做决定。",
+          "Empat artikel pendek tentang cara SIA Muse bekerja — layanan kustom, pindah HP, masa coba gratis, dan inti aplikasinya.": "四篇短文，讲清 SIA Muse 如何工作——自定义服务、换新手机、免费试用，以及这款应用的核心。",
+          "Aplikasi Bisa Di-Custom: Tambah Layanan Apa Pun Sendiri": "应用可以自定义：自己添加任何服务",
+          "Layananmu belum ada di daftar bawaan? Tambahkan sendiri web apa pun sebagai layanan kustom, tanpa menunggu update aplikasi.": "你的服务不在内置列表里？自己把任何网站添加为自定义服务，无需等待应用更新。",
+          "Daftar bawaan SIA Muse sudah berisi layanan AI, media sosial, marketplace, dan email. Tapi kebutuhan tiap orang berbeda — ada yang memakai web kantor, toko online lain, atau layanan baru yang belum dikenal banyak orang.": "SIA Muse 的内置列表已经包含 AI 服务、社交媒体、电商平台和邮箱。但每个人的需求不同——有人用公司网站，有人用其他网店，还有人用鲜为人知的新服务。",
+          "Lewat Layanan Kustom, kamu bisa menambahkan website apa pun sendiri sebagai layanan di SIA Muse. Setelah ditambahkan, akun-akun untuk layanan itu disimpan di sana sama seperti layanan bawaan: login sekali, lalu buka lagi dengan ketuk BUKA tanpa login ulang.": "通过自定义服务，你可以自己把任何网站添加为 SIA Muse 中的一个服务。添加之后，该服务的账号就像内置服务一样保存在那里：登录一次，之后点 BUKA 即可再次打开，无需重新登录。",
+          "Artinya aplikasi ini bisa kamu custom mengikuti kebutuhanmu sendiri. Tidak perlu menunggu versi baru hanya karena layanan yang kamu pakai belum ada di daftar.": "这意味着你可以按自己的需求来定制这款应用。不必只因为你用的服务还不在列表里，就干等新版本。",
+          "Pindah HP Baru, Semua Akun Ikut Pindah": "换新手机，所有账号一起搬过去",
+          "Backup lengkap berisi akun, pengaturan, dan semua cookie — pindah ke HP baru tanpa login ulang satu per satu.": "完整备份包含账号、设置和所有 Cookie——换新手机也无需逐个重新登录。",
+          "Ganti HP biasanya berarti pekerjaan membosankan: instal ulang, lalu login lagi ke semua akun satu per satu. Di SIA Muse, proses itu dipangkas lewat fitur backup.": "换手机通常意味着繁琐的工作：重新安装，再逐个登录所有账号。在 SIA Muse 里，备份功能把这个过程大幅缩短。",
+          "Backup di SIA Muse bisa milih: akun, pengaturan, dan semua cookie. Buat file backup dari layar Pengaturan (tombol gerigi) di HP lama, pindahkan filenya ke HP baru, lalu pilih Pulihkan.": "SIA Muse 的备份可以选择内容：账号、设置和所有 Cookie。在旧手机的 Pengaturan（设置）界面（齿轮按钮）创建备份文件，把文件移到新手机，然后选择 Pulihkan（恢复）。",
+          "Setelah dipulihkan, akun-akunmu langsung ter-clone di HP baru lengkap dengan sesinya — tinggal ketuk BUKA. Ingat, file backup berisi cookie yang setara kata sandi, jadi simpan di tempat aman dan jangan dibagikan ke siapa pun.": "恢复之后，你的账号连同会话一起直接克隆到新手机上——点 BUKA 即可。请记住，备份文件里含有等同于密码的 Cookie，请妥善保管，不要分享给任何人。",
+          "Coba Gratis 3 Hari, Baru Putuskan": "免费试用 3 天，再做决定",
+          "Pakai semua fitur gratis selama 3 hari tanpa kartu dan tanpa daftar. Cocok? Lanjut Rp50.000/tahun atau Rp200.000 sekali bayar.": "3 天内免费使用全部功能，无需银行卡，无需注册。合适的话，之后只需 Rp50.000/年，或 Rp200.000 一次性付清。",
+          "SIA Muse bisa dicoba gratis selama 3 hari sejak pertama dibuka — tanpa kartu, tanpa daftar. Selama masa trial, kamu bisa menambahkan akun dan merasakan sendiri bedanya berganti akun tanpa login ulang.": "SIA Muse 自首次打开起可免费试用 3 天——无需银行卡，无需注册。试用期间，你可以添加自己的账号，亲身感受切换账号无需重新登录的差别。",
+          "Kalau cocok, ada dua pilihan lisensi dan keduanya berlaku per perangkat. Tahunan Rp50.000/tahun memberi akses penuh selama 1 tahun. Lifetime Rp200.000 sekali bayar memberi akses selamanya di perangkat itu — setara 4 tahun tahunan, tahun ke-5 dan seterusnya gratis.": "如果合适，有两种许可证可选，都是按每台设备计算。年付版 Rp50.000/年，提供 1 年完整访问。终身版 Rp200.000 一次性付清，在该设备上终身使用——相当于 4 年年付版，第 5 年起免费。",
+          "Setelah trial habis, layar kunci menampilkan harga dan ID Perangkat HP-mu. Bayar via QRIS, kirim bukti bayar dan ID Perangkat lewat WhatsApp, lalu masukkan kode buka kunci yang dikirim — kode itu hanya berlaku di perangkat tersebut. Bingung soal pembayaran? Kontak WhatsApp 6282131404044.": "试用结束后，锁屏会显示价格和你手机的设备 ID。通过 QRIS 付款，用 WhatsApp 发送付款凭证和设备 ID，然后输入收到的解锁码——该解锁码仅对该设备有效。对付款有疑问？请通过 WhatsApp 联系 6282131404044。",
+          "Satu Aplikasi untuk Semua Akun, Tanpa Login Ulang": "一个应用管理所有账号，无需重新登录",
+          "Gmail, YouTube, Instagram, TikTok, dan lainnya dalam satu aplikasi — cookie tiap akun tersimpan aman di perangkatmu.": "Gmail、YouTube、Instagram、TikTok 等都在一个应用里——每个账号的 Cookie 都安全地保存在你的设备上。",
+          "Punya banyak akun itu biasa: beberapa Gmail, beberapa channel YouTube, akun media sosial, marketplace, sampai layanan AI. Yang melelahkan adalah logout dan login manual setiap kali berpindah akun.": "账号多很正常：好几个 Gmail、好几个 YouTube 频道、社交媒体账号、电商平台，甚至 AI 服务。真正累人的是每次切换账号都要手动退出再登录。",
+          "SIA Muse menyimpan semua akun itu dalam satu aplikasi, sampai 1000 akun untuk tiap layanan. Kamu login sekali di tiap akun, lalu menutupnya dengan Tutup & Simpan Login. Cookie tiap akun tersimpan di perangkatmu, jadi membuka akun lagi cukup ketuk BUKA.": "SIA Muse 把所有这些账号都放在一个应用里，每个服务最多 1000 个账号。每个账号只需登录一次，然后用 Tutup & Simpan Login（关闭并保存登录）关闭。每个账号的 Cookie 都保存在你的设备上，再次打开账号只需点 BUKA。",
+          "Tiap akun juga punya notifikasinya sendiri, dengan nada berbeda untuk tiap layanan — dengar nadanya, langsung tahu dari mana. Urutan akun bisa digeser sesuai kebiasaanmu, dan akun favorit bisa diberi bintang.": "每个账号还有自己的通知，每个服务的提示音都不同——听到声音，立刻知道来自哪里。账号顺序可以拖动，按你的习惯调整；喜欢的账号还可以加星标。"
         };
         var I18N_HI = {
           "Semua akunmu, satu tempat": "आपके सभी खाते, एक ही जगह",
@@ -1944,7 +2122,30 @@
           "Dilihat dari negara mana saja?": "आगंतुक किन देशों से आ रहे हैं?",
           "Bendera negara pengunjung website ini, diperbarui langsung (live) dan diurutkan dari negara yang paling banyak berkunjung. Ketuk gambarnya untuk rincian lengkap semua negara.": "इस वेबसाइट के आगंतुकों के देशों के झंडे, लाइव अपडेट होते हैं और सबसे ज़्यादा आने वाले देश से क्रम में लगे हैं। सभी देशों का पूरा विवरण देखने के लिए छवि पर टैप करें।",
           "Penghitung pengunjung sedang tidak bisa dimuat. Coba muat ulang halaman ini nanti.": "आगंतुक काउंटर अभी लोड नहीं हो सका। कृपया बाद में यह पेज फिर से लोड करें।",
-          "Hitungan dimulai sejak penghitung ini dipasang — kunjungan sebelum pemasangan tidak tercatat.": "गिनती इस काउंटर के लगाए जाने के समय से शुरू होती है — उससे पहले की विज़िट दर्ज नहीं हैं।"
+          "Hitungan dimulai sejak penghitung ini dipasang — kunjungan sebelum pemasangan tidak tercatat.": "गिनती इस काउंटर के लगाए जाने के समय से शुरू होती है — उससे पहले की विज़िट दर्ज नहीं हैं।",
+          "Artikel": "लेख",
+          "Baca dulu, baru putuskan.": "पहले पढ़ें, फिर तय करें।",
+          "Empat artikel pendek tentang cara SIA Muse bekerja — layanan kustom, pindah HP, masa coba gratis, dan inti aplikasinya.": "SIA Muse कैसे काम करता है, इस पर चार छोटे लेख — कस्टम सेवाएँ, नया फ़ोन, मुफ़्त ट्रायल और ऐप का मूल काम।",
+          "Aplikasi Bisa Di-Custom: Tambah Layanan Apa Pun Sendiri": "ऐप को कस्टमाइज़ करें: कोई भी सेवा खुद जोड़ें",
+          "Layananmu belum ada di daftar bawaan? Tambahkan sendiri web apa pun sebagai layanan kustom, tanpa menunggu update aplikasi.": "आपकी सेवा बनी-बनाई सूची में नहीं है? ऐप अपडेट का इंतज़ार किए बिना, कोई भी वेबसाइट खुद कस्टम सेवा के रूप में जोड़ें।",
+          "Daftar bawaan SIA Muse sudah berisi layanan AI, media sosial, marketplace, dan email. Tapi kebutuhan tiap orang berbeda — ada yang memakai web kantor, toko online lain, atau layanan baru yang belum dikenal banyak orang.": "SIA Muse की बनी-बनाई सूची में AI सेवाएँ, सोशल मीडिया, मार्केटप्लेस और ईमेल पहले से हैं। लेकिन हर किसी की ज़रूरत अलग होती है — कोई दफ़्तर की वेबसाइट इस्तेमाल करता है, कोई दूसरी ऑनलाइन दुकान, तो कोई नई सेवा जिसे अभी कम लोग जानते हैं।",
+          "Lewat Layanan Kustom, kamu bisa menambahkan website apa pun sendiri sebagai layanan di SIA Muse. Setelah ditambahkan, akun-akun untuk layanan itu disimpan di sana sama seperti layanan bawaan: login sekali, lalu buka lagi dengan ketuk BUKA tanpa login ulang.": "कस्टम सेवा के ज़रिए आप कोई भी वेबसाइट खुद SIA Muse में एक सेवा के रूप में जोड़ सकते हैं। जुड़ने के बाद उस सेवा के खाते वहीं रहते हैं, बिल्कुल बनी-बनाई सेवाओं की तरह: एक बार लॉगिन करें, फिर BUKA दबाकर बिना फिर लॉगिन किए खोलें।",
+          "Artinya aplikasi ini bisa kamu custom mengikuti kebutuhanmu sendiri. Tidak perlu menunggu versi baru hanya karena layanan yang kamu pakai belum ada di daftar.": "यानी इस ऐप को आप अपनी ज़रूरत के हिसाब से कस्टमाइज़ कर सकते हैं। सिर्फ़ इसलिए नए वर्शन का इंतज़ार नहीं करना पड़ेगा कि आपकी सेवा अभी सूची में नहीं है।",
+          "Pindah HP Baru, Semua Akun Ikut Pindah": "नया फ़ोन, सभी खाते भी साथ चलें",
+          "Backup lengkap berisi akun, pengaturan, dan semua cookie — pindah ke HP baru tanpa login ulang satu per satu.": "पूरे बैकअप में खाते, सेटिंग्स और सभी कुकीज़ होती हैं — नए फ़ोन पर एक-एक करके फिर लॉगिन किए बिना जाएँ।",
+          "Ganti HP biasanya berarti pekerjaan membosankan: instal ulang, lalu login lagi ke semua akun satu per satu. Di SIA Muse, proses itu dipangkas lewat fitur backup.": "फ़ोन बदलने का मतलब आमतौर पर उबाऊ काम होता है: फिर से इंस्टॉल करना, फिर सभी खातों में एक-एक करके लॉगिन करना। SIA Muse में बैकअप फ़ीचर इस प्रक्रिया को छोटा कर देता है।",
+          "Backup di SIA Muse bisa milih: akun, pengaturan, dan semua cookie. Buat file backup dari layar Pengaturan (tombol gerigi) di HP lama, pindahkan filenya ke HP baru, lalu pilih Pulihkan.": "SIA Muse में बैकअप चुनकर किया जा सकता है: खाते, सेटिंग्स और सभी कुकीज़। पुराने फ़ोन पर Pengaturan (सेटिंग्स) स्क्रीन (गियर बटन) से बैकअप फ़ाइल बनाएँ, फ़ाइल नए फ़ोन पर ले जाएँ, फिर Pulihkan (रिस्टोर) चुनें।",
+          "Setelah dipulihkan, akun-akunmu langsung ter-clone di HP baru lengkap dengan sesinya — tinggal ketuk BUKA. Ingat, file backup berisi cookie yang setara kata sandi, jadi simpan di tempat aman dan jangan dibagikan ke siapa pun.": "रिस्टोर होते ही आपके खाते सेशन समेत सीधे नए फ़ोन पर क्लोन हो जाते हैं — बस BUKA दबाएँ। याद रखें, बैकअप फ़ाइल में कुकीज़ होती हैं जो पासवर्ड के बराबर हैं, इसलिए उसे सुरक्षित जगह रखें और किसी के साथ साझा न करें।",
+          "Coba Gratis 3 Hari, Baru Putuskan": "3 दिन मुफ़्त आज़माएँ, फिर तय करें",
+          "Pakai semua fitur gratis selama 3 hari tanpa kartu dan tanpa daftar. Cocok? Lanjut Rp50.000/tahun atau Rp200.000 sekali bayar.": "बिना कार्ड और बिना रजिस्टर किए, 3 दिन सभी फ़ीचर मुफ़्त इस्तेमाल करें। पसंद आए? फिर Rp50.000/साल या Rp200.000 एक बार में।",
+          "SIA Muse bisa dicoba gratis selama 3 hari sejak pertama dibuka — tanpa kartu, tanpa daftar. Selama masa trial, kamu bisa menambahkan akun dan merasakan sendiri bedanya berganti akun tanpa login ulang.": "SIA Muse पहली बार खुलने से 3 दिन तक मुफ़्त आज़माया जा सकता है — बिना कार्ड, बिना रजिस्टर किए। ट्रायल के दौरान आप अपने खाते जोड़कर खुद महसूस कर सकते हैं कि बिना फिर लॉगिन किए खाते बदलना कितना अलग है।",
+          "Kalau cocok, ada dua pilihan lisensi dan keduanya berlaku per perangkat. Tahunan Rp50.000/tahun memberi akses penuh selama 1 tahun. Lifetime Rp200.000 sekali bayar memberi akses selamanya di perangkat itu — setara 4 tahun tahunan, tahun ke-5 dan seterusnya gratis.": "पसंद आए तो लाइसेंस के दो विकल्प हैं और दोनों प्रति डिवाइस हैं। सालाना Rp50.000/साल में 1 साल की पूरी पहुँच मिलती है। Lifetime Rp200.000 एक बार में उस डिवाइस पर हमेशा की पहुँच देता है — 4 साल के सालाना के बराबर, 5वाँ साल और उसके बाद मुफ़्त।",
+          "Setelah trial habis, layar kunci menampilkan harga dan ID Perangkat HP-mu. Bayar via QRIS, kirim bukti bayar dan ID Perangkat lewat WhatsApp, lalu masukkan kode buka kunci yang dikirim — kode itu hanya berlaku di perangkat tersebut. Bingung soal pembayaran? Kontak WhatsApp 6282131404044.": "ट्रायल खत्म होने पर लॉक स्क्रीन कीमतें और आपके फ़ोन की डिवाइस ID दिखाती है। QRIS से भुगतान करें, भुगतान का सबूत और डिवाइस ID WhatsApp पर भेजें, फिर मिला अनलॉक कोड डालें — वह कोड सिर्फ़ उसी डिवाइस पर काम करता है। भुगतान को लेकर उलझन है? WhatsApp 6282131404044 पर संपर्क करें।",
+          "Satu Aplikasi untuk Semua Akun, Tanpa Login Ulang": "सभी खातों के लिए एक ऐप, फिर लॉगिन नहीं",
+          "Gmail, YouTube, Instagram, TikTok, dan lainnya dalam satu aplikasi — cookie tiap akun tersimpan aman di perangkatmu.": "Gmail, YouTube, Instagram, TikTok और बहुत कुछ एक ही ऐप में — हर खाते की कुकीज़ आपके डिवाइस पर सुरक्षित रहती हैं।",
+          "Punya banyak akun itu biasa: beberapa Gmail, beberapa channel YouTube, akun media sosial, marketplace, sampai layanan AI. Yang melelahkan adalah logout dan login manual setiap kali berpindah akun.": "बहुत सारे खाते होना सामान्य है: कई Gmail, कई YouTube चैनल, सोशल मीडिया खाते, मार्केटप्लेस, यहाँ तक कि AI सेवाएँ भी। थकाने वाली बात है हर बार खाता बदलने पर मैन्युअली लॉगआउट और लॉगिन करना।",
+          "SIA Muse menyimpan semua akun itu dalam satu aplikasi, sampai 1000 akun untuk tiap layanan. Kamu login sekali di tiap akun, lalu menutupnya dengan Tutup & Simpan Login. Cookie tiap akun tersimpan di perangkatmu, jadi membuka akun lagi cukup ketuk BUKA.": "SIA Muse उन सभी खातों को एक ही ऐप में रखता है, हर सेवा के लिए 1000 खातों तक। आप हर खाते में एक बार लॉगिन करते हैं, फिर Tutup & Simpan Login (बंद करें और लॉगिन सहेजें) से बंद करते हैं। हर खाते की कुकीज़ आपके डिवाइस पर रहती हैं, इसलिए खाता फिर खोलना बस BUKA दबाना है।",
+          "Tiap akun juga punya notifikasinya sendiri, dengan nada berbeda untuk tiap layanan — dengar nadanya, langsung tahu dari mana. Urutan akun bisa digeser sesuai kebiasaanmu, dan akun favorit bisa diberi bintang.": "हर खाते की अपनी नोटिफ़िकेशन भी होती हैं, हर सेवा के लिए अलग धुन के साथ — धुन सुनते ही पता चल जाता है कि कहाँ से आई। खातों का क्रम अपनी आदत के हिसाब से खींचकर बदला जा सकता है, और पसंदीदा खातों को स्टार दिया जा सकता है।"
         };
         var I18N_ES = {
           "Semua akunmu, satu tempat": "Todas tus cuentas, un solo lugar",
@@ -2106,7 +2307,30 @@
           "Dilihat dari negara mana saja?": "¿Desde qué países nos visitan?",
           "Bendera negara pengunjung website ini, diperbarui langsung (live) dan diurutkan dari negara yang paling banyak berkunjung. Ketuk gambarnya untuk rincian lengkap semua negara.": "Banderas de los países de los visitantes de este sitio web, actualizadas en vivo y ordenadas desde el país con más visitas. Toca la imagen para ver el detalle completo de todos los países.",
           "Penghitung pengunjung sedang tidak bisa dimuat. Coba muat ulang halaman ini nanti.": "El contador de visitantes no se pudo cargar ahora. Intenta recargar esta página más tarde.",
-          "Hitungan dimulai sejak penghitung ini dipasang — kunjungan sebelum pemasangan tidak tercatat.": "El conteo empieza desde que se instaló este contador: las visitas anteriores no están registradas."
+          "Hitungan dimulai sejak penghitung ini dipasang — kunjungan sebelum pemasangan tidak tercatat.": "El conteo empieza desde que se instaló este contador: las visitas anteriores no están registradas.",
+          "Artikel": "Artículos",
+          "Baca dulu, baru putuskan.": "Lee primero, decide después.",
+          "Empat artikel pendek tentang cara SIA Muse bekerja — layanan kustom, pindah HP, masa coba gratis, dan inti aplikasinya.": "Cuatro artículos cortos sobre cómo funciona SIA Muse: servicios personalizados, cambio de teléfono, prueba gratuita y el corazón de la app.",
+          "Aplikasi Bisa Di-Custom: Tambah Layanan Apa Pun Sendiri": "Una app personalizable: añade tú mismo cualquier servicio",
+          "Layananmu belum ada di daftar bawaan? Tambahkan sendiri web apa pun sebagai layanan kustom, tanpa menunggu update aplikasi.": "¿Tu servicio no está en la lista incluida? Añade tú mismo cualquier sitio web como servicio personalizado, sin esperar una actualización de la app.",
+          "Daftar bawaan SIA Muse sudah berisi layanan AI, media sosial, marketplace, dan email. Tapi kebutuhan tiap orang berbeda — ada yang memakai web kantor, toko online lain, atau layanan baru yang belum dikenal banyak orang.": "La lista incluida de SIA Muse ya cubre servicios de IA, redes sociales, marketplaces y correo. Pero cada persona necesita cosas distintas: hay quien usa el sitio web del trabajo, otra tienda en línea o un servicio nuevo que pocos conocen todavía.",
+          "Lewat Layanan Kustom, kamu bisa menambahkan website apa pun sendiri sebagai layanan di SIA Muse. Setelah ditambahkan, akun-akun untuk layanan itu disimpan di sana sama seperti layanan bawaan: login sekali, lalu buka lagi dengan ketuk BUKA tanpa login ulang.": "Con los servicios personalizados puedes añadir tú mismo cualquier sitio web como un servicio en SIA Muse. Una vez añadido, las cuentas de ese servicio se guardan ahí igual que en los servicios incluidos: inicias sesión una vez y luego las abres con un toque en BUKA, sin volver a iniciar sesión.",
+          "Artinya aplikasi ini bisa kamu custom mengikuti kebutuhanmu sendiri. Tidak perlu menunggu versi baru hanya karena layanan yang kamu pakai belum ada di daftar.": "Eso significa que puedes personalizar esta app según tus propias necesidades. Nada de esperar una versión nueva solo porque el servicio que usas aún no está en la lista.",
+          "Pindah HP Baru, Semua Akun Ikut Pindah": "Teléfono nuevo, todas tus cuentas se mudan contigo",
+          "Backup lengkap berisi akun, pengaturan, dan semua cookie — pindah ke HP baru tanpa login ulang satu per satu.": "Una copia de seguridad completa guarda tus cuentas, ajustes y todas las cookies: cambia de teléfono sin iniciar sesión otra vez una por una.",
+          "Ganti HP biasanya berarti pekerjaan membosankan: instal ulang, lalu login lagi ke semua akun satu per satu. Di SIA Muse, proses itu dipangkas lewat fitur backup.": "Cambiar de teléfono suele significar un trabajo tedioso: reinstalar y luego iniciar sesión en todas tus cuentas una por una. En SIA Muse, la función de copia de seguridad acorta ese proceso.",
+          "Backup di SIA Muse bisa milih: akun, pengaturan, dan semua cookie. Buat file backup dari layar Pengaturan (tombol gerigi) di HP lama, pindahkan filenya ke HP baru, lalu pilih Pulihkan.": "La copia de seguridad en SIA Muse es selectiva: cuentas, ajustes y todas las cookies. Crea un archivo de copia desde la pantalla Pengaturan (Ajustes, el botón de engranaje) en tu teléfono anterior, pasa el archivo al teléfono nuevo y elige Pulihkan (Restaurar).",
+          "Setelah dipulihkan, akun-akunmu langsung ter-clone di HP baru lengkap dengan sesinya — tinggal ketuk BUKA. Ingat, file backup berisi cookie yang setara kata sandi, jadi simpan di tempat aman dan jangan dibagikan ke siapa pun.": "Al restaurarla, tus cuentas se clonan directamente en el teléfono nuevo, sesiones incluidas: solo toca BUKA. Recuerda que un archivo de copia contiene cookies que equivalen a una contraseña, así que guárdalo en un lugar seguro y no lo compartas con nadie.",
+          "Coba Gratis 3 Hari, Baru Putuskan": "Pruébala gratis 3 días y luego decide",
+          "Pakai semua fitur gratis selama 3 hari tanpa kartu dan tanpa daftar. Cocok? Lanjut Rp50.000/tahun atau Rp200.000 sekali bayar.": "Usa todas las funciones gratis durante 3 días, sin tarjeta y sin registro. ¿Te gusta? Continúa por Rp50.000/año o Rp200.000 en un solo pago.",
+          "SIA Muse bisa dicoba gratis selama 3 hari sejak pertama dibuka — tanpa kartu, tanpa daftar. Selama masa trial, kamu bisa menambahkan akun dan merasakan sendiri bedanya berganti akun tanpa login ulang.": "SIA Muse se puede probar gratis durante 3 días desde la primera apertura, sin tarjeta y sin registro. Durante la prueba puedes añadir tus cuentas y sentir tú mismo la diferencia de cambiar de cuenta sin volver a iniciar sesión.",
+          "Kalau cocok, ada dua pilihan lisensi dan keduanya berlaku per perangkat. Tahunan Rp50.000/tahun memberi akses penuh selama 1 tahun. Lifetime Rp200.000 sekali bayar memberi akses selamanya di perangkat itu — setara 4 tahun tahunan, tahun ke-5 dan seterusnya gratis.": "Si te encaja, hay dos opciones de licencia y ambas son por dispositivo. La anual, Rp50.000/año, da acceso completo durante 1 año. La Lifetime, Rp200.000 en un solo pago, da acceso para siempre en ese dispositivo: equivale a 4 años de la anual, y el quinto año en adelante es gratis.",
+          "Setelah trial habis, layar kunci menampilkan harga dan ID Perangkat HP-mu. Bayar via QRIS, kirim bukti bayar dan ID Perangkat lewat WhatsApp, lalu masukkan kode buka kunci yang dikirim — kode itu hanya berlaku di perangkat tersebut. Bingung soal pembayaran? Kontak WhatsApp 6282131404044.": "Cuando termina la prueba, la pantalla de bloqueo muestra los precios y el ID de dispositivo de tu teléfono. Paga con QRIS, envía el comprobante y el ID de dispositivo por WhatsApp y luego introduce el código de desbloqueo que recibas: ese código solo funciona en ese dispositivo. ¿Dudas con el pago? Contacta por WhatsApp al 6282131404044.",
+          "Satu Aplikasi untuk Semua Akun, Tanpa Login Ulang": "Una sola app para todas tus cuentas, sin volver a iniciar sesión",
+          "Gmail, YouTube, Instagram, TikTok, dan lainnya dalam satu aplikasi — cookie tiap akun tersimpan aman di perangkatmu.": "Gmail, YouTube, Instagram, TikTok y más en una sola app: las cookies de cada cuenta se guardan de forma segura en tu dispositivo.",
+          "Punya banyak akun itu biasa: beberapa Gmail, beberapa channel YouTube, akun media sosial, marketplace, sampai layanan AI. Yang melelahkan adalah logout dan login manual setiap kali berpindah akun.": "Tener muchas cuentas es normal: varios Gmail, varios canales de YouTube, cuentas de redes sociales, marketplaces e incluso servicios de IA. Lo agotador es cerrar sesión y volver a iniciarla manualmente cada vez que cambias de cuenta.",
+          "SIA Muse menyimpan semua akun itu dalam satu aplikasi, sampai 1000 akun untuk tiap layanan. Kamu login sekali di tiap akun, lalu menutupnya dengan Tutup & Simpan Login. Cookie tiap akun tersimpan di perangkatmu, jadi membuka akun lagi cukup ketuk BUKA.": "SIA Muse guarda todas esas cuentas en una sola app, hasta 1.000 cuentas por cada servicio. Inicias sesión una vez en cada cuenta y luego la cierras con Tutup & Simpan Login (Cerrar y guardar inicio de sesión). Las cookies de cada cuenta se guardan en tu dispositivo, así que abrir una cuenta otra vez es solo tocar BUKA.",
+          "Tiap akun juga punya notifikasinya sendiri, dengan nada berbeda untuk tiap layanan — dengar nadanya, langsung tahu dari mana. Urutan akun bisa digeser sesuai kebiasaanmu, dan akun favorit bisa diberi bintang.": "Cada cuenta también tiene sus propias notificaciones, con un tono distinto para cada servicio: oyes el tono y sabes al instante de dónde viene. El orden de las cuentas se puede arrastrar según tus hábitos, y las cuentas favoritas pueden llevar una estrella."
         };
         var I18N_AR = {
           "Semua akunmu, satu tempat": "جميع حساباتك في مكان واحد",
@@ -2271,7 +2495,30 @@
           "Dilihat dari negara mana saja?": "من أي دول يأتي الزوار؟",
           "Bendera negara pengunjung website ini, diperbarui langsung (live) dan diurutkan dari negara yang paling banyak berkunjung. Ketuk gambarnya untuk rincian lengkap semua negara.": "أعلام دول زوار هذا الموقع، تُحدَّث مباشرة ومرتبة من الدولة الأكثر زيارة. اضغط على الصورة لعرض التفاصيل الكاملة لجميع الدول.",
           "Penghitung pengunjung sedang tidak bisa dimuat. Coba muat ulang halaman ini nanti.": "تعذّر تحميل عداد الزوار الآن. حاول إعادة تحميل هذه الصفحة لاحقًا.",
-          "Hitungan dimulai sejak penghitung ini dipasang — kunjungan sebelum pemasangan tidak tercatat.": "يبدأ العد من وقت تركيب هذا العداد — الزيارات قبل التركيب غير مسجلة."
+          "Hitungan dimulai sejak penghitung ini dipasang — kunjungan sebelum pemasangan tidak tercatat.": "يبدأ العد من وقت تركيب هذا العداد — الزيارات قبل التركيب غير مسجلة.",
+          "Artikel": "المقالات",
+          "Baca dulu, baru putuskan.": "اقرأ أولًا، ثم قرّر.",
+          "Empat artikel pendek tentang cara SIA Muse bekerja — layanan kustom, pindah HP, masa coba gratis, dan inti aplikasinya.": "أربع مقالات قصيرة عن كيفية عمل SIA Muse — الخدمات المخصصة، والانتقال إلى هاتف جديد، والتجربة المجانية، وجوهر التطبيق.",
+          "Aplikasi Bisa Di-Custom: Tambah Layanan Apa Pun Sendiri": "تطبيق قابل للتخصيص: أضف أي خدمة بنفسك",
+          "Layananmu belum ada di daftar bawaan? Tambahkan sendiri web apa pun sebagai layanan kustom, tanpa menunggu update aplikasi.": "خدمتك ليست في القائمة المدمجة؟ أضف أي موقع بنفسك كخدمة مخصصة، دون انتظار تحديث التطبيق.",
+          "Daftar bawaan SIA Muse sudah berisi layanan AI, media sosial, marketplace, dan email. Tapi kebutuhan tiap orang berbeda — ada yang memakai web kantor, toko online lain, atau layanan baru yang belum dikenal banyak orang.": "قائمة SIA Muse المدمجة تشمل أصلًا خدمات الذكاء الاصطناعي ووسائل التواصل الاجتماعي والأسواق الإلكترونية والبريد. لكن احتياجات كل شخص تختلف — فمنهم من يستخدم موقع العمل، أو متجرًا إلكترونيًا آخر، أو خدمة جديدة لا يعرفها كثيرون بعد.",
+          "Lewat Layanan Kustom, kamu bisa menambahkan website apa pun sendiri sebagai layanan di SIA Muse. Setelah ditambahkan, akun-akun untuk layanan itu disimpan di sana sama seperti layanan bawaan: login sekali, lalu buka lagi dengan ketuk BUKA tanpa login ulang.": "عبر الخدمات المخصصة يمكنك إضافة أي موقع بنفسك كخدمة في SIA Muse. وبعد إضافتها تُحفظ حسابات تلك الخدمة هناك تمامًا مثل الخدمات المدمجة: سجّل الدخول مرة واحدة، ثم افتحها مجددًا بلمسة على BUKA دون تسجيل دخول جديد.",
+          "Artinya aplikasi ini bisa kamu custom mengikuti kebutuhanmu sendiri. Tidak perlu menunggu versi baru hanya karena layanan yang kamu pakai belum ada di daftar.": "هذا يعني أنك تستطيع تخصيص هذا التطبيق وفق احتياجاتك. لا داعي لانتظار إصدار جديد لمجرد أن الخدمة التي تستخدمها ليست في القائمة بعد.",
+          "Pindah HP Baru, Semua Akun Ikut Pindah": "هاتف جديد، وكل حساباتك تنتقل معك",
+          "Backup lengkap berisi akun, pengaturan, dan semua cookie — pindah ke HP baru tanpa login ulang satu per satu.": "النسخة الاحتياطية الكاملة تحفظ حساباتك وإعداداتك وكل ملفات تعريف الارتباط — انتقل إلى هاتف جديد دون تسجيل الدخول مجددًا واحدًا تلو الآخر.",
+          "Ganti HP biasanya berarti pekerjaan membosankan: instal ulang, lalu login lagi ke semua akun satu per satu. Di SIA Muse, proses itu dipangkas lewat fitur backup.": "تغيير الهاتف يعني عادة عملًا مملًا: إعادة التثبيت، ثم تسجيل الدخول إلى كل حساباتك واحدًا تلو الآخر. في SIA Muse تختصر ميزة النسخ الاحتياطي هذه العملية.",
+          "Backup di SIA Muse bisa milih: akun, pengaturan, dan semua cookie. Buat file backup dari layar Pengaturan (tombol gerigi) di HP lama, pindahkan filenya ke HP baru, lalu pilih Pulihkan.": "النسخ الاحتياطي في SIA Muse اختياري المحتوى: الحسابات والإعدادات وكل ملفات تعريف الارتباط. أنشئ ملف نسخة احتياطية من شاشة Pengaturan (الإعدادات، زر الترس) في هاتفك القديم، وانقل الملف إلى الهاتف الجديد، ثم اختر Pulihkan (استعادة).",
+          "Setelah dipulihkan, akun-akunmu langsung ter-clone di HP baru lengkap dengan sesinya — tinggal ketuk BUKA. Ingat, file backup berisi cookie yang setara kata sandi, jadi simpan di tempat aman dan jangan dibagikan ke siapa pun.": "بعد الاستعادة تُستنسخ حساباتك مباشرة على الهاتف الجديد مع جلساتها — فقط المس BUKA. وتذكّر أن ملف النسخة الاحتياطية يحتوي على ملفات تعريف ارتباط تعادل كلمة المرور، فاحفظه في مكان آمن ولا تشاركه مع أي أحد.",
+          "Coba Gratis 3 Hari, Baru Putuskan": "جرّب مجانًا 3 أيام، ثم قرّر",
+          "Pakai semua fitur gratis selama 3 hari tanpa kartu dan tanpa daftar. Cocok? Lanjut Rp50.000/tahun atau Rp200.000 sekali bayar.": "استخدم كل الميزات مجانًا لمدة 3 أيام، دون بطاقة ودون تسجيل. أعجبك؟ تابع مقابل Rp50.000/سنة أو Rp200.000 دفعة واحدة.",
+          "SIA Muse bisa dicoba gratis selama 3 hari sejak pertama dibuka — tanpa kartu, tanpa daftar. Selama masa trial, kamu bisa menambahkan akun dan merasakan sendiri bedanya berganti akun tanpa login ulang.": "يمكن تجربة SIA Muse مجانًا لمدة 3 أيام من أول فتح — دون بطاقة ودون تسجيل. خلال التجربة يمكنك إضافة حساباتك وأن تشعر بنفسك بفرق تبديل الحسابات دون تسجيل دخول جديد.",
+          "Kalau cocok, ada dua pilihan lisensi dan keduanya berlaku per perangkat. Tahunan Rp50.000/tahun memberi akses penuh selama 1 tahun. Lifetime Rp200.000 sekali bayar memberi akses selamanya di perangkat itu — setara 4 tahun tahunan, tahun ke-5 dan seterusnya gratis.": "إن ناسبك، فهناك خياران للترخيص وكلاهما لكل جهاز. السنوي Rp50.000/سنة يمنح وصولًا كاملًا لمدة سنة واحدة. وLifetime مقابل Rp200.000 دفعة واحدة يمنح وصولًا دائمًا على ذلك الجهاز — ما يعادل 4 سنوات من السنوي، والسنة الخامسة وما بعدها مجانًا.",
+          "Setelah trial habis, layar kunci menampilkan harga dan ID Perangkat HP-mu. Bayar via QRIS, kirim bukti bayar dan ID Perangkat lewat WhatsApp, lalu masukkan kode buka kunci yang dikirim — kode itu hanya berlaku di perangkat tersebut. Bingung soal pembayaran? Kontak WhatsApp 6282131404044.": "عند انتهاء التجربة تعرض شاشة القفل الأسعار ومعرّف جهاز هاتفك. ادفع عبر QRIS، وأرسل إثبات الدفع ومعرّف الجهاز عبر WhatsApp، ثم أدخل رمز فتح القفل الذي يصلك — فهذا الرمز يعمل على ذلك الجهاز فقط. محتار بشأن الدفع؟ تواصل عبر WhatsApp على 6282131404044.",
+          "Satu Aplikasi untuk Semua Akun, Tanpa Login Ulang": "تطبيق واحد لكل حساباتك، دون تسجيل دخول جديد",
+          "Gmail, YouTube, Instagram, TikTok, dan lainnya dalam satu aplikasi — cookie tiap akun tersimpan aman di perangkatmu.": "Gmail وYouTube وInstagram وTikTok وغيرها في تطبيق واحد — ملفات تعريف ارتباط كل حساب محفوظة بأمان على جهازك.",
+          "Punya banyak akun itu biasa: beberapa Gmail, beberapa channel YouTube, akun media sosial, marketplace, sampai layanan AI. Yang melelahkan adalah logout dan login manual setiap kali berpindah akun.": "امتلاك حسابات كثيرة أمر عادي: عدة حسابات Gmail، وعدة قنوات YouTube، وحسابات تواصل اجتماعي، وأسواق إلكترونية، وحتى خدمات ذكاء اصطناعي. المرهق هو تسجيل الخروج والدخول يدويًا كلما بدّلت حسابك.",
+          "SIA Muse menyimpan semua akun itu dalam satu aplikasi, sampai 1000 akun untuk tiap layanan. Kamu login sekali di tiap akun, lalu menutupnya dengan Tutup & Simpan Login. Cookie tiap akun tersimpan di perangkatmu, jadi membuka akun lagi cukup ketuk BUKA.": "يحفظ SIA Muse كل تلك الحسابات في تطبيق واحد، حتى 1000 حساب لكل خدمة. تسجّل الدخول مرة واحدة في كل حساب، ثم تغلقه بـTutup & Simpan Login (إغلاق وحفظ تسجيل الدخول). ملفات تعريف ارتباط كل حساب محفوظة على جهازك، ففتح الحساب مجددًا مجرد لمسة على BUKA.",
+          "Tiap akun juga punya notifikasinya sendiri, dengan nada berbeda untuk tiap layanan — dengar nadanya, langsung tahu dari mana. Urutan akun bisa digeser sesuai kebiasaanmu, dan akun favorit bisa diberi bintang.": "لكل حساب أيضًا إشعاراته الخاصة، بنغمة مختلفة لكل خدمة — تسمع النغمة فتعرف فورًا من أين جاءت. ويمكن سحب ترتيب الحسابات ليناسب عاداتك، ووضع نجمة على الحسابات المفضلة."
         };
         var I18N_FR = {
           "Semua akunmu, satu tempat": "Tous vos comptes, un seul endroit",
@@ -2433,7 +2680,30 @@
           "Dilihat dari negara mana saja?": "De quels pays viennent les visiteurs ?",
           "Bendera negara pengunjung website ini, diperbarui langsung (live) dan diurutkan dari negara yang paling banyak berkunjung. Ketuk gambarnya untuk rincian lengkap semua negara.": "Les drapeaux des pays des visiteurs de ce site, mis à jour en direct et classés du pays le plus visité au moins visité. Touchez l'image pour le détail complet de tous les pays.",
           "Penghitung pengunjung sedang tidak bisa dimuat. Coba muat ulang halaman ini nanti.": "Le compteur de visiteurs n'a pas pu se charger pour le moment. Essayez de recharger cette page plus tard.",
-          "Hitungan dimulai sejak penghitung ini dipasang — kunjungan sebelum pemasangan tidak tercatat.": "Le comptage commence à l'installation de ce compteur : les visites antérieures ne sont pas enregistrées."
+          "Hitungan dimulai sejak penghitung ini dipasang — kunjungan sebelum pemasangan tidak tercatat.": "Le comptage commence à l'installation de ce compteur : les visites antérieures ne sont pas enregistrées.",
+          "Artikel": "Articles",
+          "Baca dulu, baru putuskan.": "Lisez d'abord, décidez ensuite.",
+          "Empat artikel pendek tentang cara SIA Muse bekerja — layanan kustom, pindah HP, masa coba gratis, dan inti aplikasinya.": "Quatre articles courts sur le fonctionnement de SIA Muse : services personnalisés, nouveau téléphone, essai gratuit et cœur de l'app.",
+          "Aplikasi Bisa Di-Custom: Tambah Layanan Apa Pun Sendiri": "Une app personnalisable : ajoutez vous-même n'importe quel service",
+          "Layananmu belum ada di daftar bawaan? Tambahkan sendiri web apa pun sebagai layanan kustom, tanpa menunggu update aplikasi.": "Votre service n'est pas dans la liste intégrée ? Ajoutez vous-même n'importe quel site web comme service personnalisé, sans attendre une mise à jour de l'app.",
+          "Daftar bawaan SIA Muse sudah berisi layanan AI, media sosial, marketplace, dan email. Tapi kebutuhan tiap orang berbeda — ada yang memakai web kantor, toko online lain, atau layanan baru yang belum dikenal banyak orang.": "La liste intégrée de SIA Muse couvre déjà les services d'IA, les réseaux sociaux, les marketplaces et l'e-mail. Mais les besoins de chacun diffèrent : site du travail, autre boutique en ligne ou service récent que peu de gens connaissent encore.",
+          "Lewat Layanan Kustom, kamu bisa menambahkan website apa pun sendiri sebagai layanan di SIA Muse. Setelah ditambahkan, akun-akun untuk layanan itu disimpan di sana sama seperti layanan bawaan: login sekali, lalu buka lagi dengan ketuk BUKA tanpa login ulang.": "Avec les services personnalisés, vous pouvez ajouter vous-même n'importe quel site web comme service dans SIA Muse. Une fois ajouté, les comptes de ce service y sont conservés comme ceux des services intégrés : connectez-vous une fois, puis rouvrez-les d'un toucher sur BUKA, sans vous reconnecter.",
+          "Artinya aplikasi ini bisa kamu custom mengikuti kebutuhanmu sendiri. Tidak perlu menunggu versi baru hanya karena layanan yang kamu pakai belum ada di daftar.": "Autrement dit, vous pouvez personnaliser cette app selon vos propres besoins. Pas question d'attendre une nouvelle version simplement parce que le service que vous utilisez n'est pas encore dans la liste.",
+          "Pindah HP Baru, Semua Akun Ikut Pindah": "Nouveau téléphone, tous vos comptes déménagent aussi",
+          "Backup lengkap berisi akun, pengaturan, dan semua cookie — pindah ke HP baru tanpa login ulang satu per satu.": "Une sauvegarde complète conserve vos comptes, vos réglages et tous les cookies : changez de téléphone sans vous reconnecter un par un.",
+          "Ganti HP biasanya berarti pekerjaan membosankan: instal ulang, lalu login lagi ke semua akun satu per satu. Di SIA Muse, proses itu dipangkas lewat fitur backup.": "Changer de téléphone rime souvent avec corvée : réinstaller, puis se reconnecter à tous ses comptes un par un. Dans SIA Muse, la fonction de sauvegarde raccourcit ce processus.",
+          "Backup di SIA Muse bisa milih: akun, pengaturan, dan semua cookie. Buat file backup dari layar Pengaturan (tombol gerigi) di HP lama, pindahkan filenya ke HP baru, lalu pilih Pulihkan.": "La sauvegarde dans SIA Muse est sélective : comptes, réglages et tous les cookies. Créez un fichier de sauvegarde depuis l'écran Pengaturan (Réglages, le bouton engrenage) sur votre ancien téléphone, transférez le fichier sur le nouveau, puis choisissez Pulihkan (Restaurer).",
+          "Setelah dipulihkan, akun-akunmu langsung ter-clone di HP baru lengkap dengan sesinya — tinggal ketuk BUKA. Ingat, file backup berisi cookie yang setara kata sandi, jadi simpan di tempat aman dan jangan dibagikan ke siapa pun.": "Une fois restaurés, vos comptes sont clonés directement sur le nouveau téléphone, sessions comprises : touchez simplement BUKA. Souvenez-vous qu'un fichier de sauvegarde contient des cookies qui valent un mot de passe : gardez-le en lieu sûr et ne le partagez avec personne.",
+          "Coba Gratis 3 Hari, Baru Putuskan": "Essayez gratuitement 3 jours, puis décidez",
+          "Pakai semua fitur gratis selama 3 hari tanpa kartu dan tanpa daftar. Cocok? Lanjut Rp50.000/tahun atau Rp200.000 sekali bayar.": "Utilisez toutes les fonctions gratuitement pendant 3 jours, sans carte et sans inscription. Ça vous plaît ? Continuez pour Rp50.000/an ou Rp200.000 en paiement unique.",
+          "SIA Muse bisa dicoba gratis selama 3 hari sejak pertama dibuka — tanpa kartu, tanpa daftar. Selama masa trial, kamu bisa menambahkan akun dan merasakan sendiri bedanya berganti akun tanpa login ulang.": "SIA Muse peut être essayé gratuitement pendant 3 jours dès la première ouverture, sans carte et sans inscription. Pendant l'essai, vous pouvez ajouter vos comptes et ressentir vous-même la différence : changer de compte sans vous reconnecter.",
+          "Kalau cocok, ada dua pilihan lisensi dan keduanya berlaku per perangkat. Tahunan Rp50.000/tahun memberi akses penuh selama 1 tahun. Lifetime Rp200.000 sekali bayar memberi akses selamanya di perangkat itu — setara 4 tahun tahunan, tahun ke-5 dan seterusnya gratis.": "Si cela vous convient, deux licences sont proposées, toutes deux par appareil. L'annuelle à Rp50.000/an donne un accès complet pendant 1 an. La Lifetime à Rp200.000 en paiement unique donne un accès à vie sur cet appareil : l'équivalent de 4 ans d'annuelle, la 5e année et les suivantes étant gratuites.",
+          "Setelah trial habis, layar kunci menampilkan harga dan ID Perangkat HP-mu. Bayar via QRIS, kirim bukti bayar dan ID Perangkat lewat WhatsApp, lalu masukkan kode buka kunci yang dikirim — kode itu hanya berlaku di perangkat tersebut. Bingung soal pembayaran? Kontak WhatsApp 6282131404044.": "À la fin de l'essai, l'écran de verrouillage affiche les prix et l'ID d'appareil de votre téléphone. Payez par QRIS, envoyez la preuve de paiement et l'ID d'appareil par WhatsApp, puis saisissez le code de déverrouillage reçu : ce code ne fonctionne que sur cet appareil. Un doute sur le paiement ? Contactez WhatsApp au 6282131404044.",
+          "Satu Aplikasi untuk Semua Akun, Tanpa Login Ulang": "Une seule app pour tous vos comptes, sans reconnexion",
+          "Gmail, YouTube, Instagram, TikTok, dan lainnya dalam satu aplikasi — cookie tiap akun tersimpan aman di perangkatmu.": "Gmail, YouTube, Instagram, TikTok et bien d'autres dans une seule app : les cookies de chaque compte sont conservés en sécurité sur votre appareil.",
+          "Punya banyak akun itu biasa: beberapa Gmail, beberapa channel YouTube, akun media sosial, marketplace, sampai layanan AI. Yang melelahkan adalah logout dan login manual setiap kali berpindah akun.": "Avoir beaucoup de comptes est normal : plusieurs Gmail, plusieurs chaînes YouTube, des comptes de réseaux sociaux, des marketplaces, même des services d'IA. Ce qui épuise, c'est de se déconnecter et de se reconnecter manuellement à chaque changement de compte.",
+          "SIA Muse menyimpan semua akun itu dalam satu aplikasi, sampai 1000 akun untuk tiap layanan. Kamu login sekali di tiap akun, lalu menutupnya dengan Tutup & Simpan Login. Cookie tiap akun tersimpan di perangkatmu, jadi membuka akun lagi cukup ketuk BUKA.": "SIA Muse conserve tous ces comptes dans une seule app, jusqu'à 1 000 comptes par service. Vous vous connectez une fois à chaque compte, puis vous le fermez avec Tutup & Simpan Login (Fermer et enregistrer la connexion). Les cookies de chaque compte sont conservés sur votre appareil : rouvrir un compte, c'est juste toucher BUKA.",
+          "Tiap akun juga punya notifikasinya sendiri, dengan nada berbeda untuk tiap layanan — dengar nadanya, langsung tahu dari mana. Urutan akun bisa digeser sesuai kebiasaanmu, dan akun favorit bisa diberi bintang.": "Chaque compte a aussi ses propres notifications, avec une sonnerie différente par service : vous entendez la sonnerie et savez aussitôt d'où elle vient. L'ordre des comptes peut être glissé selon vos habitudes, et les comptes favoris peuvent recevoir une étoile."
         };
         var I18N_PT = {
           "Semua akunmu, satu tempat": "Todas as suas contas, um só lugar",
@@ -2595,7 +2865,30 @@
           "Dilihat dari negara mana saja?": "De quais países vêm os visitantes?",
           "Bendera negara pengunjung website ini, diperbarui langsung (live) dan diurutkan dari negara yang paling banyak berkunjung. Ketuk gambarnya untuk rincian lengkap semua negara.": "Bandeiras dos países dos visitantes deste site, atualizadas ao vivo e ordenadas do país com mais visitas. Toque na imagem para ver os detalhes completos de todos os países.",
           "Penghitung pengunjung sedang tidak bisa dimuat. Coba muat ulang halaman ini nanti.": "O contador de visitantes não pôde ser carregado agora. Tente recarregar esta página mais tarde.",
-          "Hitungan dimulai sejak penghitung ini dipasang — kunjungan sebelum pemasangan tidak tercatat.": "A contagem começa desde a instalação deste contador — visitas anteriores não são registradas."
+          "Hitungan dimulai sejak penghitung ini dipasang — kunjungan sebelum pemasangan tidak tercatat.": "A contagem começa desde a instalação deste contador — visitas anteriores não são registradas.",
+          "Artikel": "Artigos",
+          "Baca dulu, baru putuskan.": "Leia primeiro, decida depois.",
+          "Empat artikel pendek tentang cara SIA Muse bekerja — layanan kustom, pindah HP, masa coba gratis, dan inti aplikasinya.": "Quatro artigos curtos sobre como o SIA Muse funciona: serviços personalizados, troca de celular, teste grátis e o coração do app.",
+          "Aplikasi Bisa Di-Custom: Tambah Layanan Apa Pun Sendiri": "Um app personalizável: adicione você mesmo qualquer serviço",
+          "Layananmu belum ada di daftar bawaan? Tambahkan sendiri web apa pun sebagai layanan kustom, tanpa menunggu update aplikasi.": "Seu serviço não está na lista incluída? Adicione você mesmo qualquer site como serviço personalizado, sem esperar uma atualização do app.",
+          "Daftar bawaan SIA Muse sudah berisi layanan AI, media sosial, marketplace, dan email. Tapi kebutuhan tiap orang berbeda — ada yang memakai web kantor, toko online lain, atau layanan baru yang belum dikenal banyak orang.": "A lista incluída do SIA Muse já cobre serviços de IA, redes sociais, marketplaces e e-mail. Mas cada pessoa precisa de coisas diferentes: o site do trabalho, outra loja online ou um serviço novo que pouca gente conhece ainda.",
+          "Lewat Layanan Kustom, kamu bisa menambahkan website apa pun sendiri sebagai layanan di SIA Muse. Setelah ditambahkan, akun-akun untuk layanan itu disimpan di sana sama seperti layanan bawaan: login sekali, lalu buka lagi dengan ketuk BUKA tanpa login ulang.": "Com os serviços personalizados, você pode adicionar você mesmo qualquer site como um serviço no SIA Muse. Depois de adicionado, as contas desse serviço ficam guardadas lá como nos serviços incluídos: faça login uma vez e depois abra de novo com um toque em BUKA, sem fazer login outra vez.",
+          "Artinya aplikasi ini bisa kamu custom mengikuti kebutuhanmu sendiri. Tidak perlu menunggu versi baru hanya karena layanan yang kamu pakai belum ada di daftar.": "Isso significa que você pode personalizar este app conforme as suas próprias necessidades. Nada de esperar uma versão nova só porque o serviço que você usa ainda não está na lista.",
+          "Pindah HP Baru, Semua Akun Ikut Pindah": "Celular novo, todas as suas contas vão junto",
+          "Backup lengkap berisi akun, pengaturan, dan semua cookie — pindah ke HP baru tanpa login ulang satu per satu.": "Um backup completo guarda suas contas, configurações e todos os cookies: troque de celular sem fazer login de novo uma por uma.",
+          "Ganti HP biasanya berarti pekerjaan membosankan: instal ulang, lalu login lagi ke semua akun satu per satu. Di SIA Muse, proses itu dipangkas lewat fitur backup.": "Trocar de celular costuma significar um trabalho chato: reinstalar e depois fazer login em todas as contas uma por uma. No SIA Muse, o recurso de backup encurta esse processo.",
+          "Backup di SIA Muse bisa milih: akun, pengaturan, dan semua cookie. Buat file backup dari layar Pengaturan (tombol gerigi) di HP lama, pindahkan filenya ke HP baru, lalu pilih Pulihkan.": "O backup no SIA Muse é seletivo: contas, configurações e todos os cookies. Crie um arquivo de backup na tela Pengaturan (Configurações, o botão de engrenagem) no celular antigo, passe o arquivo para o celular novo e escolha Pulihkan (Restaurar).",
+          "Setelah dipulihkan, akun-akunmu langsung ter-clone di HP baru lengkap dengan sesinya — tinggal ketuk BUKA. Ingat, file backup berisi cookie yang setara kata sandi, jadi simpan di tempat aman dan jangan dibagikan ke siapa pun.": "Depois de restaurar, suas contas são clonadas direto no celular novo, sessões incluídas: é só tocar em BUKA. Lembre-se de que um arquivo de backup contém cookies que valem uma senha, então guarde-o em lugar seguro e não compartilhe com ninguém.",
+          "Coba Gratis 3 Hari, Baru Putuskan": "Teste grátis por 3 dias, depois decida",
+          "Pakai semua fitur gratis selama 3 hari tanpa kartu dan tanpa daftar. Cocok? Lanjut Rp50.000/tahun atau Rp200.000 sekali bayar.": "Use todos os recursos grátis por 3 dias, sem cartão e sem cadastro. Gostou? Continue por Rp50.000/ano ou Rp200.000 em pagamento único.",
+          "SIA Muse bisa dicoba gratis selama 3 hari sejak pertama dibuka — tanpa kartu, tanpa daftar. Selama masa trial, kamu bisa menambahkan akun dan merasakan sendiri bedanya berganti akun tanpa login ulang.": "O SIA Muse pode ser testado grátis por 3 dias desde a primeira abertura, sem cartão e sem cadastro. Durante o teste, você pode adicionar suas contas e sentir você mesmo a diferença de trocar de conta sem fazer login de novo.",
+          "Kalau cocok, ada dua pilihan lisensi dan keduanya berlaku per perangkat. Tahunan Rp50.000/tahun memberi akses penuh selama 1 tahun. Lifetime Rp200.000 sekali bayar memberi akses selamanya di perangkat itu — setara 4 tahun tahunan, tahun ke-5 dan seterusnya gratis.": "Se servir para você, há duas opções de licença, ambas por aparelho. A anual, Rp50.000/ano, dá acesso completo por 1 ano. A Lifetime, Rp200.000 em pagamento único, dá acesso para sempre naquele aparelho: equivale a 4 anos da anual, com o 5º ano em diante grátis.",
+          "Setelah trial habis, layar kunci menampilkan harga dan ID Perangkat HP-mu. Bayar via QRIS, kirim bukti bayar dan ID Perangkat lewat WhatsApp, lalu masukkan kode buka kunci yang dikirim — kode itu hanya berlaku di perangkat tersebut. Bingung soal pembayaran? Kontak WhatsApp 6282131404044.": "Quando o teste termina, a tela de bloqueio mostra os preços e o ID do aparelho do seu celular. Pague via QRIS, envie o comprovante e o ID do aparelho pelo WhatsApp e depois digite o código de desbloqueio recebido: esse código só funciona naquele aparelho. Dúvidas sobre o pagamento? Fale no WhatsApp 6282131404044.",
+          "Satu Aplikasi untuk Semua Akun, Tanpa Login Ulang": "Um só app para todas as suas contas, sem fazer login de novo",
+          "Gmail, YouTube, Instagram, TikTok, dan lainnya dalam satu aplikasi — cookie tiap akun tersimpan aman di perangkatmu.": "Gmail, YouTube, Instagram, TikTok e muito mais em um só app: os cookies de cada conta ficam guardados com segurança no seu aparelho.",
+          "Punya banyak akun itu biasa: beberapa Gmail, beberapa channel YouTube, akun media sosial, marketplace, sampai layanan AI. Yang melelahkan adalah logout dan login manual setiap kali berpindah akun.": "Ter muitas contas é normal: vários Gmail, vários canais do YouTube, contas de redes sociais, marketplaces e até serviços de IA. O cansativo é sair e entrar manualmente toda vez que você troca de conta.",
+          "SIA Muse menyimpan semua akun itu dalam satu aplikasi, sampai 1000 akun untuk tiap layanan. Kamu login sekali di tiap akun, lalu menutupnya dengan Tutup & Simpan Login. Cookie tiap akun tersimpan di perangkatmu, jadi membuka akun lagi cukup ketuk BUKA.": "O SIA Muse guarda todas essas contas em um só app, até 1.000 contas para cada serviço. Você faz login uma vez em cada conta e depois fecha com Tutup & Simpan Login (Fechar e salvar login). Os cookies de cada conta ficam guardados no seu aparelho, então abrir uma conta de novo é só tocar em BUKA.",
+          "Tiap akun juga punya notifikasinya sendiri, dengan nada berbeda untuk tiap layanan — dengar nadanya, langsung tahu dari mana. Urutan akun bisa digeser sesuai kebiasaanmu, dan akun favorit bisa diberi bintang.": "Cada conta também tem suas próprias notificações, com um toque diferente para cada serviço: você ouve o toque e sabe na hora de onde veio. A ordem das contas pode ser arrastada conforme seus hábitos, e contas favoritas podem ganhar uma estrela."
         };
         var I18N_BN = {
           "Semua akunmu, satu tempat": "আপনার সব অ্যাকাউন্ট, এক জায়গায়",
@@ -2760,7 +3053,30 @@
           "Dilihat dari negara mana saja?": "কোন কোন দেশ থেকে দর্শনার্থী আসছেন?",
           "Bendera negara pengunjung website ini, diperbarui langsung (live) dan diurutkan dari negara yang paling banyak berkunjung. Ketuk gambarnya untuk rincian lengkap semua negara.": "এই ওয়েবসাইটের দর্শনার্থীদের দেশের পতাকা, লাইভ আপডেট হয় এবং সবচেয়ে বেশি ভিজিট করা দেশ থেকে সাজানো। সব দেশের পূর্ণ বিবরণ দেখতে ছবিটিতে ট্যাপ করুন।",
           "Penghitung pengunjung sedang tidak bisa dimuat. Coba muat ulang halaman ini nanti.": "দর্শনার্থী কাউন্টার এখন লোড করা যায়নি। পরে এই পেজটি আবার লোড করার চেষ্টা করুন।",
-          "Hitungan dimulai sejak penghitung ini dipasang — kunjungan sebelum pemasangan tidak tercatat.": "গণনা শুরু হয়েছে এই কাউন্টার বসানোর সময় থেকে — তার আগের ভিজিট রেকর্ড করা হয়নি।"
+          "Hitungan dimulai sejak penghitung ini dipasang — kunjungan sebelum pemasangan tidak tercatat.": "গণনা শুরু হয়েছে এই কাউন্টার বসানোর সময় থেকে — তার আগের ভিজিট রেকর্ড করা হয়নি।",
+          "Artikel": "আর্টিকেল",
+          "Baca dulu, baru putuskan.": "আগে পড়ুন, তারপর সিদ্ধান্ত নিন।",
+          "Empat artikel pendek tentang cara SIA Muse bekerja — layanan kustom, pindah HP, masa coba gratis, dan inti aplikasinya.": "SIA Muse কীভাবে কাজ করে তা নিয়ে চারটি ছোট আর্টিকেল — কাস্টম সেবা, নতুন ফোনে যাওয়া, ফ্রি ট্রাই আর অ্যাপের মূল কাজ।",
+          "Aplikasi Bisa Di-Custom: Tambah Layanan Apa Pun Sendiri": "অ্যাপ কাস্টমাইজ করা যায়: যেকোনো সেবা নিজেই যোগ করুন",
+          "Layananmu belum ada di daftar bawaan? Tambahkan sendiri web apa pun sebagai layanan kustom, tanpa menunggu update aplikasi.": "আপনার সেবা তৈরি তালিকায় নেই? অ্যাপ আপডেটের অপেক্ষা না করে যেকোনো ওয়েবসাইট নিজেই কাস্টম সেবা হিসেবে যোগ করুন।",
+          "Daftar bawaan SIA Muse sudah berisi layanan AI, media sosial, marketplace, dan email. Tapi kebutuhan tiap orang berbeda — ada yang memakai web kantor, toko online lain, atau layanan baru yang belum dikenal banyak orang.": "SIA Muse-এর তৈরি তালিকায় AI সেবা, সোশ্যাল মিডিয়া, মার্কেটপ্লেস আর ইমেল আগেই আছে। কিন্তু সবার প্রয়োজন আলাদা — কেউ অফিসের ওয়েবসাইট ব্যবহার করেন, কেউ অন্য অনলাইন দোকান, আবার কেউ নতুন কোনো সেবা যা এখনো কম মানুষ চেনে।",
+          "Lewat Layanan Kustom, kamu bisa menambahkan website apa pun sendiri sebagai layanan di SIA Muse. Setelah ditambahkan, akun-akun untuk layanan itu disimpan di sana sama seperti layanan bawaan: login sekali, lalu buka lagi dengan ketuk BUKA tanpa login ulang.": "কাস্টম সেবার মাধ্যমে আপনি যেকোনো ওয়েবসাইট নিজেই SIA Muse-এ একটি সেবা হিসেবে যোগ করতে পারেন। যোগ হওয়ার পর সেই সেবার অ্যাকাউন্টগুলো সেখানেই থাকে, ঠিক তৈরি সেবাগুলোর মতো: একবার লগইন করুন, তারপর BUKA চাপলেই আবার লগইন ছাড়া খুলুন।",
+          "Artinya aplikasi ini bisa kamu custom mengikuti kebutuhanmu sendiri. Tidak perlu menunggu versi baru hanya karena layanan yang kamu pakai belum ada di daftar.": "মানে এই অ্যাপটিকে আপনি নিজের প্রয়োজন অনুযায়ী কাস্টমাইজ করতে পারেন। শুধু আপনার সেবা এখনো তালিকায় নেই বলে নতুন সংস্করণের অপেক্ষা করতে হবে না।",
+          "Pindah HP Baru, Semua Akun Ikut Pindah": "নতুন ফোন, সব অ্যাকাউন্টও সঙ্গে যাবে",
+          "Backup lengkap berisi akun, pengaturan, dan semua cookie — pindah ke HP baru tanpa login ulang satu per satu.": "সম্পূর্ণ ব্যাকআপে থাকে অ্যাকাউন্ট, সেটিংস আর সব কুকি — নতুন ফোনে একে একে আবার লগইন না করেই যান।",
+          "Ganti HP biasanya berarti pekerjaan membosankan: instal ulang, lalu login lagi ke semua akun satu per satu. Di SIA Muse, proses itu dipangkas lewat fitur backup.": "ফোন বদলানো মানেই সাধারণত বিরক্তিকর কাজ: আবার ইনস্টল করা, তারপর সব অ্যাকাউন্টে একে একে লগইন করা। SIA Muse-এ ব্যাকআপ ফিচার এই প্রক্রিয়াটি ছোট করে দেয়।",
+          "Backup di SIA Muse bisa milih: akun, pengaturan, dan semua cookie. Buat file backup dari layar Pengaturan (tombol gerigi) di HP lama, pindahkan filenya ke HP baru, lalu pilih Pulihkan.": "SIA Muse-এ ব্যাকআপ বেছে করা যায়: অ্যাকাউন্ট, সেটিংস আর সব কুকি। পুরনো ফোনে Pengaturan (সেটিংস) স্ক্রিন (গিয়ার বোতাম) থেকে ব্যাকআপ ফাইল বানান, ফাইলটি নতুন ফোনে নিন, তারপর Pulihkan (রিস্টোর) বেছে নিন।",
+          "Setelah dipulihkan, akun-akunmu langsung ter-clone di HP baru lengkap dengan sesinya — tinggal ketuk BUKA. Ingat, file backup berisi cookie yang setara kata sandi, jadi simpan di tempat aman dan jangan dibagikan ke siapa pun.": "রিস্টোর হলেই আপনার অ্যাকাউন্টগুলো সেশনসহ সরাসরি নতুন ফোনে ক্লোন হয়ে যায় — শুধু BUKA চাপুন। মনে রাখবেন, ব্যাকআপ ফাইলে কুকি থাকে যা পাসওয়ার্ডের সমান, তাই নিরাপদ জায়গায় রাখুন আর কারও সঙ্গে শেয়ার করবেন না।",
+          "Coba Gratis 3 Hari, Baru Putuskan": "3 দিন ফ্রি ট্রাই করুন, তারপর সিদ্ধান্ত নিন",
+          "Pakai semua fitur gratis selama 3 hari tanpa kartu dan tanpa daftar. Cocok? Lanjut Rp50.000/tahun atau Rp200.000 sekali bayar.": "কার্ড ছাড়া, রেজিস্টার ছাড়া 3 দিন সব ফিচার ফ্রি ব্যবহার করুন। পছন্দ হলো? তারপর Rp50.000/বছর অথবা Rp200.000 একবারে।",
+          "SIA Muse bisa dicoba gratis selama 3 hari sejak pertama dibuka — tanpa kartu, tanpa daftar. Selama masa trial, kamu bisa menambahkan akun dan merasakan sendiri bedanya berganti akun tanpa login ulang.": "SIA Muse প্রথম খোলার পর থেকে 3 দিন ফ্রি ট্রাই করা যায় — কার্ড ছাড়া, রেজিস্টার ছাড়া। ট্রাই চলাকালে আপনি নিজের অ্যাকাউন্ট যোগ করে নিজেই বুঝতে পারবেন আবার লগইন ছাড়া অ্যাকাউন্ট বদলানোর পার্থক্য।",
+          "Kalau cocok, ada dua pilihan lisensi dan keduanya berlaku per perangkat. Tahunan Rp50.000/tahun memberi akses penuh selama 1 tahun. Lifetime Rp200.000 sekali bayar memberi akses selamanya di perangkat itu — setara 4 tahun tahunan, tahun ke-5 dan seterusnya gratis.": "পছন্দ হলে লাইসেন্সের দুটি বিকল্প আছে, দুটোই প্রতি ডিভাইসে। বার্ষিক Rp50.000/বছর দিলে 1 বছর সম্পূর্ণ অ্যাক্সেস। Lifetime Rp200.000 একবারে দিলে সেই ডিভাইসে চিরদিনের অ্যাক্সেস — 4 বছরের বার্ষিকের সমান, 5ম বছর থেকে ফ্রি।",
+          "Setelah trial habis, layar kunci menampilkan harga dan ID Perangkat HP-mu. Bayar via QRIS, kirim bukti bayar dan ID Perangkat lewat WhatsApp, lalu masukkan kode buka kunci yang dikirim — kode itu hanya berlaku di perangkat tersebut. Bingung soal pembayaran? Kontak WhatsApp 6282131404044.": "ট্রাই শেষ হলে লক স্ক্রিনে দাম আর আপনার ফোনের ডিভাইস ID দেখায়। QRIS দিয়ে পেমেন্ট করুন, পেমেন্টের প্রমাণ আর ডিভাইস ID WhatsApp-এ পাঠান, তারপর পাওয়া আনলক কোডটি বসান — সেই কোড শুধু ওই ডিভাইসেই কাজ করে। পেমেন্ট নিয়ে দ্বিধা? WhatsApp 6282131404044-এ যোগাযোগ করুন।",
+          "Satu Aplikasi untuk Semua Akun, Tanpa Login Ulang": "সব অ্যাকাউন্টের জন্য এক অ্যাপ, আবার লগইন নয়",
+          "Gmail, YouTube, Instagram, TikTok, dan lainnya dalam satu aplikasi — cookie tiap akun tersimpan aman di perangkatmu.": "Gmail, YouTube, Instagram, TikTok আর আরও অনেক কিছু এক অ্যাপেই — প্রতিটি অ্যাকাউন্টের কুকি আপনার ডিভাইসে নিরাপদে থাকে।",
+          "Punya banyak akun itu biasa: beberapa Gmail, beberapa channel YouTube, akun media sosial, marketplace, sampai layanan AI. Yang melelahkan adalah logout dan login manual setiap kali berpindah akun.": "অনেক অ্যাকাউন্ট থাকা স্বাভাবিক: কয়েকটি Gmail, কয়েকটি YouTube চ্যানেল, সোশ্যাল মিডিয়া অ্যাকাউন্ট, মার্কেটপ্লেস, এমনকি AI সেবাও। ক্লান্তিকর হলো প্রতিবার অ্যাকাউন্ট বদলে হাতে লগআউট আর লগইন করা।",
+          "SIA Muse menyimpan semua akun itu dalam satu aplikasi, sampai 1000 akun untuk tiap layanan. Kamu login sekali di tiap akun, lalu menutupnya dengan Tutup & Simpan Login. Cookie tiap akun tersimpan di perangkatmu, jadi membuka akun lagi cukup ketuk BUKA.": "SIA Muse সেই সব অ্যাকাউন্ট এক অ্যাপেই রাখে, প্রতিটি সেবায় 1000 অ্যাকাউন্ট পর্যন্ত। প্রতিটি অ্যাকাউন্টে একবার লগইন করে Tutup & Simpan Login (বন্ধ করে লগইন সংরক্ষণ) দিয়ে বন্ধ করুন। প্রতিটি অ্যাকাউন্টের কুকি আপনার ডিভাইসে থাকে, তাই অ্যাকাউন্ট আবার খোলা মানে শুধু BUKA চাপা।",
+          "Tiap akun juga punya notifikasinya sendiri, dengan nada berbeda untuk tiap layanan — dengar nadanya, langsung tahu dari mana. Urutan akun bisa digeser sesuai kebiasaanmu, dan akun favorit bisa diberi bintang.": "প্রতিটি অ্যাকাউন্টের নিজস্ব নোটিফিকেশনও আছে, প্রতিটি সেবার জন্য আলাদা সুরসহ — সুর শুনলেই বুঝবেন কোথা থেকে এলো। অ্যাকাউন্টের ক্রম অভ্যাস অনুযায়ী টেনে বদলানো যায়, আর পছন্দের অ্যাকাউন্টে স্টার দেওয়া যায়।"
         };
         var I18N_UR = {
           "Semua akunmu, satu tempat": "آپ کے تمام اکاؤنٹس، ایک ہی جگہ",
@@ -2925,7 +3241,30 @@
           "Dilihat dari negara mana saja?": "زائرین کن ممالک سے آ رہے ہیں؟",
           "Bendera negara pengunjung website ini, diperbarui langsung (live) dan diurutkan dari negara yang paling banyak berkunjung. Ketuk gambarnya untuk rincian lengkap semua negara.": "اس ویب سائٹ کے زائرین کے ممالک کے جھنڈے، لائیو اپڈیٹ ہوتے ہیں اور سب سے زیادہ آنے والے ملک سے ترتیب میں ہیں۔ تمام ممالک کی مکمل تفصیل کے لیے تصویر پر ٹیپ کریں۔",
           "Penghitung pengunjung sedang tidak bisa dimuat. Coba muat ulang halaman ini nanti.": "زائرین کاؤنٹر ابھی لوڈ نہیں ہو سکا۔ براہ کرم بعد میں یہ صفحہ دوبارہ لوڈ کریں۔",
-          "Hitungan dimulai sejak penghitung ini dipasang — kunjungan sebelum pemasangan tidak tercatat.": "گنتی اس کاؤنٹر کے لگائے جانے کے وقت سے شروع ہوتی ہے — اس سے پہلے کی وزٹس درج نہیں ہیں۔"
+          "Hitungan dimulai sejak penghitung ini dipasang — kunjungan sebelum pemasangan tidak tercatat.": "گنتی اس کاؤنٹر کے لگائے جانے کے وقت سے شروع ہوتی ہے — اس سے پہلے کی وزٹس درج نہیں ہیں۔",
+          "Artikel": "مضامین",
+          "Baca dulu, baru putuskan.": "پہلے پڑھیں، پھر فیصلہ کریں۔",
+          "Empat artikel pendek tentang cara SIA Muse bekerja — layanan kustom, pindah HP, masa coba gratis, dan inti aplikasinya.": "SIA Muse کیسے کام کرتا ہے، اس پر چار مختصر مضامین — کسٹم سروسز، نیا فون، مفت آزمائش اور ایپ کا اصل کام۔",
+          "Aplikasi Bisa Di-Custom: Tambah Layanan Apa Pun Sendiri": "ایپ کسٹمائز ہو سکتی ہے: کوئی بھی سروس خود شامل کریں",
+          "Layananmu belum ada di daftar bawaan? Tambahkan sendiri web apa pun sebagai layanan kustom, tanpa menunggu update aplikasi.": "آپ کی سروس بنی بنائی فہرست میں نہیں ہے؟ ایپ اپڈیٹ کا انتظار کیے بغیر کوئی بھی ویب سائٹ خود کسٹم سروس کے طور پر شامل کریں۔",
+          "Daftar bawaan SIA Muse sudah berisi layanan AI, media sosial, marketplace, dan email. Tapi kebutuhan tiap orang berbeda — ada yang memakai web kantor, toko online lain, atau layanan baru yang belum dikenal banyak orang.": "SIA Muse کی بنی بنائی فہرست میں AI سروسز، سوشل میڈیا، مارکیٹ پلیس اور ای میل پہلے سے ہیں۔ لیکن ہر کسی کی ضرورت الگ ہوتی ہے — کوئی دفتر کی ویب سائٹ استعمال کرتا ہے، کوئی دوسری آن لائن دکان، تو کوئی نئی سروس جسے ابھی کم لوگ جانتے ہیں۔",
+          "Lewat Layanan Kustom, kamu bisa menambahkan website apa pun sendiri sebagai layanan di SIA Muse. Setelah ditambahkan, akun-akun untuk layanan itu disimpan di sana sama seperti layanan bawaan: login sekali, lalu buka lagi dengan ketuk BUKA tanpa login ulang.": "کسٹم سروس کے ذریعے آپ کوئی بھی ویب سائٹ خود SIA Muse میں ایک سروس کے طور پر شامل کر سکتے ہیں۔ شامل ہونے کے بعد اس سروس کے اکاؤنٹس وہیں رہتے ہیں، بالکل بنی بنائی سروسز کی طرح: ایک بار لاگ ان کریں، پھر BUKA دبا کر دوبارہ لاگ ان کیے بغیر کھولیں۔",
+          "Artinya aplikasi ini bisa kamu custom mengikuti kebutuhanmu sendiri. Tidak perlu menunggu versi baru hanya karena layanan yang kamu pakai belum ada di daftar.": "یعنی اس ایپ کو آپ اپنی ضرورت کے مطابق کسٹمائز کر سکتے ہیں۔ صرف اس لیے نئے ورژن کا انتظار نہیں کرنا پڑے گا کہ آپ کی سروس ابھی فہرست میں نہیں ہے۔",
+          "Pindah HP Baru, Semua Akun Ikut Pindah": "نیا فون، تمام اکاؤنٹس بھی ساتھ جائیں",
+          "Backup lengkap berisi akun, pengaturan, dan semua cookie — pindah ke HP baru tanpa login ulang satu per satu.": "مکمل بیک اپ میں اکاؤنٹس، سیٹنگز اور تمام کوکیز ہوتی ہیں — نئے فون پر ایک ایک کر کے دوبارہ لاگ ان کیے بغیر جائیں۔",
+          "Ganti HP biasanya berarti pekerjaan membosankan: instal ulang, lalu login lagi ke semua akun satu per satu. Di SIA Muse, proses itu dipangkas lewat fitur backup.": "فون بدلنے کا مطلب عموماً اکتا دینے والا کام ہوتا ہے: دوبارہ انسٹال کرنا، پھر تمام اکاؤنٹس میں ایک ایک کر کے لاگ ان کرنا۔ SIA Muse میں بیک اپ فیچر اس عمل کو مختصر کر دیتا ہے۔",
+          "Backup di SIA Muse bisa milih: akun, pengaturan, dan semua cookie. Buat file backup dari layar Pengaturan (tombol gerigi) di HP lama, pindahkan filenya ke HP baru, lalu pilih Pulihkan.": "SIA Muse میں بیک اپ منتخب کر کے کیا جا سکتا ہے: اکاؤنٹس، سیٹنگز اور تمام کوکیز۔ پرانے فون پر Pengaturan (سیٹنگز) اسکرین (گیئر بٹن) سے بیک اپ فائل بنائیں، فائل نئے فون پر لے جائیں، پھر Pulihkan (بحال کریں) منتخب کریں۔",
+          "Setelah dipulihkan, akun-akunmu langsung ter-clone di HP baru lengkap dengan sesinya — tinggal ketuk BUKA. Ingat, file backup berisi cookie yang setara kata sandi, jadi simpan di tempat aman dan jangan dibagikan ke siapa pun.": "بحال ہوتے ہی آپ کے اکاؤنٹس سیشن سمیت براہِ راست نئے فون پر کلون ہو جاتے ہیں — بس BUKA دبائیں۔ یاد رکھیں، بیک اپ فائل میں کوکیز ہوتی ہیں جو پاس ورڈ کے برابر ہیں، اس لیے اسے محفوظ جگہ رکھیں اور کسی کے ساتھ شیئر نہ کریں۔",
+          "Coba Gratis 3 Hari, Baru Putuskan": "3 دن مفت آزمائیں، پھر فیصلہ کریں",
+          "Pakai semua fitur gratis selama 3 hari tanpa kartu dan tanpa daftar. Cocok? Lanjut Rp50.000/tahun atau Rp200.000 sekali bayar.": "بغیر کارڈ اور بغیر رجسٹر کیے، 3 دن تمام فیچرز مفت استعمال کریں۔ پسند آئے؟ پھر Rp50.000/سال یا Rp200.000 ایک بار میں۔",
+          "SIA Muse bisa dicoba gratis selama 3 hari sejak pertama dibuka — tanpa kartu, tanpa daftar. Selama masa trial, kamu bisa menambahkan akun dan merasakan sendiri bedanya berganti akun tanpa login ulang.": "SIA Muse پہلی بار کھلنے سے 3 دن تک مفت آزمایا جا سکتا ہے — بغیر کارڈ، بغیر رجسٹر کیے۔ آزمائش کے دوران آپ اپنے اکاؤنٹس شامل کر کے خود محسوس کر سکتے ہیں کہ دوبارہ لاگ ان کیے بغیر اکاؤنٹ بدلنا کتنا مختلف ہے۔",
+          "Kalau cocok, ada dua pilihan lisensi dan keduanya berlaku per perangkat. Tahunan Rp50.000/tahun memberi akses penuh selama 1 tahun. Lifetime Rp200.000 sekali bayar memberi akses selamanya di perangkat itu — setara 4 tahun tahunan, tahun ke-5 dan seterusnya gratis.": "پسند آئے تو لائسنس کے دو اختیارات ہیں اور دونوں فی ڈیوائس ہیں۔ سالانہ Rp50.000/سال میں 1 سال کی مکمل رسائی ملتی ہے۔ Lifetime Rp200.000 ایک بار میں اس ڈیوائس پر ہمیشہ کی رسائی دیتا ہے — 4 سال کے سالانہ کے برابر، پانچواں سال اور اس کے بعد مفت۔",
+          "Setelah trial habis, layar kunci menampilkan harga dan ID Perangkat HP-mu. Bayar via QRIS, kirim bukti bayar dan ID Perangkat lewat WhatsApp, lalu masukkan kode buka kunci yang dikirim — kode itu hanya berlaku di perangkat tersebut. Bingung soal pembayaran? Kontak WhatsApp 6282131404044.": "آزمائش ختم ہونے پر لاک اسکرین قیمتیں اور آپ کے فون کی ڈیوائس ID دکھاتی ہے۔ QRIS سے ادائیگی کریں، ادائیگی کا ثبوت اور ڈیوائس ID WhatsApp پر بھیجیں، پھر ملا ہوا ان لاک کوڈ درج کریں — وہ کوڈ صرف اسی ڈیوائس پر کام کرتا ہے۔ ادائیگی کے بارے میں الجھن ہے؟ WhatsApp 6282131404044 پر رابطہ کریں۔",
+          "Satu Aplikasi untuk Semua Akun, Tanpa Login Ulang": "تمام اکاؤنٹس کے لیے ایک ایپ، دوبارہ لاگ ان نہیں",
+          "Gmail, YouTube, Instagram, TikTok, dan lainnya dalam satu aplikasi — cookie tiap akun tersimpan aman di perangkatmu.": "Gmail، YouTube، Instagram، TikTok اور بہت کچھ ایک ہی ایپ میں — ہر اکاؤنٹ کی کوکیز آپ کی ڈیوائس پر محفوظ رہتی ہیں۔",
+          "Punya banyak akun itu biasa: beberapa Gmail, beberapa channel YouTube, akun media sosial, marketplace, sampai layanan AI. Yang melelahkan adalah logout dan login manual setiap kali berpindah akun.": "بہت سے اکاؤنٹس ہونا معمول کی بات ہے: کئی Gmail، کئی YouTube چینلز، سوشل میڈیا اکاؤنٹس، مارکیٹ پلیس، یہاں تک کہ AI سروسز بھی۔ تھکا دینے والی بات ہر بار اکاؤنٹ بدلنے پر دستی طور پر لاگ آؤٹ اور لاگ ان کرنا ہے۔",
+          "SIA Muse menyimpan semua akun itu dalam satu aplikasi, sampai 1000 akun untuk tiap layanan. Kamu login sekali di tiap akun, lalu menutupnya dengan Tutup & Simpan Login. Cookie tiap akun tersimpan di perangkatmu, jadi membuka akun lagi cukup ketuk BUKA.": "SIA Muse ان تمام اکاؤنٹس کو ایک ہی ایپ میں رکھتا ہے، ہر سروس کے لیے 1000 اکاؤنٹس تک۔ آپ ہر اکاؤنٹ میں ایک بار لاگ ان کرتے ہیں، پھر Tutup & Simpan Login (بند کریں اور لاگ ان محفوظ کریں) سے بند کرتے ہیں۔ ہر اکاؤنٹ کی کوکیز آپ کی ڈیوائس پر رہتی ہیں، اس لیے اکاؤنٹ دوبارہ کھولنا بس BUKA دبانا ہے۔",
+          "Tiap akun juga punya notifikasinya sendiri, dengan nada berbeda untuk tiap layanan — dengar nadanya, langsung tahu dari mana. Urutan akun bisa digeser sesuai kebiasaanmu, dan akun favorit bisa diberi bintang.": "ہر اکاؤنٹ کی اپنی نوٹیفکیشنز بھی ہوتی ہیں، ہر سروس کے لیے الگ دھن کے ساتھ — دھن سنتے ہی پتا چل جاتا ہے کہ کہاں سے آئی۔ اکاؤنٹس کی ترتیب اپنی عادت کے مطابق کھینچ کر بدلی جا سکتی ہے، اور پسندیدہ اکاؤنٹس کو اسٹار دیا جا سکتا ہے۔"
         };
         var I18N = { en: I18N_EN, zh: I18N_ZH, hi: I18N_HI, es: I18N_ES, ar: I18N_AR, fr: I18N_FR, bn: I18N_BN, pt: I18N_PT, ur: I18N_UR };
         var I18N_ATTR = {
@@ -3073,7 +3412,7 @@
         var ipInfo = document.getElementById("ipInfo");
         var langChosenManually = false;
 
-        /* ---------- Harga otomatis per negara ----------
+        /* ---------- Harga otomatis per negara & bahasa ----------
            Harga dasar: Tahunan $3, Lifetime $12. Indonesia tetap
            Rp50.000 / Rp200.000 (tidak ikut kurs). Negara lain: $3/$12
            dikonversi ke mata uang lokal dengan kurs dolar live dari
@@ -3081,12 +3420,28 @@
            (hanya disimpan di memori selama halaman terbuka).
            Kurs gagal / negara tidak dikenal -> tampil USD ($3 / $12).
            IP tidak terdeteksi -> tetap Rupiah (default Indonesia).
+           Saat halaman dibuka harga mengikuti negara dari IP; saat
+           pengunjung mengganti bahasa manual lewat dropdown, harga
+           langsung ikut mata uang utama bahasa itu (LANG_PRICE_COUNTRY
+           di bawah) tanpa muat ulang halaman.
            Harga lokal hanya tampilan; alur bayar tidak berubah. */
         var PRICE_USD = { annual: 3, lifetime: 12 };
         var priceState = {
           mode: "idr", country: "", currency: "IDR",
           annual: "Rp50.000", lifetime: "Rp200.000"
         };
+        /* Bahasa -> negara acuan mata uangnya:
+           id Rupiah, en Dolar AS, zh Yuan, hi Rupee India, es Euro,
+           ar Riyal Saudi, fr Euro, bn Taka Bangladesh, pt Real Brasil,
+           ur Rupee Pakistan. */
+        var LANG_PRICE_COUNTRY = {
+          id: "ID", en: "US", zh: "CN", hi: "IN", es: "ES",
+          ar: "SA", fr: "FR", bn: "BD", pt: "BR", ur: "PK"
+        };
+        /* Nomor urut permintaan harga: hasil kurs yang datang terlambat
+           (mis. pilihan bahasa sebelumnya, atau harga IP setelah user
+           mengganti bahasa manual) tidak menimpa harga terbaru. */
+        var priceRequestSeq = 0;
         var COUNTRY_CURRENCY = {};
         (function () {
           var pairs = (
@@ -3172,6 +3527,17 @@
               note.hidden = true;
             }
           }
+          /* Pesan WhatsApp tombol beli ikut bahasa terpilih + harga
+             yang sedang tampil; diperbarui tiap applyLang/applyPrices,
+             jadi langsung berubah saat bahasa diganti tanpa muat ulang
+             (termasuk saat kurs live selesai diambil). Tautan bantuan
+             bayar tidak punya teks terisi, jadi tidak diubah. */
+          document.querySelectorAll("[data-wa-plan]").forEach(function (a) {
+            var msg = a.getAttribute("data-wa-plan") === "lifetime"
+              ? dyn(DYN.waLifetime)(priceState.lifetime)
+              : dyn(DYN.waAnnual)(priceState.annual);
+            a.href = "https://wa.me/6282131404044?text=" + encodeURIComponent(msg);
+          });
         }
         function setPriceState(state) {
           priceState = state;
@@ -3205,7 +3571,15 @@
         /* Tentukan harga untuk satu negara (kode ISO dari IP).
            Indonesia -> Rupiah tetap; mata uang USD -> $3/$12;
            negara lain -> konversi kurs live; gagal/tidak dikenal -> USD. */
+        function priceSnapshot() {
+          return {
+            mode: priceState.mode, country: priceState.country,
+            currency: priceState.currency,
+            annual: priceState.annual, lifetime: priceState.lifetime
+          };
+        }
         function priceForCountry(code) {
+          var seq = ++priceRequestSeq;
           var country = String(code || "").toUpperCase();
           if (country === "ID") {
             return Promise.resolve(setPriceState({
@@ -3222,6 +3596,7 @@
             }));
           }
           return lookupRate(currency).then(function (rate) {
+            if (seq !== priceRequestSeq) return priceSnapshot();
             var annualValue = roundNice(PRICE_USD.annual * rate);
             return setPriceState({
               mode: "local", country: country, currency: currency,
@@ -3229,6 +3604,7 @@
               lifetime: formatPrice(annualValue * 4, currency, country)
             });
           }).catch(function () {
+            if (seq !== priceRequestSeq) return priceSnapshot();
             return setPriceState({
               mode: "usd", country: country, currency: "USD",
               annual: formatPrice(PRICE_USD.annual, "USD", "US"),
@@ -3236,9 +3612,17 @@
             });
           });
         }
-        /* Kait verifikasi: simulasikan harga negara lain dari konsol,
-           mis. __siaMusePriceForCountry("BR"). Hanya mengubah tampilan. */
+        /* Harga untuk bahasa yang dipilih manual: mata uang utama
+           bahasa tersebut, dikonversi dari $3/$12 dengan kurs live
+           (Indonesia kembali ke Rp50.000 / Rp200.000 tetap). */
+        function priceForLang(lang) {
+          return priceForCountry(LANG_PRICE_COUNTRY[lang] || "US");
+        }
+        /* Kait verifikasi: simulasikan harga negara/bahasa lain dari
+           konsol, mis. __siaMusePriceForCountry("BR") atau
+           __siaMusePriceForLang("es"). Hanya mengubah tampilan. */
         window.__siaMusePriceForCountry = priceForCountry;
+        window.__siaMusePriceForLang = priceForLang;
 
         function applyLang(lang, save) {
           curLang = LANGS.indexOf(lang) >= 0 ? lang : "id";
@@ -3276,6 +3660,7 @@
           if (pcCaption && pcData[pcCurrent]) {
             pcCaption.textContent = pcData[pcCurrent].caption[curLang] || pcData[pcCurrent].caption.id;
           }
+          syncArticleToggles();
           if (langCurrent) langCurrent.textContent = LANG_SHORT[curLang];
           document.querySelectorAll("#langList button").forEach(function (b) {
             var on = b.getAttribute("data-lang") === curLang;
@@ -3310,7 +3695,11 @@
         document.querySelectorAll("#langList button").forEach(function (b) {
           b.addEventListener("click", function () {
             langChosenManually = true;
-            applyLang(b.getAttribute("data-lang"), true);
+            var lang = b.getAttribute("data-lang");
+            applyLang(lang, true);
+            /* Harga ikut berubah ke mata uang bahasa yang dipilih,
+               tanpa muat ulang halaman. */
+            priceForLang(lang);
             closeLangMenu();
             if (langBtn) langBtn.focus();
           });
@@ -3399,9 +3788,11 @@
               || browserLang() || "id";
             applyLang(detected, true);
           }
-          /* Harga mengikuti negara dari IP yang sama. Kalau IP tidak
-             terdeteksi sama sekali, harga tetap Rupiah (default). */
-          if (info) priceForCountry(info.code);
+          /* Harga mengikuti negara dari IP yang sama, kecuali user
+             sudah mengganti bahasa manual sebelum IP terdeteksi —
+             pilihan manual itu yang menang. Kalau IP tidak terdeteksi
+             sama sekali, harga tetap Rupiah (default). */
+          if (info && !langChosenManually) priceForCountry(info.code);
         });
       })();
     </script>
