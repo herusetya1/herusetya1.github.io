@@ -121,6 +121,16 @@
       .lang-list .code{margin-inline-start:auto;font-size:.72rem;font-weight:800;letter-spacing:.06em;color:var(--muted-2)}
       .lang-list button.on .code{color:var(--teal)}
       .lang-list .tick{width:16px;flex:none;color:var(--teal);font-weight:800}
+      .ip-info{
+        flex:none;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;
+        font-size:.72rem;font-weight:600;color:var(--muted-2);
+        white-space:nowrap;letter-spacing:.01em;
+      }
+      .ip-info[hidden]{display:none}
+      @media (max-width:1080px){
+        .nav{flex-wrap:wrap}
+        .ip-info{order:4;flex:1 1 100%;text-align:end;margin:-12px 0 9px}
+      }
       @media (max-width:640px){
         .brand small{display:none}
         .nav{gap:10px}
@@ -598,6 +608,7 @@
           <a href="#faq">FAQ</a>
           <a class="btn btn-primary btn-sm" href="#download">Download</a>
         </nav>
+        <span class="ip-info" id="ipInfo" dir="ltr" hidden>…</span>
         <div class="lang-menu" id="langMenu">
           <button type="button" class="lang-btn" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Bahasa / Language">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
@@ -2562,7 +2573,7 @@
           var el = node.parentElement;
           while (el && el !== document.body) {
             if (el.classList && (el.classList.contains("phone") || el.classList.contains("pc"))) return true;
-            if (el.id === "langMenu") return true;
+            if (el.id === "langMenu" || el.id === "ipInfo") return true;
             el = el.parentElement;
           }
           return false;
@@ -2591,8 +2602,10 @@
         var langMenu = document.getElementById("langMenu");
         var langBtn = document.getElementById("langBtn");
         var langCurrent = document.getElementById("langCurrent");
+        var ipInfo = document.getElementById("ipInfo");
+        var langChosenManually = false;
 
-        function applyLang(lang) {
+        function applyLang(lang, save) {
           curLang = LANGS.indexOf(lang) >= 0 ? lang : "id";
           document.documentElement.lang = curLang;
           document.documentElement.dir = curLang === "ar" ? "rtl" : "ltr";
@@ -2636,7 +2649,9 @@
             var tick = b.querySelector(".tick");
             if (tick) tick.textContent = on ? "✓" : "";
           });
-          try { localStorage.setItem("sia-muse-lang", curLang); } catch (e) {}
+          if (save) {
+            try { localStorage.setItem("sia-muse-lang", curLang); } catch (e) {}
+          }
         }
 
         function closeLangMenu() {
@@ -2658,14 +2673,95 @@
         }
         document.querySelectorAll("#langList button").forEach(function (b) {
           b.addEventListener("click", function () {
-            applyLang(b.getAttribute("data-lang"));
+            langChosenManually = true;
+            applyLang(b.getAttribute("data-lang"), true);
             closeLangMenu();
             if (langBtn) langBtn.focus();
           });
         });
-        var savedLang = "id";
-        try { savedLang = localStorage.getItem("sia-muse-lang") || "id"; } catch (e) {}
-        applyLang(savedLang);
+
+        /* ---------- Auto-detect language from visitor IP + show IP in header ----------
+           Runs only for the language switch when no choice is stored yet; a manual
+           pick from the dropdown always wins. The IP line is filled from the same
+           lookup and stays hidden if every lookup fails. */
+        var COUNTRY_LANG = {};
+        (function () {
+          var groups = {
+            id: "ID MY BN",
+            en: "US GB CA AU NZ IE ZA SG PH NG KE GH UG TZ ZW ZM BW NA JM TT BS BB GY BZ MT MU",
+            zh: "CN TW HK MO",
+            hi: "IN NP",
+            es: "ES MX AR CO PE VE CL EC GT CU BO DO HN PY SV NI CR PA UY PR GQ",
+            ar: "SA AE EG QA KW OM BH JO LB IQ SY YE LY DZ MA TN SD PS MR",
+            fr: "FR BE LU MC SN CI CM ML BF NE TD TG BJ GA CG CD MG HT",
+            pt: "BR PT AO MZ CV GW ST"
+          };
+          Object.keys(groups).forEach(function (lang) {
+            groups[lang].split(" ").forEach(function (code) { COUNTRY_LANG[code] = lang; });
+          });
+        })();
+
+        function browserLang() {
+          var list = (navigator.languages && navigator.languages.length)
+            ? navigator.languages : [navigator.language || ""];
+          for (var i = 0; i < list.length; i++) {
+            var primary = String(list[i] || "").toLowerCase().split("-")[0];
+            if (primary === "ms" || primary === "in") primary = "id";
+            if (LANGS.indexOf(primary) >= 0) return primary;
+          }
+          return null;
+        }
+
+        function fetchJson(url) {
+          var ctrl = ("AbortController" in window) ? new AbortController() : null;
+          var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 4500) : null;
+          return fetch(url, {
+            signal: ctrl ? ctrl.signal : undefined,
+            headers: { "Accept": "application/json" }
+          }).then(function (r) {
+            if (timer) clearTimeout(timer);
+            if (!r.ok) throw new Error("http " + r.status);
+            return r.json();
+          }, function (err) {
+            if (timer) clearTimeout(timer);
+            throw err;
+          });
+        }
+
+        function lookupIp() {
+          return fetchJson("https://ipapi.co/json/").then(function (d) {
+            if (!d || d.error || !d.ip) throw new Error("ipapi");
+            return { ip: d.ip, country: d.country_name || "", code: d.country_code || "" };
+          }).catch(function () {
+            return fetchJson("https://ipwho.is/").then(function (d) {
+              if (!d || d.success === false || !d.ip) throw new Error("ipwho");
+              return { ip: d.ip, country: d.country || "", code: d.country_code || "" };
+            });
+          }).catch(function () {
+            return fetchJson("http://ip-api.com/json/").then(function (d) {
+              if (!d || d.status !== "success" || !d.query) throw new Error("ip-api");
+              return { ip: d.query, country: d.country || "", code: d.countryCode || "" };
+            });
+          }).catch(function () { return null; });
+        }
+
+        var savedLang = null;
+        try { savedLang = localStorage.getItem("sia-muse-lang"); } catch (e) {}
+        var hadSavedLang = !!savedLang && LANGS.indexOf(savedLang) >= 0;
+        /* Show the page immediately (stored choice, else Indonesian default);
+           the detected language, if any, is applied when the lookup returns. */
+        applyLang(hadSavedLang ? savedLang : "id", false);
+        lookupIp().then(function (info) {
+          if (info && info.ip && ipInfo) {
+            ipInfo.textContent = "IP " + info.ip + (info.country ? " · " + info.country : "");
+            ipInfo.hidden = false;
+          }
+          if (!hadSavedLang && !langChosenManually) {
+            var detected = (info && COUNTRY_LANG[String(info.code || "").toUpperCase()])
+              || browserLang() || "id";
+            applyLang(detected, true);
+          }
+        });
       })();
     </script>
   </body>
