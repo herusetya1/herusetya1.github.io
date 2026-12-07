@@ -687,6 +687,41 @@
       .visitor-card.failed .visitor-fallback{display:block}
       .visitor-note{margin:16px 2px 0;max-width:560px;color:var(--muted-2);font-size:.88rem}
 
+      /* ---------- riwayat unduhan ---------- */
+      .dl-history-card{
+        margin-top:36px;max-width:560px;padding:30px 28px 24px;
+        background:linear-gradient(170deg,var(--panel-2),var(--panel));
+        border:1px solid rgba(233,196,106,.38);border-radius:22px;
+        box-shadow:0 20px 48px rgba(0,0,0,.35);
+      }
+      .dl-history-label{
+        margin:0;font-size:.82rem;font-weight:800;letter-spacing:.18em;
+        text-transform:uppercase;color:var(--gold);
+      }
+      .dl-history-total{
+        margin:6px 0 0;font-size:clamp(2.6rem,8vw,3.6rem);font-weight:800;
+        line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums;
+      }
+      .dl-history-note{margin:8px 0 0;color:var(--muted-2);font-size:.88rem}
+      .dl-history-note + .dl-history-note{margin-top:2px}
+      .dl-history-countries-title{
+        margin:26px 0 6px;padding-top:20px;font-size:1.02rem;font-weight:800;
+        border-top:1px solid var(--line-soft);
+      }
+      .dl-history-list{list-style:none;margin:0;padding:0}
+      .dl-history-list li{
+        display:flex;align-items:center;gap:12px;padding:10px 2px;
+        border-bottom:1px solid var(--line-soft);color:#cfe3ee;
+      }
+      .dl-history-list li:last-child{border-bottom:0}
+      .dl-flag{flex:none;font-size:1.25rem;line-height:1}
+      .dl-country{font-weight:600;min-width:0}
+      .dl-count{
+        margin-inline-start:auto;font-weight:800;color:var(--gold);
+        font-variant-numeric:tabular-nums;
+      }
+      .dl-history-list li.dl-empty{color:var(--muted);font-size:.94rem}
+
       /* ---------- footer ---------- */
       footer.site{margin-top:96px;border-top:1px solid var(--line-soft);padding:38px 0 46px}
       .foot{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap}
@@ -1439,6 +1474,23 @@
           <p class="visitor-note">Hitungan dimulai sejak penghitung ini dipasang — kunjungan sebelum pemasangan tidak tercatat.</p>
         </div>
       </section>
+
+      <!-- ================= RIWAYAT UNDUHAN ================= -->
+      <section id="riwayat-unduhan" aria-labelledby="unduhan-judul">
+        <div class="wrap">
+          <p class="kicker">Riwayat Unduhan</p>
+          <h2 id="unduhan-judul">Sudah diunduh berapa kali?</h2>
+          <p class="lede">Total unduhan aplikasi SIA Muse dan negara asal pengunduhnya.</p>
+          <div class="dl-history-card">
+            <p class="dl-history-label">Total Unduhan</p>
+            <p class="dl-history-total" id="downloadTotal">—</p>
+            <p class="dl-history-note">Dihitung sejak 7 Des 2026</p>
+            <p class="dl-history-note">Yang dihitung adalah klik tombol unduh.</p>
+            <h3 class="dl-history-countries-title">Negara pengunduh</h3>
+            <ul class="dl-history-list" id="downloadCountries"></ul>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="site">
@@ -1571,6 +1623,23 @@
             bn: "কপি করা যায়নি — উপরের ইমেলটি নিজে কপি করুন।",
             pt: "Não foi possível copiar — copie o e-mail acima manualmente.",
             ur: "کاپی نہیں ہو سکی — اوپر دی گئی ای میل خود کاپی کریں۔"
+          },
+          downloadOthers: {
+            id: "Lainnya", en: "Others", zh: "其他",
+            hi: "अन्य", es: "Otros", ar: "أخرى",
+            fr: "Autres", bn: "অন্যান্য", pt: "Outros", ur: "دیگر"
+          },
+          downloadEmpty: {
+            id: "Belum ada unduhan tercatat dari negara mana pun.",
+            en: "No downloads recorded from any country yet.",
+            zh: "尚未记录到任何国家的下载。",
+            hi: "अभी तक किसी देश से कोई डाउनलोड दर्ज नहीं है।",
+            es: "Aún no hay descargas registradas de ningún país.",
+            ar: "لم تُسجَّل أي تنزيلات من أي دولة بعد.",
+            fr: "Aucun téléchargement enregistré depuis un pays pour le moment.",
+            bn: "এখনো কোনো দেশ থেকে কোনো ডাউনলোড রেকর্ড হয়নি।",
+            pt: "Ainda não há downloads registrados de nenhum país.",
+            ur: "ابھی تک کسی ملک سے کوئی ڈاؤن لوڈ درج نہیں ہے۔"
           }
         };
         function dyn(table) { return table[curLang] || table.id; }
@@ -1959,6 +2028,13 @@
           "Bendera negara pengunjung website ini, diperbarui langsung (live) dan diurutkan dari negara yang paling banyak berkunjung. Ketuk gambarnya untuk rincian lengkap semua negara.": "Flags of this website's visitor countries, updated live and sorted from the country with the most visits. Tap the image for full details of every country.",
           "Penghitung pengunjung sedang tidak bisa dimuat. Coba muat ulang halaman ini nanti.": "The visitor counter could not be loaded right now. Try reloading this page later.",
           "Hitungan dimulai sejak penghitung ini dipasang — kunjungan sebelum pemasangan tidak tercatat.": "Counting starts from when this counter was installed — visits before installation are not recorded.",
+          "Riwayat Unduhan": "Download History",
+          "Sudah diunduh berapa kali?": "How many times has it been downloaded?",
+          "Total unduhan aplikasi SIA Muse dan negara asal pengunduhnya.": "Total downloads of the SIA Muse app and the countries they came from.",
+          "Total Unduhan": "Total Downloads",
+          "Negara pengunduh": "Downloader countries",
+          "Dihitung sejak 7 Des 2026": "Counting since Dec 7, 2026",
+          "Yang dihitung adalah klik tombol unduh.": "What is counted is clicks on the download button.",
           "Artikel": "Articles",
           "Baca dulu, baru putuskan.": "Read first, then decide.",
           "Tujuh artikel pendek tentang cara SIA Muse bekerja — kenapa login ulang membuang waktu, rahasia mengelola banyak akun, 24 platform dalam satu tempat, dan lainnya.": "Seven short articles on how SIA Muse works — why logging in again wastes time, the secret to managing lots of accounts, 24 platforms in one place, and more.",
@@ -2171,6 +2247,13 @@
           "Bendera negara pengunjung website ini, diperbarui langsung (live) dan diurutkan dari negara yang paling banyak berkunjung. Ketuk gambarnya untuk rincian lengkap semua negara.": "本网站访客所在国家的旗帜，实时更新，并按访问量从高到低排序。点击图片查看所有国家的完整详情。",
           "Penghitung pengunjung sedang tidak bisa dimuat. Coba muat ulang halaman ini nanti.": "访客计数器暂时无法加载。请稍后重新加载此页面。",
           "Hitungan dimulai sejak penghitung ini dipasang — kunjungan sebelum pemasangan tidak tercatat.": "计数从安装此计数器时开始——安装之前的访问不计入。",
+          "Riwayat Unduhan": "下载记录",
+          "Sudah diunduh berapa kali?": "已经被下载了多少次？",
+          "Total unduhan aplikasi SIA Muse dan negara asal pengunduhnya.": "SIA Muse 应用的总下载量，以及下载者所在的国家。",
+          "Total Unduhan": "总下载量",
+          "Negara pengunduh": "下载者国家",
+          "Dihitung sejak 7 Des 2026": "自 2026 年 12 月 7 日起计数",
+          "Yang dihitung adalah klik tombol unduh.": "统计的是下载按钮的点击次数。",
           "Artikel": "文章",
           "Baca dulu, baru putuskan.": "先读一读，再做决定。",
           "Tujuh artikel pendek tentang cara SIA Muse bekerja — kenapa login ulang membuang waktu, rahasia mengelola banyak akun, 24 platform dalam satu tempat, dan lainnya.": "七篇短文，讲清 SIA Muse 如何工作——为什么反复登录浪费时间、管理众多账号的秘诀、24 个平台汇聚一处，等等。",
@@ -2382,6 +2465,13 @@
           "Bendera negara pengunjung website ini, diperbarui langsung (live) dan diurutkan dari negara yang paling banyak berkunjung. Ketuk gambarnya untuk rincian lengkap semua negara.": "इस वेबसाइट के आगंतुकों के देशों के झंडे, लाइव अपडेट होते हैं और सबसे ज़्यादा आने वाले देश से क्रम में लगे हैं। सभी देशों का पूरा विवरण देखने के लिए छवि पर टैप करें।",
           "Penghitung pengunjung sedang tidak bisa dimuat. Coba muat ulang halaman ini nanti.": "आगंतुक काउंटर अभी लोड नहीं हो सका। कृपया बाद में यह पेज फिर से लोड करें।",
           "Hitungan dimulai sejak penghitung ini dipasang — kunjungan sebelum pemasangan tidak tercatat.": "गिनती इस काउंटर के लगाए जाने के समय से शुरू होती है — उससे पहले की विज़िट दर्ज नहीं हैं।",
+          "Riwayat Unduhan": "डाउनलोड इतिहास",
+          "Sudah diunduh berapa kali?": "यह कितनी बार डाउनलोड हुआ है?",
+          "Total unduhan aplikasi SIA Muse dan negara asal pengunduhnya.": "SIA Muse ऐप के कुल डाउनलोड और वे किन देशों से हुए।",
+          "Total Unduhan": "कुल डाउनलोड",
+          "Negara pengunduh": "डाउनलोड करने वालों के देश",
+          "Dihitung sejak 7 Des 2026": "7 दिसंबर 2026 से गिनती",
+          "Yang dihitung adalah klik tombol unduh.": "डाउनलोड बटन पर क्लिक गिने जाते हैं।",
           "Artikel": "लेख",
           "Baca dulu, baru putuskan.": "पहले पढ़ें, फिर तय करें।",
           "Tujuh artikel pendek tentang cara SIA Muse bekerja — kenapa login ulang membuang waktu, rahasia mengelola banyak akun, 24 platform dalam satu tempat, dan lainnya.": "SIA Muse कैसे काम करता है, इस पर सात छोटे लेख — फिर से लॉगिन करना समय क्यों बर्बाद करता है, बहुत से खाते संभालने का राज़, 24 प्लेटफ़ॉर्म एक ही जगह, और बहुत कुछ।",
@@ -2591,6 +2681,13 @@
           "Bendera negara pengunjung website ini, diperbarui langsung (live) dan diurutkan dari negara yang paling banyak berkunjung. Ketuk gambarnya untuk rincian lengkap semua negara.": "Banderas de los países de los visitantes de este sitio web, actualizadas en vivo y ordenadas desde el país con más visitas. Toca la imagen para ver el detalle completo de todos los países.",
           "Penghitung pengunjung sedang tidak bisa dimuat. Coba muat ulang halaman ini nanti.": "El contador de visitantes no se pudo cargar ahora. Intenta recargar esta página más tarde.",
           "Hitungan dimulai sejak penghitung ini dipasang — kunjungan sebelum pemasangan tidak tercatat.": "El conteo empieza desde que se instaló este contador: las visitas anteriores no están registradas.",
+          "Riwayat Unduhan": "Historial de descargas",
+          "Sudah diunduh berapa kali?": "¿Cuántas veces se ha descargado?",
+          "Total unduhan aplikasi SIA Muse dan negara asal pengunduhnya.": "Descargas totales de la app SIA Muse y los países desde donde se descargó.",
+          "Total Unduhan": "Descargas totales",
+          "Negara pengunduh": "Países de descarga",
+          "Dihitung sejak 7 Des 2026": "Contando desde el 7 dic 2026",
+          "Yang dihitung adalah klik tombol unduh.": "Lo que se cuenta son los clics en el botón de descarga.",
           "Artikel": "Artículos",
           "Baca dulu, baru putuskan.": "Lee primero, decide después.",
           "Tujuh artikel pendek tentang cara SIA Muse bekerja — kenapa login ulang membuang waktu, rahasia mengelola banyak akun, 24 platform dalam satu tempat, dan lainnya.": "Siete artículos cortos sobre cómo funciona SIA Muse: por qué iniciar sesión otra vez hace perder tiempo, el secreto para gestionar muchas cuentas, 24 plataformas en un solo lugar y más.",
@@ -2803,6 +2900,13 @@
           "Bendera negara pengunjung website ini, diperbarui langsung (live) dan diurutkan dari negara yang paling banyak berkunjung. Ketuk gambarnya untuk rincian lengkap semua negara.": "أعلام دول زوار هذا الموقع، تُحدَّث مباشرة ومرتبة من الدولة الأكثر زيارة. اضغط على الصورة لعرض التفاصيل الكاملة لجميع الدول.",
           "Penghitung pengunjung sedang tidak bisa dimuat. Coba muat ulang halaman ini nanti.": "تعذّر تحميل عداد الزوار الآن. حاول إعادة تحميل هذه الصفحة لاحقًا.",
           "Hitungan dimulai sejak penghitung ini dipasang — kunjungan sebelum pemasangan tidak tercatat.": "يبدأ العد من وقت تركيب هذا العداد — الزيارات قبل التركيب غير مسجلة.",
+          "Riwayat Unduhan": "سجل التنزيلات",
+          "Sudah diunduh berapa kali?": "كم مرة تم تنزيله؟",
+          "Total unduhan aplikasi SIA Muse dan negara asal pengunduhnya.": "إجمالي تنزيلات تطبيق SIA Muse والدول التي جاءت منها.",
+          "Total Unduhan": "إجمالي التنزيلات",
+          "Negara pengunduh": "دول المنزّلين",
+          "Dihitung sejak 7 Des 2026": "يُحسب منذ 7 ديسمبر 2026",
+          "Yang dihitung adalah klik tombol unduh.": "ما يُحسب هو النقرات على زر التنزيل.",
           "Artikel": "المقالات",
           "Baca dulu, baru putuskan.": "اقرأ أولًا، ثم قرّر.",
           "Tujuh artikel pendek tentang cara SIA Muse bekerja — kenapa login ulang membuang waktu, rahasia mengelola banyak akun, 24 platform dalam satu tempat, dan lainnya.": "سبع مقالات قصيرة عن كيفية عمل SIA Muse — لماذا يضيّع تسجيل الدخول من جديد الوقت، وسر إدارة حسابات كثيرة، و24 منصة في مكان واحد، والمزيد.",
@@ -3012,6 +3116,13 @@
           "Bendera negara pengunjung website ini, diperbarui langsung (live) dan diurutkan dari negara yang paling banyak berkunjung. Ketuk gambarnya untuk rincian lengkap semua negara.": "Les drapeaux des pays des visiteurs de ce site, mis à jour en direct et classés du pays le plus visité au moins visité. Touchez l'image pour le détail complet de tous les pays.",
           "Penghitung pengunjung sedang tidak bisa dimuat. Coba muat ulang halaman ini nanti.": "Le compteur de visiteurs n'a pas pu se charger pour le moment. Essayez de recharger cette page plus tard.",
           "Hitungan dimulai sejak penghitung ini dipasang — kunjungan sebelum pemasangan tidak tercatat.": "Le comptage commence à l'installation de ce compteur : les visites antérieures ne sont pas enregistrées.",
+          "Riwayat Unduhan": "Historique des téléchargements",
+          "Sudah diunduh berapa kali?": "Combien de fois a-t-elle été téléchargée ?",
+          "Total unduhan aplikasi SIA Muse dan negara asal pengunduhnya.": "Nombre total de téléchargements de l'app SIA Muse et les pays d'où ils viennent.",
+          "Total Unduhan": "Téléchargements totaux",
+          "Negara pengunduh": "Pays des téléchargeurs",
+          "Dihitung sejak 7 Des 2026": "Compté depuis le 7 déc. 2026",
+          "Yang dihitung adalah klik tombol unduh.": "Ce qui est compté, ce sont les clics sur le bouton de téléchargement.",
           "Artikel": "Articles",
           "Baca dulu, baru putuskan.": "Lisez d'abord, décidez ensuite.",
           "Tujuh artikel pendek tentang cara SIA Muse bekerja — kenapa login ulang membuang waktu, rahasia mengelola banyak akun, 24 platform dalam satu tempat, dan lainnya.": "Sept articles courts sur le fonctionnement de SIA Muse : pourquoi se reconnecter fait perdre du temps, le secret pour gérer beaucoup de comptes, 24 plateformes au même endroit, et plus encore.",
@@ -3221,6 +3332,13 @@
           "Bendera negara pengunjung website ini, diperbarui langsung (live) dan diurutkan dari negara yang paling banyak berkunjung. Ketuk gambarnya untuk rincian lengkap semua negara.": "Bandeiras dos países dos visitantes deste site, atualizadas ao vivo e ordenadas do país com mais visitas. Toque na imagem para ver os detalhes completos de todos os países.",
           "Penghitung pengunjung sedang tidak bisa dimuat. Coba muat ulang halaman ini nanti.": "O contador de visitantes não pôde ser carregado agora. Tente recarregar esta página mais tarde.",
           "Hitungan dimulai sejak penghitung ini dipasang — kunjungan sebelum pemasangan tidak tercatat.": "A contagem começa desde a instalação deste contador — visitas anteriores não são registradas.",
+          "Riwayat Unduhan": "Histórico de downloads",
+          "Sudah diunduh berapa kali?": "Quantas vezes já foi baixado?",
+          "Total unduhan aplikasi SIA Muse dan negara asal pengunduhnya.": "Total de downloads do app SIA Muse e os países de onde vieram.",
+          "Total Unduhan": "Total de downloads",
+          "Negara pengunduh": "Países de quem baixou",
+          "Dihitung sejak 7 Des 2026": "Contando desde 7 de dez. de 2026",
+          "Yang dihitung adalah klik tombol unduh.": "O que é contado são os cliques no botão de download.",
           "Artikel": "Artigos",
           "Baca dulu, baru putuskan.": "Leia primeiro, decida depois.",
           "Tujuh artikel pendek tentang cara SIA Muse bekerja — kenapa login ulang membuang waktu, rahasia mengelola banyak akun, 24 platform dalam satu tempat, dan lainnya.": "Sete artigos curtos sobre como o SIA Muse funciona: por que fazer login de novo desperdiça tempo, o segredo para gerenciar muitas contas, 24 plataformas em um só lugar e muito mais.",
@@ -3433,6 +3551,13 @@
           "Bendera negara pengunjung website ini, diperbarui langsung (live) dan diurutkan dari negara yang paling banyak berkunjung. Ketuk gambarnya untuk rincian lengkap semua negara.": "এই ওয়েবসাইটের দর্শনার্থীদের দেশের পতাকা, লাইভ আপডেট হয় এবং সবচেয়ে বেশি ভিজিট করা দেশ থেকে সাজানো। সব দেশের পূর্ণ বিবরণ দেখতে ছবিটিতে ট্যাপ করুন।",
           "Penghitung pengunjung sedang tidak bisa dimuat. Coba muat ulang halaman ini nanti.": "দর্শনার্থী কাউন্টার এখন লোড করা যায়নি। পরে এই পেজটি আবার লোড করার চেষ্টা করুন।",
           "Hitungan dimulai sejak penghitung ini dipasang — kunjungan sebelum pemasangan tidak tercatat.": "গণনা শুরু হয়েছে এই কাউন্টার বসানোর সময় থেকে — তার আগের ভিজিট রেকর্ড করা হয়নি।",
+          "Riwayat Unduhan": "ডাউনলোডের ইতিহাস",
+          "Sudah diunduh berapa kali?": "কতবার ডাউনলোড হয়েছে?",
+          "Total unduhan aplikasi SIA Muse dan negara asal pengunduhnya.": "SIA Muse অ্যাপের মোট ডাউনলোড এবং কোন কোন দেশ থেকে হয়েছে।",
+          "Total Unduhan": "মোট ডাউনলোড",
+          "Negara pengunduh": "ডাউনলোডকারীদের দেশ",
+          "Dihitung sejak 7 Des 2026": "7 ডিসেম্বর 2026 থেকে গণনা",
+          "Yang dihitung adalah klik tombol unduh.": "ডাউনলোড বোতামে ক্লিক গণনা করা হয়।",
           "Artikel": "আর্টিকেল",
           "Baca dulu, baru putuskan.": "আগে পড়ুন, তারপর সিদ্ধান্ত নিন।",
           "Tujuh artikel pendek tentang cara SIA Muse bekerja — kenapa login ulang membuang waktu, rahasia mengelola banyak akun, 24 platform dalam satu tempat, dan lainnya.": "SIA Muse কীভাবে কাজ করে তা নিয়ে সাতটি ছোট আর্টিকেল — বারবার লগইন কেন সময় নষ্ট করে, অনেক অ্যাকাউন্ট সামলানোর রহস্য, 24টি প্ল্যাটফর্ম এক জায়গায়, আর আরও অনেক কিছু।",
@@ -3645,6 +3770,13 @@
           "Bendera negara pengunjung website ini, diperbarui langsung (live) dan diurutkan dari negara yang paling banyak berkunjung. Ketuk gambarnya untuk rincian lengkap semua negara.": "اس ویب سائٹ کے زائرین کے ممالک کے جھنڈے، لائیو اپڈیٹ ہوتے ہیں اور سب سے زیادہ آنے والے ملک سے ترتیب میں ہیں۔ تمام ممالک کی مکمل تفصیل کے لیے تصویر پر ٹیپ کریں۔",
           "Penghitung pengunjung sedang tidak bisa dimuat. Coba muat ulang halaman ini nanti.": "زائرین کاؤنٹر ابھی لوڈ نہیں ہو سکا۔ براہ کرم بعد میں یہ صفحہ دوبارہ لوڈ کریں۔",
           "Hitungan dimulai sejak penghitung ini dipasang — kunjungan sebelum pemasangan tidak tercatat.": "گنتی اس کاؤنٹر کے لگائے جانے کے وقت سے شروع ہوتی ہے — اس سے پہلے کی وزٹس درج نہیں ہیں۔",
+          "Riwayat Unduhan": "ڈاؤن لوڈ کی تاریخ",
+          "Sudah diunduh berapa kali?": "یہ کتنی بار ڈاؤن لوڈ ہوا ہے؟",
+          "Total unduhan aplikasi SIA Muse dan negara asal pengunduhnya.": "SIA Muse ایپ کے کل ڈاؤن لوڈز اور وہ کن ممالک سے ہوئے۔",
+          "Total Unduhan": "کل ڈاؤن لوڈز",
+          "Negara pengunduh": "ڈاؤن لوڈ کرنے والوں کے ممالک",
+          "Dihitung sejak 7 Des 2026": "7 دسمبر 2026 سے گنتی",
+          "Yang dihitung adalah klik tombol unduh.": "ڈاؤن لوڈ بٹن پر کلک گنے جاتے ہیں۔",
           "Artikel": "مضامین",
           "Baca dulu, baru putuskan.": "پہلے پڑھیں، پھر فیصلہ کریں۔",
           "Tujuh artikel pendek tentang cara SIA Muse bekerja — kenapa login ulang membuang waktu, rahasia mengelola banyak akun, 24 platform dalam satu tempat, dan lainnya.": "SIA Muse کیسے کام کرتا ہے، اس پر سات مختصر مضامین — دوبارہ لاگ ان کرنا وقت کیوں ضائع کرتا ہے، بہت سے اکاؤنٹس سنبھالنے کا راز، 24 پلیٹ فارمز ایک ہی جگہ، اور بہت کچھ۔",
@@ -4027,6 +4159,138 @@
         window.__siaMusePriceForCountry = priceForCountry;
         window.__siaMusePriceForLang = priceForLang;
 
+        /* ---------- Riwayat Unduhan ----------
+           Counter gratis countapi.mileshilliard.com: key global
+           "siamuse-downloads-total" + key per negara
+           "siamuse-downloads-CC". Key yang belum pernah di-hit
+           menjawab 404 = belum ada unduhan (0), bukan kegagalan.
+           Kegagalan lain -> tampil "—", tidak ada angka palsu.
+           Klik tombol unduh APK memanggil /hit (global + negara
+           dari hasil lookup IP yang sama dengan bahasa/harga,
+           tidak memanggil ipapi ulang) tanpa memblokir unduhan. */
+        var DOWNLOAD_COUNTRIES = ["ID", "US", "MY", "SG", "IN", "PK", "BD", "PH", "VN", "TH", "BR", "NG", "EG", "SA", "AE", "GB", "DE", "FR", "TR", "RU"];
+        var downloadStats = { loaded: false, total: null, countries: [], countriesFailed: false };
+        var visitorInfoPromise = null;
+
+        function counterValue(data) {
+          if (!data) return null;
+          var v = (typeof data.value === "number") ? data.value
+            : (typeof data.count === "number") ? data.count
+            : (typeof data.hits === "number") ? data.hits : null;
+          return (v !== null && isFinite(v) && v >= 0) ? Math.floor(v) : null;
+        }
+        function counterGet(key) {
+          var ctrl = ("AbortController" in window) ? new AbortController() : null;
+          var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 6000) : null;
+          return fetch("https://countapi.mileshilliard.com/api/v1/get/" + key, {
+            signal: ctrl ? ctrl.signal : undefined,
+            headers: { "Accept": "application/json" }
+          }).then(function (r) {
+            if (timer) clearTimeout(timer);
+            if (r.status === 404) return 0; /* key belum ada = 0 unduhan */
+            if (!r.ok) throw new Error("http " + r.status);
+            return r.json().then(function (d) {
+              var v = counterValue(d);
+              if (v === null) throw new Error("counter");
+              return v;
+            });
+          }, function (err) {
+            if (timer) clearTimeout(timer);
+            throw err;
+          });
+        }
+        function counterHit(key) {
+          try {
+            fetch("https://countapi.mileshilliard.com/api/v1/hit/" + key, {
+              headers: { "Accept": "application/json" },
+              keepalive: true
+            }).catch(function () {});
+          } catch (e) {}
+        }
+        function flagEmoji(code) {
+          return code.replace(/./g, function (c) {
+            return String.fromCodePoint(0x1F1E6 + c.charCodeAt(0) - 65);
+          });
+        }
+        function countryName(code) {
+          try {
+            var dn = new Intl.DisplayNames([curLang], { type: "region" });
+            return dn.of(code) || code;
+          } catch (e) { return code; }
+        }
+        function formatCount(n) {
+          try {
+            return new Intl.NumberFormat(curLang + "-u-nu-latn").format(n);
+          } catch (e) { return String(n); }
+        }
+        function renderDownloadStats() {
+          var totalEl = document.getElementById("downloadTotal");
+          var listEl = document.getElementById("downloadCountries");
+          if (!totalEl || !listEl) return;
+          totalEl.textContent = (downloadStats.loaded && downloadStats.total !== null)
+            ? formatCount(downloadStats.total) : "—";
+          listEl.innerHTML = "";
+          if (!downloadStats.loaded) return;
+          var rows = downloadStats.countries.filter(function (c) { return c.count > 0; });
+          rows.sort(function (a, b) { return b.count - a.count; });
+          var listedSum = 0;
+          downloadStats.countries.forEach(function (c) { listedSum += c.count; });
+          var others = null;
+          if (downloadStats.total !== null && !downloadStats.countriesFailed) {
+            var rest = downloadStats.total - listedSum;
+            if (rest > 0) others = rest;
+          }
+          function addRow(flag, name, count) {
+            var li = document.createElement("li");
+            var f = document.createElement("span");
+            f.className = "dl-flag"; f.textContent = flag; f.setAttribute("aria-hidden", "true");
+            var nm = document.createElement("span");
+            nm.className = "dl-country"; nm.textContent = name;
+            var ct = document.createElement("span");
+            ct.className = "dl-count"; ct.textContent = formatCount(count);
+            li.appendChild(f); li.appendChild(nm); li.appendChild(ct);
+            listEl.appendChild(li);
+          }
+          rows.forEach(function (c) { addRow(flagEmoji(c.code), countryName(c.code), c.count); });
+          if (others !== null) addRow("\uD83C\uDF10", dyn(DYN.downloadOthers), others);
+          if (!rows.length && others === null) {
+            var li = document.createElement("li");
+            li.className = "dl-empty";
+            li.textContent = (downloadStats.total === 0 && !downloadStats.countriesFailed)
+              ? dyn(DYN.downloadEmpty) : "—";
+            listEl.appendChild(li);
+          }
+        }
+        function loadDownloadStats() {
+          var jobs = [counterGet("siamuse-downloads-total").then(function (v) {
+            downloadStats.total = v;
+          }).catch(function () { downloadStats.total = null; })];
+          DOWNLOAD_COUNTRIES.forEach(function (code) {
+            jobs.push(counterGet("siamuse-downloads-" + code).then(function (v) {
+              downloadStats.countries.push({ code: code, count: v });
+            }).catch(function () { downloadStats.countriesFailed = true; }));
+          });
+          Promise.all(jobs).then(function () {
+            downloadStats.loaded = true;
+            renderDownloadStats();
+          });
+        }
+        /* Semua tombol unduh APK: catat klik, unduhan tetap jalan
+           apa pun hasil API-nya. Negara diambil dari lookup IP yang
+           sudah berjalan (visitorInfoPromise), tanpa panggil ulang. */
+        document.querySelectorAll('a[href$=".apk"]').forEach(function (a) {
+          a.addEventListener("click", function () {
+            counterHit("siamuse-downloads-total");
+            if (visitorInfoPromise) {
+              visitorInfoPromise.then(function (info) {
+                var code = String((info && info.code) || "").toUpperCase();
+                if (/^[A-Z]{2}$/.test(code)) counterHit("siamuse-downloads-" + code);
+              }).catch(function () {});
+            }
+          });
+        });
+        loadDownloadStats();
+
         function applyLang(lang, save) {
           curLang = LANGS.indexOf(lang) >= 0 ? lang : "id";
           document.documentElement.lang = curLang;
@@ -4074,6 +4338,7 @@
             if (tick) tick.textContent = on ? "✓" : "";
           });
           applyPrices();
+          renderDownloadStats();
           if (save) {
             try { localStorage.setItem("sia-muse-lang", curLang); } catch (e) {}
           }
@@ -4182,7 +4447,8 @@
         /* Show the page immediately (stored choice, else Indonesian default);
            the detected language, if any, is applied when the lookup returns. */
         applyLang(hadSavedLang ? savedLang : "id", false);
-        lookupIp().then(function (info) {
+        visitorInfoPromise = lookupIp();
+        visitorInfoPromise.then(function (info) {
           if (info && info.ip && ipInfo) {
             ipInfo.textContent = "IP " + info.ip + (info.country ? " · " + info.country : "");
             ipInfo.hidden = false;
