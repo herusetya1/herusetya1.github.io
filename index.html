@@ -715,10 +715,17 @@
         border-bottom:1px solid var(--line-soft);color:#cfe3ee;
       }
       .dl-history-list li:last-child{border-bottom:0}
-      .dl-flag{flex:none;font-size:1.25rem;line-height:1}
+      .dl-flag{
+        flex:none;display:inline-flex;align-items:center;justify-content:center;
+        width:30px;font-size:1.25rem;line-height:1;
+      }
+      .dl-flag img{
+        display:block;width:28px;height:auto;border-radius:3px;
+        border:1px solid rgba(255,255,255,.18);
+      }
       .dl-country{font-weight:600;min-width:0}
       .dl-count{
-        margin-inline-start:auto;font-weight:800;color:var(--gold);
+        font-weight:800;color:var(--gold);
         font-variant-numeric:tabular-nums;
       }
       .dl-history-list li.dl-empty{color:var(--muted);font-size:.94rem}
@@ -4236,10 +4243,23 @@
             var rest = downloadStats.total - listedSum;
             if (rest > 0) others = rest;
           }
-          function addRow(flag, name, count) {
+          function addRow(code, name, count) {
             var li = document.createElement("li");
             var f = document.createElement("span");
-            f.className = "dl-flag"; f.textContent = flag; f.setAttribute("aria-hidden", "true");
+            f.className = "dl-flag"; f.setAttribute("aria-hidden", "true");
+            if (code && /^[A-Z]{2}$/.test(code)) {
+              /* Gambar bendera asli (emoji bendera di Windows hanya
+                 tampil sebagai huruf kode negara); emoji jadi cadangan
+                 bila gambar gagal dimuat. */
+              var img = document.createElement("img");
+              img.alt = "";
+              img.loading = "lazy";
+              img.onerror = function () { f.textContent = flagEmoji(code); };
+              img.src = "https://flagcdn.com/w40/" + code.toLowerCase() + ".png";
+              f.appendChild(img);
+            } else {
+              f.textContent = "\uD83C\uDF10";
+            }
             var nm = document.createElement("span");
             nm.className = "dl-country"; nm.textContent = name;
             var ct = document.createElement("span");
@@ -4247,8 +4267,8 @@
             li.appendChild(f); li.appendChild(nm); li.appendChild(ct);
             listEl.appendChild(li);
           }
-          rows.forEach(function (c) { addRow(flagEmoji(c.code), countryName(c.code), c.count); });
-          if (others !== null) addRow("\uD83C\uDF10", dyn(DYN.downloadOthers), others);
+          rows.forEach(function (c) { addRow(c.code, countryName(c.code), c.count); });
+          if (others !== null) addRow(null, dyn(DYN.downloadOthers), others);
           if (!rows.length && others === null) {
             var li = document.createElement("li");
             li.className = "dl-empty";
