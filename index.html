@@ -670,29 +670,30 @@
       .faq-item.open .faq-a{display:block}
       .faq-a p{margin:0}
 
-      /* ---------- pengunjung ---------- */
-      .visitor-card{
-        margin-top:36px;max-width:560px;padding:28px 20px;text-align:center;
+      /* ---------- pengunjung & riwayat unduhan ----------
+         Kedua kartu memakai lebar, padding, dan gaya yang sama
+         supaya sejajar rapi. */
+      .visitor-card,.dl-history-card{
+        margin-top:36px;width:100%;max-width:640px;padding:32px;
         background:linear-gradient(170deg,var(--panel-2),var(--panel));
         border:1px solid rgba(233,196,106,.38);border-radius:22px;
         box-shadow:0 20px 48px rgba(0,0,0,.35);
       }
-      .visitor-card a{display:inline-block;max-width:100%}
+      .visitor-card{
+        display:flex;flex-direction:column;align-items:center;
+        justify-content:center;text-align:center;
+      }
+      .visitor-card a{display:block;width:100%;max-width:520px;margin:0 auto}
       .visitor-card img{
-        display:block;margin:0 auto;max-width:100%;height:auto;border-radius:6px;
+        display:block;margin:0 auto;width:100%;max-width:520px;height:auto;border-radius:6px;
         color:var(--muted);font-size:.92rem;
       }
       .visitor-fallback{display:none;margin:0;color:var(--muted)}
       .visitor-card.failed img{display:none}
       .visitor-card.failed .visitor-fallback{display:block}
-      .visitor-note{margin:16px 2px 0;max-width:560px;color:var(--muted-2);font-size:.88rem}
-
-      /* ---------- riwayat unduhan ---------- */
-      .dl-history-card{
-        margin-top:36px;max-width:560px;padding:30px 28px 24px;
-        background:linear-gradient(170deg,var(--panel-2),var(--panel));
-        border:1px solid rgba(233,196,106,.38);border-radius:22px;
-        box-shadow:0 20px 48px rgba(0,0,0,.35);
+      .visitor-note{margin:16px 2px 0;max-width:640px;color:var(--muted-2);font-size:.88rem}
+      @media (max-width:640px){
+        .visitor-card,.dl-history-card{padding:24px 20px}
       }
       .dl-history-label{
         margin:0;font-size:.82rem;font-weight:800;letter-spacing:.18em;
@@ -768,7 +769,6 @@
           <a href="#fitur">Fitur</a>
           <a href="#harga">Harga</a>
           <a href="#faq">FAQ</a>
-          <a class="btn btn-primary btn-sm" href="#download">Download</a>
         </nav>
         <span class="ip-info" id="ipInfo" dir="ltr" hidden>…</span>
         <div class="lang-menu" id="langMenu">
@@ -865,10 +865,6 @@
             <p class="pb-badge">★ Promo spesial</p>
             <p class="pb-title">Kenapa masih login ulang?</p>
             <p class="pb-sub">Kelola semua akunmu dari satu aplikasi — login sekali, lalu tinggal ketuk BUKA setiap kali ganti akun.</p>
-            <a class="btn btn-primary" href="https://herusetya1.github.io/SIA-Muse-3.6.apk" download="SIA-Muse-3.6.apk">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>
-              Download Gratis — Coba 3 Hari
-            </a>
           </div>
           <div class="pb-perks">
             <div class="pb-perk"><b>3 hari gratis</b><span>tanpa kartu, tanpa daftar</span></div>
@@ -1166,7 +1162,6 @@
               <h3>Siap berhenti login ulang?</h3>
               <p>Download SIA Muse v3.6 (1,6 MB) dan coba gratis 3 hari — tanpa kartu, tanpa daftar.</p>
             </div>
-            <a class="btn btn-primary" href="https://herusetya1.github.io/SIA-Muse-3.6.apk" download="SIA-Muse-3.6.apk">Download Gratis — Coba 3 Hari</a>
           </div>
         </div>
       </section>
@@ -1226,7 +1221,6 @@
                 <p>Coba hitung: berapa kali seminggu kamu logout lalu login lagi hanya untuk berpindah akun? Tiap perpindahan memakan waktu untuk mengetik kata sandi, menunggu kode verifikasi, dan mencari akun yang tepat. Sedikit-sedikit, lama-lama jadi jam yang terbuang.</p>
                 <p>Di SIA Muse, kamu login sekali di tiap akun lalu menutupnya dengan Tutup &amp; Simpan Login. Cookie tiap akun tersimpan di perangkatmu, jadi berpindah akun cukup ketuk BUKA — tanpa logout manual dan tanpa kata sandi lagi.</p>
                 <p>Penasaran berapa banyak waktu yang bisa kamu hemat? Buktikan sendiri gratis selama 3 hari.</p>
-                <p class="art-cta"><a class="btn btn-primary btn-sm" href="https://herusetya1.github.io/SIA-Muse-3.6.apk" download="SIA-Muse-3.6.apk">Download Gratis — Coba 3 Hari</a></p>
               </div>
             </article>
             <article class="art-card">
@@ -1237,7 +1231,6 @@
                 <p>Rahasianya sederhana: semua akun tinggal di satu aplikasi, tersusun per layanan. Sampai 1000 akun bisa disimpan untuk tiap layanan, lengkap dengan penghitung seperti 12/1000 supaya kamu tahu slot yang terpakai.</p>
                 <p>Akun favorit bisa diberi bintang, urutannya digeser mengikuti kebiasaanmu, dan tiap akun punya notifikasinya sendiri dengan nada berbeda untuk tiap layanan. Ganti akun pun cukup ketuk BUKA, tanpa logout-login ulang.</p>
                 <p>Mau merasakan rapinya mengelola semua akun dari satu tempat? Download dan coba gratis 3 hari — tanpa kartu.</p>
-                <p class="art-cta"><a class="btn btn-primary btn-sm" href="https://herusetya1.github.io/SIA-Muse-3.6.apk" download="SIA-Muse-3.6.apk">Download Gratis — Coba 3 Hari</a></p>
               </div>
             </article>
             <article class="art-card wide">
@@ -1248,7 +1241,6 @@
                 <p>SIA Muse membawa 24 platform bawaan: layanan AI seperti ChatGPT, Claude, dan Gemini; media sosial seperti YouTube, Instagram, dan TikTok; marketplace seperti Shopee dan Tokopedia; sampai email seperti Gmail dan Outlook.</p>
                 <p>Tiap platform bisa menampung sampai 1000 akun, dan kamu login sekali di tiap akun. Platformmu belum ada di daftar? Tambahkan web apa pun sendiri sebagai layanan kustom, tanpa menunggu update aplikasi.</p>
                 <p>Satu aplikasi untuk 24 platform — penasaran rasanya? Download sekarang dan coba gratis 3 hari.</p>
-                <p class="art-cta"><a class="btn btn-primary btn-sm" href="https://herusetya1.github.io/SIA-Muse-3.6.apk" download="SIA-Muse-3.6.apk">Download Gratis — Coba 3 Hari</a></p>
               </div>
             </article>
           </div>
@@ -1377,28 +1369,6 @@
               <h3>Masih mikir-mikir? Coba dulu, gratis.</h3>
               <p>Download aplikasinya dan pakai gratis selama 3 hari. Bayar hanya kalau cocok.</p>
             </div>
-            <a class="btn btn-primary" href="https://herusetya1.github.io/SIA-Muse-3.6.apk" download="SIA-Muse-3.6.apk">Download Sekarang — Gratis 3 Hari</a>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= DOWNLOAD ================= -->
-      <section id="download" aria-labelledby="dl-judul">
-        <div class="wrap">
-          <div class="dl-card">
-            <p class="kicker">Download</p>
-            <h2 id="dl-judul">Download SIA Muse</h2>
-            <p class="lede" style="max-width:640px">Unduh versi Android sekarang — versi PC (Windows) segera hadir. Coba gratis 3 hari sejak pertama dibuka.</p>
-            <div class="dl-grid">
-              <a class="dl-opt" href="https://herusetya1.github.io/SIA-Muse-3.6.apk" download="SIA-Muse-3.6.apk">
-                <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg></span>
-                <span><b>Android — APK v3.6</b><span>Versi terbaru · 1,6 MB · untuk HP Android</span></span>
-              </a>
-              <div class="dl-opt soon" aria-disabled="true">
-                <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
-                <span><b>PC / Laptop (Windows)</b><span class="dl-soon">Segera Hadir</span></span>
-              </div>
-            </div>
           </div>
         </div>
       </section>
@@ -1455,7 +1425,6 @@
               Lanjut Rp50.000/tahun atau Rp200.000 sekali bayar, selamanya.
             </p>
             <div class="final-ctas">
-              <a class="btn btn-primary" href="https://herusetya1.github.io/SIA-Muse-3.6.apk" download="SIA-Muse-3.6.apk">Download Sekarang — Gratis 3 Hari</a>
               <a class="btn btn-ghost" href="#harga">Lihat Harga</a>
             </div>
           </div>
@@ -1510,7 +1479,6 @@
             <a href="#tampilan">Tampilan</a>
             <a href="#harga">Harga</a>
             <a href="#faq">FAQ</a>
-            <a href="#download">Download</a>
           </nav>
         </div>
         <p class="copy">© 2026 SIA Muse · Android v3.6 · PC v2.11</p>
@@ -4305,17 +4273,22 @@
         }
         /* Semua tombol unduh APK: catat klik, unduhan tetap jalan
            apa pun hasil API-nya. Negara diambil dari lookup IP yang
-           sudah berjalan (visitorInfoPromise), tanpa panggil ulang. */
+           sudah berjalan (visitorInfoPromise), tanpa panggil ulang.
+           Listener ini pasif dan tidak pernah menahan klik,
+           jadi tautan APK selalu berjalan sebagai tautan biasa;
+           kegagalan pencatatan tidak bisa menahan unduhan. */
         document.querySelectorAll('a[href$=".apk"]').forEach(function (a) {
           a.addEventListener("click", function () {
-            counterHit("siamuse-downloads-total");
-            if (visitorInfoPromise) {
-              visitorInfoPromise.then(function (info) {
-                var code = String((info && info.code) || "").toUpperCase();
-                if (/^[A-Z]{2}$/.test(code)) counterHit("siamuse-downloads-" + code);
-              }).catch(function () {});
-            }
-          });
+            try {
+              counterHit("siamuse-downloads-total");
+              if (visitorInfoPromise) {
+                visitorInfoPromise.then(function (info) {
+                  var code = String((info && info.code) || "").toUpperCase();
+                  if (/^[A-Z]{2}$/.test(code)) counterHit("siamuse-downloads-" + code);
+                }).catch(function () {});
+              }
+            } catch (e) {}
+          }, { passive: true });
         });
         loadDownloadStats();
 
